@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Faq } from "@/components/home/Faq";
 import { Usp } from "@/components/home/Usp";
 import { JsonLd } from "@/components/JsonLd";
+import { cardFontsClassName } from "@/components/product/cardFonts";
 import { ProductEditor } from "@/components/product/ProductEditor";
 import { getProductByCategoryAndSlug, getRelatedProducts, PRODUCTS } from "@/data/products";
 import { CATEGORY_SLUGS, productPath, resolveCategorySlug } from "@/lib/routes";
@@ -39,7 +40,7 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <>
-      <main>
+      <main className={cardFontsClassName}>
         <ProductEditor product={product} related={related} />
         <Usp />
         <Faq />

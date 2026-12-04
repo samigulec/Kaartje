@@ -1,5 +1,6 @@
 "use client";
 
+import { useId } from "react";
 import { RIBBON_COLORS } from "@/data/categories";
 import type { AddonId, RibbonColorId } from "@/data/types";
 import { t } from "@/i18n";
@@ -18,6 +19,7 @@ export function AddonList({
   ribbonColor?: RibbonColorId;
   onRibbonColor?: (color: RibbonColorId) => void;
 }) {
+  const uid = useId();
   return (
     <div className="space-y-2">
       {lines.map((a) => (
@@ -45,33 +47,40 @@ export function AddonList({
                 <span>{t.pdp.ribbonColorLbl}</span>
                 <span className="text-navy">{t.ribbonColors[ribbonColor]}</span>
               </div>
-              <div role="radiogroup" aria-label={t.pdp.ribbonColorLbl} className="flex flex-wrap gap-2">
+              <fieldset className="m-0 flex flex-wrap gap-2 border-0 p-0">
+                <legend className="sr-only">{t.pdp.ribbonColorLbl}</legend>
                 {RIBBON_COLORS.map((c) => {
                   const selected = ribbonColor === c.id;
                   return (
-                    <button
-                      key={c.id}
-                      type="button"
-                      role="radio"
-                      aria-checked={selected}
-                      aria-label={t.ribbonColors[c.id]}
-                      title={t.ribbonColors[c.id]}
-                      onClick={() => onRibbonColor(c.id)}
-                      className={`flex size-11 items-center justify-center rounded-full border-2 bg-white transition-transform ${
-                        selected ? "scale-105 border-blue ring-2 ring-blue/25" : "border-line hover:border-navy"
-                      }`}
-                    >
-                      <span
-                        className="size-7 rounded-full"
-                        style={{
-                          background: c.hex,
-                          boxShadow: c.border ? `inset 0 0 0 1px ${c.border}` : undefined,
-                        }}
+                    <label key={c.id} title={t.ribbonColors[c.id]} className="relative cursor-pointer">
+                      {/* Native radio: pijltjestoetsen en schermlezers werken vanzelf. */}
+                      <input
+                        type="radio"
+                        name={`${uid}-ribbon`}
+                        value={c.id}
+                        checked={selected}
+                        onChange={() => onRibbonColor(c.id)}
+                        className="peer sr-only"
                       />
-                    </button>
+                      <span className="sr-only">{t.ribbonColors[c.id]}</span>
+                      <span
+                        aria-hidden="true"
+                        className={`flex size-11 items-center justify-center rounded-full border-2 bg-white transition-transform peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-blue ${
+                          selected ? "scale-105 border-blue ring-2 ring-blue/25" : "border-line hover:border-navy"
+                        }`}
+                      >
+                        <span
+                          className="size-7 rounded-full"
+                          style={{
+                            background: c.hex,
+                            boxShadow: c.border ? `inset 0 0 0 1px ${c.border}` : undefined,
+                          }}
+                        />
+                      </span>
+                    </label>
                   );
                 })}
-              </div>
+              </fieldset>
             </div>
           )}
         </div>

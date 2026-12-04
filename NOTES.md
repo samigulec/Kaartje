@@ -121,7 +121,7 @@ Fiziksel ürün referansına (el yapımı yırtık kenarlı pamuk kağıt nişan
 - **Kart bağlantıları:** `ProductCard` artık doğrudan `/[categorie]/[slug]` ürün sayfasına gider.
 - **Canlı kart önizlemesi (`src/components/product/CardLivePreview.tsx`):**
   - **Voorkant / Achterkant / Envelop** sekmeleri.
-  - `Cormorant Garamond` (serif) + `Great Vibes` (kaligrafi) fontları `latin-ext` ile `layout.tsx`'e eklendi (NL ve TR karakterleri `ğ, ş, ı, İ, ö, ü, ç, â` tam destekli, `lang={templateLang}` ile Türkçe büyük harf `İ` doğru işleniyor).
+  - `Cormorant Garamond` (serif) + `Great Vibes` (kaligrafi) fontları eklendi (§6: artık sadece ürün sayfasında yükleniyor, `src/components/product/cardFonts.ts`) (NL ve TR karakterleri `ğ, ş, ı, İ, ö, ü, ç, â` tam destekli, `lang={templateLang}` ile Türkçe büyük harf `İ` doğru işleniyor).
   - Stil bazlı yüzeyler (`cotton` yırtık kenarlı pamuk kağıt, `foil` altın çerçeve, `acetate` buzlu şeffaf kart, `seal` kabartmalı balmumu mühür, `kina` bordo & altın).
   - **Envelop** sekmesinde seçili eklentiler canlı görünür: `Satijnen lint` (seçili renkte saten kurdele fiyonk), `Lakzegel` (monogramlı mühür), `Naametiket` (adres/isim etiketi).
 - **Editör ve çok dilli şablonlar (`src/components/product/ProductEditor.tsx`, `src/data/cardTemplates.ts`):**
@@ -131,4 +131,48 @@ Fiziksel ürün referansına (el yapımı yırtık kenarlı pamuk kağıt nişan
   - Mobilde önizleme üstte, form altta, altta sabit toplam fiyat + sepet rozeti + `In winkelmand` çubuğu.
 
 **Doğrulama:** `npm run lint`, `npm run typecheck`, `npm test` (46/46 test), `npm run build` (54/54 statik sayfa) ve canlı üretim tarayıcı testi (`1440px` + `390px`) hatasız geçti.
+
+---
+
+## 6. Adım 4 incelemesi (Claude, tamamlandı)
+
+Kod kalitesi, mobil, SEO ve erişilebilirlik açısından 9a3896d gözden geçirildi. Düzeltilenler:
+
+**Performans**
+- Kart fontları (Cormorant Garamond, Great Vibes) root layout'tan çıkarıldı → `src/components/product/cardFonts.ts`, sadece ürün sayfasının `<main>`'inde (`.card-fonts`). Ana sayfa artık 10 yerine 4 font preload ediyor.
+- Kart fontlarında sadece `latin` preload ediliyor; `latin-ext` (ğ, ş, ı, İ) CSS'te kalıyor ve gerektiğinde iniyor (unicode-range).
+
+**SEO**
+- Her ürüne kendi OG görseli: `src/app/[categorie]/[slug]/opengraph-image.tsx` (model adı + kategori · stil, ürünün pastel rengi). `PASTEL_HEX` artık `OgImage.tsx`'te ortak.
+
+**Erişilebilirlik**
+- `ProductCard`: görsel ve isim aynı adrese giden iki link idi → görsel linki `aria-hidden` + `tabIndex={-1}` (klavyede tek durak, ekran okuyucuda tek link).
+- `CardLivePreview` sekmeleri tam ARIA tabs deseni: `aria-controls`, `tabpanel` + `aria-labelledby`, ok tuşları / Home / End, roving tabIndex.
+- Kurdele renkleri: `fieldset` + `legend` içinde gerçek radio input'lar (ok tuşlarıyla gezilebilir, odak halkası görünür).
+- `aria-live` artık sadece "Totaal" satırında (eskiden tüm özet kutusu her değişiklikte baştan okunuyordu).
+- Ürün sayfası metin alanlarına `maxLength` (isimler 60, üst satır 60, tarih 40, saat 30, mekân 80, not 200).
+
+**Kod kalitesi (tekrar eden kod ortak bileşenlere)**
+- `pricing/QtyPicker.tsx`: adet slider + hızlı butonlar + min/600+ notu (hesaplayıcı ve ürün sayfası; `compact` prop'u).
+- `pricing/QuoteLines.tsx`: birim fiyat, satırlar, korting, totaal, besparing (`QuoteSummary` ve ürün sayfası; `size` prop'u).
+- `layout/MobileBar.tsx`: isteğe bağlı `current` (ürün + teklif) ve `cta`; ürün sayfasındaki kopya çubuk kaldırıldı.
+
+**Ölçüm** (`next start`, Lighthouse mobil): /verlovingskaarten/nora Performance 93 (önce 86), Accessibility 100, Best Practices 100, SEO 100. Ana sayfa 94 / 100 / 100 / 100. lint, typecheck, 46/46 test, build ve 22 adımlı tarayıcı testi temiz.
+
+**⚠️ Sahibine sorulacak (yasal):** Ücretli eklentiler önceden işaretli geliyor: `env: true` (tasarımdan) ve geschept papier'de satijnen lint otomatik açılıyor. AB tüketici hukuku (CRD md. 22) ödeme sırasında önceden işaretli ücretli ekstraya izin vermiyor; aksi halde müşteri ücreti geri isteyebilir. Öneri: hesaplayıcıda öneri olarak kalabilir, ama Adım 5'te sepet/checkout'ta açıkça onaylanmalı (ya da hepsi varsayılan kapalı). Karar sahibinin.
+
+---
+
+## 7. Adım 5 planı: /winkelmand + Mollie iDEAL (test modu)
+
+1. **Sipariş modeli** (`src/data/order.ts`, `lib/order.ts`): sepet → `OrderDraft` (numuneler, paket, kişiselleştirme, kurdele rengi, promo). Fiyatlar sunucuda `lib/price.ts` ile **yeniden hesaplanır**; istemciden gelen tutara güvenilmez. Unit test.
+2. **`/winkelmand`** (noindex): satırlar, adet/eklenti düzenleme, kortingscode alanı (`WELKOM10`, numunelerde geçersiz), ücretli eklentiler açıkça onaylı (önceden işaretli değil), toplam + KDV notu.
+3. **`/afrekenen`**: ad, e-posta, telefon; NL adres: postcode (`1234 AB`) + huisnummer (+ toevoeging), straat/plaats. Doğrulama sunucuda (zod). Koşullar onay kutusu (işaretsiz).
+4. **Mollie**: `@mollie/api-client`, Route Handler `POST /api/checkout` → ödeme oluştur (`method: ideal`, tutar `"12.30"` string), `redirectUrl` → `/bedankt?order=…`, `webhookUrl` → `/api/mollie/webhook`. Anahtar sadece `MOLLIE_API_KEY` (`.env.local`, `test_…`); kodda/commit'te asla yok, `.env.example`'da boş yer tutucu.
+5. **Webhook**: Mollie sadece `id` gönderir → ödeme API'den tekrar çekilir, durum (`paid/failed/canceled/expired`) siparişe yazılır; idempotent.
+6. **Saklama**: başlangıç için SQLite (`better-sqlite3`) ya da JSON dosyası; ileride gerçek DB. Kişisel veri sadece gerekeni (AVG).
+7. **`/bedankt`**: durum sayfası (ödendi / bekliyor / başarısız → tekrar dene), sepet temizlenir.
+8. **Test**: Mollie test modunda ödeme ekranından durum seçilir; webhook yerelde `ngrok` vb. olmadan çalışmaz → yerelde "durumu yokla" yedeği. Playwright ile sepet → checkout formu.
+
+Sahibinden gerekenler: Mollie hesabı + test anahtarı (kendisi `.env.local`'a ekler), KvK/BTW, teslimat süresi, numune fiyatı, algemene voorwaarden ve privacyverklaring metinleri, ücretli eklentiler kararı.
 

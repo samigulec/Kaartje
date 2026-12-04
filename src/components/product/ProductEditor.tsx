@@ -1,23 +1,24 @@
 "use client";
 
-import { Check, Heart, MessageCircleMore, ShoppingBag } from "lucide-react";
+import { Heart, MessageCircleMore } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { SectionSub, SectionTitle } from "@/components/home/ui";
+import { MobileBar } from "@/components/layout/MobileBar";
 import { AddonList } from "@/components/pricing/AddonList";
+import { QtyPicker } from "@/components/pricing/QtyPicker";
+import { QuoteLines } from "@/components/pricing/QuoteLines";
 import { TierTable } from "@/components/pricing/TierTable";
 import { getCardPreset, TEMPLATE_LANGS } from "@/data/cardTemplates";
-import { QTY_SLIDER_MAX, QTY_SLIDER_STEP } from "@/data/pricing";
-import { PROMO } from "@/data/promo";
 import type { CardPersonalization, Product, TemplateLang } from "@/data/types";
 import { t } from "@/i18n";
 import { addPackageToCart, requestSample, toggleFavorite } from "@/lib/actions";
-import { fill, formatPrice } from "@/lib/format";
+import { formatPrice } from "@/lib/format";
 import { useWhatsappHref } from "@/lib/hooks";
-import { calculateQuote, getAddonLines, getFromPrice, getPriceType } from "@/lib/price";
+import { calculateQuote, getAddonLines, getFromPrice } from "@/lib/price";
 import { categoryPath, ROUTES } from "@/lib/routes";
 import { useCalculator } from "@/store/calculator";
-import { selectCartCount, useCart } from "@/store/cart";
+import { useCart } from "@/store/cart";
 import { useFavorites } from "@/store/favorites";
 import { useUi } from "@/store/ui";
 import { CardLivePreview } from "./CardLivePreview";
@@ -55,7 +56,6 @@ export function ProductEditor({ product, related }: ProductEditorProps) {
   const isFav = useFavorites((s) => s.ids.includes(product.id));
   const sampled = useCart((s) => s.samples.includes(product.id));
   const hasPkg = useCart((s) => s.pkg?.productId === product.id);
-  const cartCount = useCart(selectCartCount);
 
   // Sync het geopende product naar de calculatorstore (zodat WhatsApp en aantallen kloppen).
   useEffect(() => {
@@ -70,9 +70,6 @@ export function ProductEditor({ product, related }: ProductEditorProps) {
   }, [product.id, product.style]);
 
   const quote = calculateQuote({ product, qty, addons, promoApplied });
-  const type = getPriceType(product);
-  const minQ = quote.minQty;
-  const pct = `${(((Math.min(quote.qty, QTY_SLIDER_MAX) - minQ) / (QTY_SLIDER_MAX - minQ)) * 100).toFixed(1)}%`;
 
   const waQuoteHref = useWhatsappHref("quote");
   const waCustomHref = useWhatsappHref("custom");
@@ -207,6 +204,7 @@ export function ProductEditor({ product, related }: ProductEditorProps) {
                       id="pdp-names"
                       type="text"
                       value={text.names}
+                      maxLength={60}
                       onChange={(e) => updateField("names", e.target.value)}
                       className={inputCls}
                     />
@@ -219,6 +217,7 @@ export function ProductEditor({ product, related }: ProductEditorProps) {
                       id="pdp-eyebrow"
                       type="text"
                       value={text.eyebrow}
+                      maxLength={60}
                       onChange={(e) => updateField("eyebrow", e.target.value)}
                       className={inputCls}
                     />
@@ -231,6 +230,7 @@ export function ProductEditor({ product, related }: ProductEditorProps) {
                       id="pdp-date"
                       type="text"
                       value={text.date}
+                      maxLength={40}
                       onChange={(e) => updateField("date", e.target.value)}
                       className={inputCls}
                     />
@@ -244,6 +244,7 @@ export function ProductEditor({ product, related }: ProductEditorProps) {
                         id="pdp-time"
                         type="text"
                         value={text.time}
+                        maxLength={30}
                         onChange={(e) => updateField("time", e.target.value)}
                         className={inputCls}
                       />
@@ -258,6 +259,7 @@ export function ProductEditor({ product, related }: ProductEditorProps) {
                         id="pdp-venue"
                         type="text"
                         value={text.venue}
+                        maxLength={80}
                         onChange={(e) => updateField("venue", e.target.value)}
                         className={inputCls}
                       />
@@ -271,6 +273,7 @@ export function ProductEditor({ product, related }: ProductEditorProps) {
                       id="pdp-note"
                       rows={2}
                       value={text.note}
+                      maxLength={200}
                       onChange={(e) => updateField("note", e.target.value)}
                       className={`${inputCls} min-h-[80px] resize-y py-3`}
                     />
@@ -282,53 +285,7 @@ export function ProductEditor({ product, related }: ProductEditorProps) {
               <div className="rounded-panel bg-soft2 p-6 max-[560px]:p-5">
                 {/* Aantal */}
                 <div className="mb-6 rounded-[20px] bg-white p-5">
-                  <div className="mb-1.5 flex items-end justify-between">
-                    <label className="m-0 block text-[13px] font-extrabold text-muted" htmlFor="pdp-qty">
-                      {t.lQty}
-                    </label>
-                    <div className="font-display text-[34px] leading-none font-bold" aria-hidden="true">
-                      {quote.qty}
-                      <small className="ml-1.5 font-sans text-sm font-bold text-muted">{t.pcs}</small>
-                    </div>
-                  </div>
-                  <div className="pt-3 pb-1">
-                    <input
-                      id="pdp-qty"
-                      className="range"
-                      type="range"
-                      min={minQ}
-                      max={QTY_SLIDER_MAX}
-                      step={QTY_SLIDER_STEP}
-                      value={quote.qty}
-                      aria-valuetext={`${quote.qty} ${t.pcs}`}
-                      onChange={(e) => setQty(parseInt(e.target.value, 10) || minQ)}
-                      style={{ background: `linear-gradient(to right, #2F5BD3 ${pct}, #E3E8F0 ${pct})` }}
-                    />
-                  </div>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {type.chips.map((n, i) => {
-                      const on = quote.qty === n;
-                      return (
-                        <button
-                          key={n}
-                          type="button"
-                          aria-pressed={on}
-                          onClick={() => setQty(n)}
-                          className={`min-h-11 min-w-[58px] rounded-full border-0 px-3.5 text-sm leading-none font-extrabold ${
-                            on ? "bg-navy text-white" : "bg-soft text-navy"
-                          }`}
-                        >
-                          {i === type.chips.length - 1 ? `${n}+` : n}
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <p className="mt-3 mb-0 text-[13px] font-semibold text-muted">
-                    {fill(t.minNote, { n: minQ })} {fill(t.bigNote, { n: QTY_SLIDER_MAX })}{" "}
-                    <a href={waCustomHref} target="_blank" rel="noopener" className="text-inherit underline">
-                      {t.bigNoteLink}
-                    </a>
-                  </p>
+                  <QtyPicker id="pdp-qty" product={product} quote={quote} onChange={setQty} customPriceHref={waCustomHref} compact />
                   <div className="mt-5">
                     <span className="mb-2 block text-[13px] font-extrabold text-muted">{t.lTiers}</span>
                     <TierTable product={product} activeIndex={quote.tierIndex} />
@@ -347,41 +304,8 @@ export function ProductEditor({ product, related }: ProductEditorProps) {
                 </fieldset>
 
                 {/* Prijsoverzicht + knoppen */}
-                <div className="rounded-[20px] bg-white p-5" aria-live="polite">
-                  <div className="mb-2.5 flex items-baseline justify-between gap-2 rounded-[18px] bg-orange-tint px-4 py-3.5">
-                    <span className="text-sm font-extrabold text-orange-ink">{t.perPiece}</span>
-                    <b className="font-display text-[38px] leading-none font-bold text-price">{formatPrice(quote.unit)}</b>
-                  </div>
-                  <div className="flex justify-between gap-3 border-b-2 border-dashed border-line-soft px-0.5 py-2.5 text-sm font-bold text-body2">
-                    <span>
-                      {catLabel} · {quote.qty} × {formatPrice(quote.unitBase)}
-                    </span>
-                    <span>{formatPrice(quote.baseTotal)}</span>
-                  </div>
-                  <div className="flex justify-between gap-3 border-b-2 border-dashed border-line-soft px-0.5 py-2.5 text-sm font-bold text-body2">
-                    <span>
-                      {t.sumAdd} · {quote.qty} × {formatPrice(quote.addonUnit)}
-                    </span>
-                    <span>{formatPrice(quote.addonTotal)}</span>
-                  </div>
-                  {promoApplied && (
-                    <div className="flex justify-between gap-3 border-b-2 border-dashed border-line-soft px-0.5 py-2.5 text-sm font-bold text-green-ink">
-                      <span>
-                        {t.promoLine} · {PROMO.code}
-                      </span>
-                      <span>−{formatPrice(quote.discount)}</span>
-                    </div>
-                  )}
-                  <div className="flex items-baseline justify-between px-0.5 pt-3.5 pb-2.5">
-                    <span className="text-base font-extrabold">{t.sumTotal}</span>
-                    <b className="font-display text-[32px] font-bold">{formatPrice(quote.total)}</b>
-                  </div>
-                  {quote.savings > 0 && (
-                    <div className="mb-4 inline-flex items-center gap-1.5 rounded-full bg-pastel-mint px-3 py-2 text-[13px] font-extrabold text-green-ink">
-                      <Check size={16} strokeWidth={3} aria-hidden="true" />
-                      {formatPrice(quote.savings)} {fill(t.saveTxt, { n: quote.minQty })}
-                    </div>
-                  )}
+                <div className="rounded-[20px] bg-white p-5">
+                  <QuoteLines product={product} quote={quote} promoApplied={promoApplied} size="md" />
                   <button type="button" className="btn btn-blue w-full" onClick={onAddPackage}>
                     {hasPkg ? t.ctaPkgDone : t.ctaPkg}
                   </button>
@@ -422,31 +346,8 @@ export function ProductEditor({ product, related }: ProductEditorProps) {
         </section>
       )}
 
-      {/* Mobiele vaste balk onderaan met live totaal + knop */}
-      <div className="hidden max-[720px]:fixed max-[720px]:right-2.5 max-[720px]:bottom-2.5 max-[720px]:left-2.5 max-[720px]:z-[27] max-[720px]:flex max-[720px]:items-center max-[720px]:gap-2.5 max-[720px]:rounded-[22px] max-[720px]:bg-white max-[720px]:py-2.5 max-[720px]:pr-2.5 max-[720px]:pl-4 max-[720px]:shadow-mbar">
-        <div className="min-w-0 flex-1">
-          <small className="block truncate text-xs font-bold text-muted">
-            {quote.qty} {t.pcs} · {product.name}
-          </small>
-          <b className="font-display text-[21px] font-bold text-price">{formatPrice(quote.total)}</b>
-        </div>
-        <button
-          type="button"
-          aria-label={`${t.cart} (${cartCount})`}
-          onClick={() => setCartOpen(true)}
-          className="btn btn-outline relative min-h-12 rounded-[14px] px-4"
-        >
-          <ShoppingBag size={18} strokeWidth={2.2} aria-hidden="true" />
-          {cartCount > 0 && (
-            <span className="absolute -top-1.5 -right-1.5 h-[18px] min-w-[18px] rounded-full bg-orange px-[5px] text-center font-sans text-[11px] leading-[18px] font-extrabold text-white">
-              {cartCount}
-            </span>
-          )}
-        </button>
-        <button type="button" onClick={onAddPackage} className="btn btn-blue min-h-12 rounded-[14px] px-4 text-base">
-          {hasPkg ? t.ctaPkgDone : t.ctaPkg}
-        </button>
-      </div>
+      {/* Mobiel: vaste balk met live totaal; hoofdknop = in winkelmand */}
+      <MobileBar current={{ product, quote }} cta={{ label: hasPkg ? t.ctaPkgDone : t.ctaPkg, onClick: onAddPackage }} />
     </>
   );
 }

@@ -1,16 +1,26 @@
 "use client";
 
 import { ShoppingBag } from "lucide-react";
+import type { Product } from "@/data/types";
 import { t } from "@/i18n";
 import { requestCurrentSample } from "@/lib/actions";
 import { formatPrice } from "@/lib/format";
 import { useCalculatorQuote } from "@/lib/hooks";
+import type { Quote } from "@/lib/price";
 import { selectCartCount, useCart } from "@/store/cart";
 import { useUi } from "@/store/ui";
 
-/** Vaste balk onderaan (alleen ≤ 720px): totaalprijs, winkelmand, proefdruk. */
-export function MobileBar() {
-  const { product, quote } = useCalculatorQuote();
+interface MobileBarProps {
+  /** Productpagina: het getoonde model + offerte (anders: wat in de calculator staat). */
+  current?: { product: Product; quote: Quote };
+  /** Hoofdknop rechts (standaard: proefdruk bestellen). */
+  cta?: { label: string; onClick: () => void };
+}
+
+/** Vaste balk onderaan (alleen ≤ 720px): totaalprijs, winkelmand en een hoofdknop. */
+export function MobileBar({ current, cta }: MobileBarProps = {}) {
+  const fromCalculator = useCalculatorQuote();
+  const { product, quote } = current ?? fromCalculator;
   const cartCount = useCart(selectCartCount);
   const setCartOpen = useUi((s) => s.setCartOpen);
 
@@ -35,8 +45,12 @@ export function MobileBar() {
           </span>
         )}
       </button>
-      <button type="button" onClick={requestCurrentSample} className="btn btn-blue min-h-12 rounded-[14px] px-[18px]">
-        {t.mbarCta}
+      <button
+        type="button"
+        onClick={cta?.onClick ?? requestCurrentSample}
+        className="btn btn-blue min-h-12 rounded-[14px] px-[18px]"
+      >
+        {cta?.label ?? t.mbarCta}
       </button>
     </div>
   );

@@ -7,8 +7,6 @@
 @theme {
   --font-sans: var(--font-nunito), system-ui, sans-serif;
   --font-display: var(--font-fredoka), sans-serif;
-  --font-card-serif: var(--font-serif), Georgia, serif;
-  --font-card-script: var(--font-script), var(--font-serif), Georgia, serif;
 
   --color-navy: #1e2a44;
   --color-navy-deep: #0f1729;
@@ -152,6 +150,12 @@
 }
 
 @layer components {
+  /* Kaartlettertypen (zie components/product/cardFonts.ts); op hetzelfde element als de font-variabelen. */
+  .card-fonts {
+    --font-card-serif: var(--font-serif), Georgia, serif;
+    --font-card-script: var(--font-script), var(--font-serif), Georgia, serif;
+  }
+
   /* Knoppen (.btn in het ontwerp) */
   .btn {
     display: inline-flex;

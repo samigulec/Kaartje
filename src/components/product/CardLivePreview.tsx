@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useRef, useState } from "react";
 import { getMonogram } from "@/data/cardTemplates";
 import { PASTEL_BG, RIBBON_COLORS } from "@/data/categories";
 import type { CardPersonalization, Product, RibbonColorId, TemplateLang } from "@/data/types";
@@ -70,6 +70,10 @@ function WaxSeal({ monogram, color = "#B5453A", className = "" }: { monogram: st
  */
 export function CardLivePreview({ product, text, addons, ribbonColor, lang }: CardLivePreviewProps) {
   const [tab, setTab] = useState<PreviewTab>("front");
+  const uid = useId();
+  const tabRefs = useRef<Partial<Record<PreviewTab, HTMLButtonElement | null>>>({});
+  const tabId = (id: PreviewTab) => `${uid}-tab-${id}`;
+  const panelId = `${uid}-panel`;
 
   const isKina = product.cat === "kina";
   const isPlayful = product.cat === "bday" || product.cat === "bach";
@@ -93,6 +97,22 @@ export function CardLivePreview({ product, text, addons, ribbonColor, lang }: Ca
     { id: "back", label: t.pdp.tabBack },
     { id: "envelope", label: t.pdp.tabEnvelope },
   ];
+
+  /** ARIA-tabs: pijltjes links/rechts, Home en End wisselen en verplaatsen de focus. */
+  const onTabKey = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    const i = tabs.findIndex((x) => x.id === tab);
+    const next =
+      e.key === "ArrowRight" ? (i + 1) % tabs.length
+      : e.key === "ArrowLeft" ? (i - 1 + tabs.length) % tabs.length
+      : e.key === "Home" ? 0
+      : e.key === "End" ? tabs.length - 1
+      : -1;
+    if (next < 0) return;
+    e.preventDefault();
+    const id = tabs[next].id;
+    setTab(id);
+    tabRefs.current[id]?.focus();
+  };
 
   // Kleuren & oppervlak per stijl/categorie
   const paperStyle: React.CSSProperties = isKina
@@ -140,10 +160,17 @@ export function CardLivePreview({ product, text, addons, ribbonColor, lang }: Ca
           return (
             <button
               key={item.id}
+              ref={(el) => {
+                tabRefs.current[item.id] = el;
+              }}
+              id={tabId(item.id)}
               type="button"
               role="tab"
               aria-selected={active}
+              aria-controls={panelId}
+              tabIndex={active ? 0 : -1}
               onClick={() => setTab(item.id)}
+              onKeyDown={onTabKey}
               className={`min-h-11 rounded-full border-0 px-4 text-sm leading-none font-extrabold transition-colors ${
                 active ? "bg-navy text-white" : "bg-transparent text-muted hover:text-navy"
               }`}
@@ -156,6 +183,10 @@ export function CardLivePreview({ product, text, addons, ribbonColor, lang }: Ca
 
       {/* Podium met zacht daglicht-effect */}
       <div
+        id={panelId}
+        role="tabpanel"
+        aria-labelledby={tabId(tab)}
+        tabIndex={0}
         lang={lang}
         className={`relative flex min-h-[460px] items-center justify-center overflow-hidden rounded-[30px] p-7 sm:min-h-[540px] sm:p-10 ${PASTEL_BG[product.pastel]}`}
       >

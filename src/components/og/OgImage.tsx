@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import type { Pastel } from "@/data/types";
 import { t } from "@/i18n";
 
 /*
@@ -10,6 +11,18 @@ import { t } from "@/i18n";
  */
 
 export const OG_SIZE = { width: 1200, height: 630 };
+
+/** Pasteltinten uit het design (CLAUDE.md §2). */
+export const PASTEL_HEX: Record<Pastel, string> = {
+  sand: "#F7EBDA",
+  mint: "#DDF3E6",
+  rose: "#FBE1EA",
+  henna: "#F9D8CE",
+  sky: "#DCEBFF",
+  sun: "#FFF0C4",
+  lilac: "#ECE6FB",
+  peach: "#FFE3D6",
+};
 
 const NAVY = "#1E2A44";
 const ORANGE = "#E5532F";
@@ -25,10 +38,13 @@ export async function renderOgImage({
   title,
   background,
   accent = "#C9952F",
+  subtitle = t.top1,
 }: {
   title: string;
   background: string;
   accent?: string;
+  /** Regel onder de titel (standaard: "Eerst een proefdruk, dan beslissen"). */
+  subtitle?: string;
 }) {
   const font = await loadFont();
   return new ImageResponse(
@@ -52,7 +68,7 @@ export async function renderOgImage({
             <span style={{ color: ORANGE }}>{t.brandB}</span>
           </div>
           <div style={{ display: "flex", marginTop: 48, fontSize: 76, lineHeight: 1.05 }}>{title}</div>
-          <div style={{ display: "flex", marginTop: 28, fontSize: 34, color: BODY }}>{t.top1}</div>
+          <div style={{ display: "flex", marginTop: 28, fontSize: 34, color: BODY }}>{subtitle}</div>
         </div>
         <div
           style={{

@@ -23,9 +23,11 @@ export function ProductCard({ product }: { product: Product }) {
 
   return (
     <article className="relative flex min-w-0 flex-col">
+      {/* Dubbele link (zelfde doel als de naam): verborgen voor schermlezers en uit de tabvolgorde. */}
       <Link
         href={href}
-        aria-label={`${product.name}, ${catLabel} – ${tag}`}
+        aria-hidden="true"
+        tabIndex={-1}
         className={`relative block aspect-[4/5] overflow-hidden rounded-card transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-[3px] hover:shadow-card-hover ${PASTEL_BG[product.pastel]}`}
       >
         {product.image ? (
