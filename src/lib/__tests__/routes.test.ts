@@ -14,13 +14,17 @@ import {
   resolveCatalogSlug,
   resolveCategorySlug,
   searchHref,
+  styleLandingHref,
 } from "../routes";
+import { LANDING_IDS } from "@/data/landings";
+import { landingFilter, matchesFilter } from "../search";
 
 const params = (qs: string) => parseViewParams(new URLSearchParams(qs));
 
 describe("catalog slugs", () => {
   it("resolves every slug and round-trips the path", () => {
-    expect(CATALOG_SLUGS).toHaveLength(CATEGORY_IDS.length + 2);
+    expect(CATALOG_SLUGS).toHaveLength(CATEGORY_IDS.length + LANDING_IDS.length + 2);
+    expect(new Set(CATALOG_SLUGS).size).toBe(CATALOG_SLUGS.length);
     for (const slug of CATALOG_SLUGS) {
       const page = resolveCatalogSlug(slug);
       expect(page).not.toBeNull();
@@ -34,6 +38,23 @@ describe("catalog slugs", () => {
     expect(resolveCatalogSlug("alle-modellen")).toEqual({ kind: "all" });
     expect(resolveCatalogSlug("bestaat-niet")).toBeNull();
     expect(resolveCatalogSlug("zoeken")).toBeNull();
+    expect(resolveCatalogSlug("turkse-trouwkaarten")).toEqual({ kind: "landing", id: "turkish" });
+    expect(resolveCatalogSlug("trouwkaarten-geschept-papier")).toEqual({ kind: "landing", id: "cotton" });
+  });
+  it("links style pills to a style landing when there is one", () => {
+    expect(styleLandingHref("cotton", "wedding")).toBe("/trouwkaarten-geschept-papier");
+    expect(styleLandingHref("seal", "wedding", "asc")).toBe("/trouwkaarten-met-lakzegel?sort=prijs-op");
+    expect(styleLandingHref("foil", "wedding")).toBe("/trouwkaarten?stijl=goudfolie");
+    expect(styleLandingHref("all", "wedding")).toBe("/trouwkaarten");
+    expect(browseHref(landingFilter("turkish"))).toBe("/turkse-trouwkaarten");
+  });
+  it("selects the products of each landing", () => {
+    const ids = (page: Parameters<typeof catalogFilter>[0]) =>
+      PRODUCTS.filter((p) => matchesFilter(p, catalogFilter(page, DEFAULT_VIEW), [])).map((p) => p.id);
+    expect(ids({ kind: "landing", id: "cotton" })).toEqual(["dila", "nora", "nora-mk", "nora-pr"]);
+    expect(ids({ kind: "landing", id: "seal" })).toEqual(["mina", "defne", "nar"]);
+    expect(ids({ kind: "landing", id: "acetate" })).toEqual(["lune", "lune-mk", "lune-mn"]);
+    expect(ids({ kind: "landing", id: "turkish" })).toHaveLength(10);
   });
 });
 

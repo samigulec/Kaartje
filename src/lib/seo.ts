@@ -1,11 +1,21 @@
 import type { Metadata } from "next";
+import { getLanding, LANDINGS } from "@/data/landings";
 import { PRODUCTS } from "@/data/products";
 import { SITE } from "@/data/site";
 import type { Product } from "@/data/types";
 import { t, type Dictionary } from "@/i18n";
 import { fill } from "./format";
 import { getUnitPriceRange } from "./price";
-import { catalogFilter, catalogPath, categoryPath, DEFAULT_VIEW, productPath, ROUTES, type CatalogPage } from "./routes";
+import {
+  catalogFilter,
+  catalogPath,
+  categoryPath,
+  DEFAULT_VIEW,
+  landingPath,
+  productPath,
+  ROUTES,
+  type CatalogPage,
+} from "./routes";
 import { matchesFilter } from "./search";
 
 /*
@@ -24,6 +34,7 @@ export interface PageSeo {
 
 export function getCatalogSeo(page: CatalogPage, dict: Dictionary = t): PageSeo {
   if (page.kind === "category") return dict.seo.categories[page.cat];
+  if (page.kind === "landing") return dict.seo.landings[page.id];
   if (page.kind === "sets") return { ...dict.seo.sets, h1: dict.sets };
   return { ...dict.seo.all, h1: dict.allModels };
 }
@@ -42,8 +53,9 @@ export interface FaqItem {
 }
 
 export function getCatalogContent(page: CatalogPage, dict: Dictionary = t): CatalogContent {
-  if (page.kind === "category") {
-    const { introH, intro, faqH, faqs } = dict.seo.categories[page.cat];
+  if (page.kind === "category" || page.kind === "landing") {
+    const { introH, intro, faqH, faqs } =
+      page.kind === "category" ? dict.seo.categories[page.cat] : dict.seo.landings[page.id];
     return { introH, intro, faqH, faqs };
   }
   const { introH, intro } = page.kind === "sets" ? dict.seo.sets : dict.seo.all;
@@ -154,6 +166,34 @@ export function breadcrumbJsonLd(items: readonly { name: string; path: string }[
   };
 }
 
+/**
+ * Interne links naar de landingspagina's (onder de intro). Alleen op pagina's rond de trouwdag,
+ * niet op verjaardag/vrijgezellenfeest; de huidige landing zelf wordt overgeslagen.
+ */
+export function getLandingLinks(page: CatalogPage, dict: Dictionary = t): { label: string; href: string }[] {
+  const relevant =
+    page.kind === "landing" ||
+    page.kind === "sets" ||
+    page.kind === "all" ||
+    LANDINGS.some((l) => l.cats.includes(page.cat));
+  if (!relevant) return [];
+  return LANDINGS.filter((l) => !(page.kind === "landing" && page.id === l.id)).map((l) => ({
+    label: dict.seo.landings[l.id].link,
+    href: landingPath(l.id),
+  }));
+}
+
+/** Kruimelpad van een catalogus-pagina; landings hangen onder hun categorie (Home › Trouwkaarten › …). */
+export function catalogBreadcrumb(page: CatalogPage, dict: Dictionary = t): { name: string; path: string }[] {
+  const items = [{ name: dict.home, path: ROUTES.home as string }];
+  if (page.kind === "landing") {
+    const parent = getLanding(page.id).parent;
+    items.push({ name: dict.seo.categories[parent].h1, path: categoryPath(parent) });
+  }
+  items.push({ name: getCatalogSeo(page, dict).h1, path: catalogPath(page) });
+  return items;
+}
+
 /** Antwoorden met een placeholder ("[X–Y] werkdagen") horen niet in gestructureerde data. */
 function isPublishable(f: FaqItem): boolean {
   return !/\[[^\]]*\]/.test(f.q + f.a);
@@ -193,10 +233,7 @@ export function catalogJsonLd(page: CatalogPage, dict: Dictionary = t): JsonLd {
         isPartOf: { "@id": `${SITE.siteUrl}/#website` },
         mainEntity: itemListJsonLd(seo.h1, getCatalogProducts(page), dict),
       },
-      breadcrumbJsonLd([
-        { name: dict.home, path: ROUTES.home },
-        { name: seo.h1, path },
-      ]),
+      breadcrumbJsonLd(catalogBreadcrumb(page, dict)),
       ...(faq ? [faq] : []),
     ],
   };

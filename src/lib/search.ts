@@ -1,4 +1,5 @@
 import { isTableCategory, ROWS } from "@/data/categories";
+import { getLanding, type LandingId } from "@/data/landings";
 import type { CategoryId, Product, RowId, StyleId } from "@/data/types";
 import { LOCALE, t, type Dictionary } from "@/i18n";
 import { getFromPrice } from "./price";
@@ -15,7 +16,19 @@ export type BrowseFilter =
   | "invites"
   | "tables"
   | RowId
-  | CategoryId;
+  | CategoryId
+  | LandingFilter;
+
+/** Producten van een landingspagina (data/landings.ts). */
+export type LandingFilter = `landing:${LandingId}`;
+
+export function landingFilter(id: LandingId): LandingFilter {
+  return `landing:${id}`;
+}
+
+export function isLandingFilter(filter: BrowseFilter): filter is LandingFilter {
+  return filter.startsWith("landing:");
+}
 
 export type StyleFilter = "all" | StyleId;
 export type SortOrder = "rec" | "asc" | "desc";
@@ -48,6 +61,10 @@ export function matchesFilter(product: Product, filter: BrowseFilter, favorites:
       return !isTableCategory(product.cat);
     case "tables":
       return isTableCategory(product.cat);
+  }
+  if (isLandingFilter(filter)) {
+    const landing = getLanding(filter.slice("landing:".length) as LandingId);
+    return landing.cats.includes(product.cat) && (!landing.style || product.style === landing.style);
   }
   const row = ROWS.find((r) => r.id === filter);
   if (row) return row.cats.includes(product.cat);
@@ -118,6 +135,7 @@ export function getResultsTitle(state: Pick<BrowseState, "filter" | "query">, di
     case "tables":
       return dict.tables;
   }
+  if (isLandingFilter(state.filter)) return dict.seo.landings[state.filter.slice("landing:".length) as LandingId].h1;
   if (state.filter in dict.rows) return dict.rows[state.filter as RowId].title;
   return dict.seo.categories[state.filter as CategoryId].h1;
 }

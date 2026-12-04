@@ -25,6 +25,8 @@ export type OccasionKey = "all" | CategoryId;
 
 export interface CatalogViewProps {
   title: string;
+  /** Tussenstap in de breadcrumb (landing: Home › Trouwkaarten › …). */
+  parent?: { label: string; href: string };
   filter: BrowseFilter;
   query: string;
   style: StyleFilter;
@@ -42,6 +44,7 @@ export interface CatalogViewProps {
  */
 export function CatalogView({
   title,
+  parent,
   filter,
   query,
   style,
@@ -78,7 +81,16 @@ export function CatalogView({
           <Link href={ROUTES.home} className="inline-flex min-h-11 items-center text-blue no-underline">
             {t.home}
           </Link>{" "}
-          › <span aria-current="page">{title}</span>
+          ›{" "}
+          {parent && (
+            <>
+              <Link href={parent.href} className="inline-flex min-h-11 items-center text-blue no-underline">
+                {parent.label}
+              </Link>{" "}
+              ›{" "}
+            </>
+          )}
+          <span aria-current="page">{title}</span>
         </nav>
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>

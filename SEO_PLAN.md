@@ -34,7 +34,7 @@
 
 ## 1. Anahtar kelime ve sayfa haritası
 
-Hedef URL'ler mevcut route'lar (`src/lib/routes.ts`). ⏳ = yeni route, **karar bekliyor** (§4).
+Hedef URL'ler `src/lib/routes.ts` içinde. 🆕 = bu oturumda açılan landing sayfası (§4).
 
 ### 1.1 Trouwkaarten (head + long-tail)
 | | |
@@ -53,7 +53,7 @@ Hedef URL'ler mevcut route'lar (`src/lib/routes.ts`). ⏳ = yeni route, **karar 
 | Long-tail | `trouwkaart handgeschept papier met lint`, `trouwkaart met strik`, `trouwkaart met satijnen lint`, `trouwkaart scheprand`, `verlovingskaart handgeschept papier`, `katoenpapier trouwkaart` |
 | Niyet | Ticari |
 | Rekabet | **Orta** (head) · **Düşük** (`… met lint`, `… met strik`, `scheprand`) |
-| Hedef URL | şimdilik `/trouwkaarten` (+ `/verlovingskaarten`), ⏳ `/trouwkaarten-geschept-papier` |
+| Hedef URL | 🆕 `/trouwkaarten-geschept-papier` (+ `/trouwkaarten`, `/verlovingskaarten`) |
 | Not | Rakiplerin çoğu "handgeschept **look**" (kendin yırt). Gerçek el yapımı kağıt + saten kurdele bir farklılaştırıcı — ama **ürün gerçekten el yapımı mı, yoksa görünüm mü, sahip doğrulamalı** (§5). |
 
 ### 1.3 Lakzegel
@@ -63,7 +63,7 @@ Hedef URL'ler mevcut route'lar (`src/lib/routes.ts`). ⏳ = yeni route, **karar 
 | Long-tail | `trouwkaart lakzegel`, `uitnodiging met lakzegel`, `waxzegel trouwkaart`, `envelop met lakzegel` |
 | Niyet | Ticari |
 | Rekabet | **Orta** |
-| Hedef URL | `/trouwkaarten` (+ ürün `/trouwkaarten/mina`), ⏳ `/trouwkaarten-met-lakzegel` |
+| Hedef URL | 🆕 `/trouwkaarten-met-lakzegel` (+ `/trouwkaarten`, ürün `/trouwkaarten/mina`) |
 
 ### 1.4 Acryl / kalkpapier / transparante trouwkaarten
 | | |
@@ -72,8 +72,8 @@ Hedef URL'ler mevcut route'lar (`src/lib/routes.ts`). ⏳ = yeni route, **karar 
 | Long-tail | `doorzichtige trouwkaart`, `trouwkaart acetaat`, `trouwkaarten kalkpapier` (→ vellum), `acryl trouwkaarten` / `plexiglas trouwkaart` (**bkz. not**) |
 | Niyet | Ticari |
 | Rekabet | **Orta** (transparant, kalkpapier) · **Orta–Yüksek** (acryl) |
-| Hedef URL | `/trouwkaarten` (Lune), `/programma-menukaarten` (vellum omslag) · ⏳ `/transparante-trouwkaarten` |
-| Not | **Bizim stilimiz `Acetaat`, acryl değil.** Rakiplerin acryl kartları 2 mm sert plaka. Title/description/H1'de "acryl" yazmak yanıltıcı olur; bu yüzden sadece site içi arama eş anlamlısı olarak eklendi. "Kalkpapier" = bizdeki *vellum omslag* (şu an yalnızca programma/menu tipinde). |
+| Hedef URL | 🆕 `/transparante-trouwkaarten` (Lune seti), `/programma-menukaarten` (vellum omslag) |
+| Not | **Sahip onayladı: malzeme acetaat (ince, esnek), acryl değil.** Rakiplerin acryl kartları 2 mm sert plaka. "acryl" title/description/H1'de kullanılmaz; sadece site içi arama eş anlamlısı ve landing SSS'sinde "acetaat vs acryl" açıklaması olarak geçer. "Kalkpapier" = bizdeki *vellum omslag* (şu an yalnızca programma/menu tipinde). |
 
 ### 1.5 Verlovingskaarten
 | | |
@@ -91,7 +91,7 @@ Hedef URL'ler mevcut route'lar (`src/lib/routes.ts`). ⏳ = yeni route, **karar 
 | Long-tail | `kina uitnodiging` (ı'sız yazım), `hennafeest uitnodiging`, `kına gecesi davetiye`, `kina davetiyesi nederland`, `turkse trouwkaart nederlands`, `trouwkaart turks en nederlands`, `düğün davetiyesi nederland`, `wat is een kına-avond` (bilg.) |
 | Niyet | Ticari (+ bilg.) |
 | Rekabet | **Düşük** (kına/henna) · **Düşük–Orta** (turkse/tweetalig) |
-| Hedef URL | `/kina-uitnodigingen` (henna terimleriyle güçlendirildi) · Türk/iki dilli düğün için şimdilik `/trouwkaarten`, ⏳ `/turkse-trouwkaarten` |
+| Hedef URL | `/kina-uitnodigingen` (henna terimleriyle güçlendirildi) · 🆕 `/turkse-trouwkaarten` (düğün + nişan + kına, 10 model) |
 | Not | Markanın asıl hedef kitlesi; en hızlı kazanım alanı. Editörde NL/TR/EN şablon + `latin-ext` font zaten var (gerçek bir USP). |
 
 ### 1.7 Save the date
@@ -147,9 +147,9 @@ Hedef URL'ler mevcut route'lar (`src/lib/routes.ts`). ⏳ = yeni route, **karar 
 Öncelik sırasıyla:
 
 1. **`henna avond uitnodiging` / `kina uitnodigingen` / `kına gecesi davetiye`** → `/kina-uitnodigingen`. SERP'te ticari NL sayfası yok (Pinterest/Etsy). ✅ Title, H1, description, intro ve SSS henna terimleriyle güncellendi.
-2. **`turkse trouwkaarten` / `tweetalige trouwkaarten` / `trouwkaart turks en nederlands`** → şimdilik `/trouwkaarten` (+SSS "Kan de tekst in het Turks of in twee talen?"). Gerçek ivme için ⏳ `/turkse-trouwkaarten` hub'ı (§4, öneri #1).
-3. **`trouwkaarten (hand)geschept papier met lint` / `trouwkaart met strik` / `scheprand`** → `/trouwkaarten` (+Dila ürün sayfası). ✅ Title + description + intro + arama eş anlamlıları. ⏳ Yeterli model olunca landing.
-4. **`transparante trouwkaarten` / `trouwkaarten kalkpapier`** → `/trouwkaarten` (Lune) ve `/programma-menukaarten` (vellum). ✅ Description ve SSS'de doğru terimle. **`acryl` yalnızca ürün gerçekten acryl olursa hedeflenmeli.**
+2. **`turkse trouwkaarten` / `tweetalige trouwkaarten` / `trouwkaart turks en nederlands`** → ✅ 🆕 `/turkse-trouwkaarten` hub'ı (footer'dan site genelinde link).
+3. **`trouwkaarten (hand)geschept papier met lint` / `trouwkaart met strik` / `scheprand`** → ✅ 🆕 `/trouwkaarten-geschept-papier` + `/trouwkaarten` metinleri + arama eş anlamlıları.
+4. **`transparante trouwkaarten` / `trouwkaarten kalkpapier`** → ✅ 🆕 `/transparante-trouwkaarten` ve `/programma-menukaarten` (vellum). **`acryl` hedeflenmiyor (ürün acetaat).**
 5. **`naamkaartjes bruiloft`, `menukaart bruiloft`, `dagprogramma bruiloft`** → mevcut kategori sayfaları; ✅ H1/title güncellendi.
 
 ---
@@ -160,7 +160,7 @@ Hedef URL'ler mevcut route'lar (`src/lib/routes.ts`). ⏳ = yeni route, **karar 
 |---|---|---|
 | Canonical | ✅ | Her sayfada query'siz canonical (`?stijl=`, `?sort=`, `?groep=` → temel URL). Ürün sayfaları kendi canonical'ı. |
 | `noindex` | ✅ | `/zoeken`, `/favorieten` → `noindex, follow`, sitemap'te yok. robots.txt'de **engellenmiyor** (doğru: engellense noindex görülmez). |
-| sitemap.xml | ✅ | Ana sayfa + 10 katalog + 24 ürün sayfası. Yeni landing route'lar `CATALOG_SLUGS` üzerinden otomatik girer. |
+| sitemap.xml | ✅ | Ana sayfa + 14 katalog (8 kategori, 4 landing, sets, alle-modellen) + 24 ürün = 39 URL. |
 | robots.txt | ✅ | `Allow: /` + sitemap. Canlıda `NEXT_PUBLIC_SITE_URL` gerçek alan adı olmalı (şu an `merk.example`). |
 | hreflang | ➖ (bilinçli) | Site tek dilli (NL). TR/BE/DE açılınca: ayrı URL öneki (`/tr`, `/nl-be`, `/de`), her sayfada `alternates.languages` + `x-default`; `html lang` ve `og:locale` dile göre. BE için ayrı içerik yoksa hreflang `nl` yeterli. |
 | JSON-LD Organization + WebSite + SearchAction | ✅ | Ana sayfada. Eksik: `logo`, `contactPoint`, `sameAs` (marka/iletişim bilgisi gelince). |
@@ -173,42 +173,42 @@ Hedef URL'ler mevcut route'lar (`src/lib/routes.ts`). ⏳ = yeni route, **karar 
 | Title / description uzunluğu | ✅ | Title ≤ 60 karakter (+ " \| [merk]"), description ≤ 160; testle korunuyor. |
 | Benzersiz kategori içeriği | ✅ yeni | Önce 10 katalog sayfasında H1 + ürün ızgarası dışında her şey aynıydı (aynı SSS + editoryal). Şimdi her sayfada kısa intro + kategoriye özel SSS. |
 | Ürün sayfası title | ✅ düzeltildi | `Ayla – Trouwkaarten` → `Ayla – Trouwkaart met goudfolie` (stil long-tail'i). |
-| İç linkler | ✅ / ⚠️ | Header mega menü, footer, OccasionStrip, ürün kartları → kategori/ürün. Stil pill'leri query URL'sine gider (canonical'a toplanıyor, doğru). Landing açılırsa stil pill'i landing'e bağlanmalı (§4). |
+| İç linkler | ✅ | Header mega menü, footer, OccasionStrip, ürün kartları → kategori/ürün. Landing'ler: footer'da "Turkse trouwkaarten", düğün günüyle ilgili tüm katalog sayfalarında intro altında "Populair" link satırı, landing'de 3 seviyeli breadcrumb (Home › Trouwkaarten › …), stil landing'inde stil pill'leri diğer landing'lere gider. |
 | OG görselleri | ✅ | Ana sayfa, kategori ve ürün başına `next/og` görseli. |
 | Dil / karakter | ✅ | `lang="nl"`, `og:locale=nl_NL`, `latin-ext` fontlar. |
 | Site içi arama | ✅ iyileşti | Vulwoorden ("met", "en", "voor"…) yok sayılıyor: "trouwkaart met lint" artık sonuç buluyor. Yeni NL eş anlamlılar (bkz. §6). |
 
 ---
 
-## 4. Yeni landing route'lar — **karar bekliyor**
+## 4. Landing route'lar — **açıldı** (sahip kararı: "hepsi şimdi")
 
-### Artılar / eksiler
-- **Artı:** `trouwkaarten geschept papier`, `turkse trouwkaarten` gibi niş terimler için kendi title/H1/intro'su olan, indekslenebilir bir sayfa; şu an bu kombinasyonlar `?stijl=` ile yalnızca canonical'a katlanan filtreler.
-- **Eksi (önemli):** Şu an stil başına trouwkaart sayısı **1** (Ayla foil, Lune acetaat, Dila geschept, Mina lakzegel, Eda minimal). 1 ürünlük landing = *thin content*; Google'da kategori sayfasıyla yarışır (kannibalizasyon) ve kalite sinyalini düşürür.
-- **Kural önerisi:** Landing ancak **≥ 4–6 model** + benzersiz 2–3 paragraf + kendi SSS'si olduğunda açılsın.
+| URL | Hedef terimler | Ürünler | Breadcrumb |
+|---|---|---|---|
+| `/turkse-trouwkaarten` | turkse / tweetalige trouwkaarten, trouwkaart turks en nederlands, nişan, kına gecesi davetiye | düğün + nişan + kına (10) | Home › Trouwkaarten › Turkse & tweetalige trouwkaarten |
+| `/trouwkaarten-geschept-papier` | trouwkaarten (hand)geschept papier, met lint / strik, scheprand | geschept papier, düğün günü kategorileri (4: Dila, Nora seti) | Home › Trouwkaarten › … |
+| `/trouwkaarten-met-lakzegel` | trouwkaarten met lakzegel, waxzegel | lakzegel (3: Mina, Defne, Nar) | Home › Trouwkaarten › … |
+| `/transparante-trouwkaarten` | transparante / doorzichtige trouwkaarten, acetaat | acetaat (3: Lune seti) | Home › Trouwkaarten › … |
 
-### Öneri sırası
-1. **`/turkse-trouwkaarten`** (alternatif ad: `/tweetalige-trouwkaarten`) — Düğün + nişan + kına modellerini (10 model; save the date ile 12) ve TR/iki dilli şablonu öne çıkaran hub. Thin değil, en düşük rekabet, hedef kitleyle birebir. **Şimdi açılabilir.**
-2. **`/trouwkaarten-geschept-papier`** — 4+ geschept papier modeli olunca (şu an Dila + Nora seti).
-3. **`/trouwkaarten-met-lakzegel`** — 4+ lakzegel modeli olunca.
-4. **`/transparante-trouwkaarten`** — 4+ acetaat/transparan model olunca. **"acryl" ancak ürün gerçekten acryl ise.**
+"Düğün günü kategorileri" = trouwkaart, verloving, kına, save the date, tafelkaartjes, programma & menu (verjaardag ve vrijgezellenfeest hariç).
 
-### Uygulama planı (onay gelince)
-- `src/lib/routes.ts`: `CatalogPage`'e `{ kind: "landing"; id: LandingId }` ekle; `LANDING_SLUGS` + `LANDINGS` config (filtre: kategori listesi + stil). `CATALOG_SLUGS`'a eklenince `generateStaticParams` ve `sitemap.ts` otomatik.
-- `src/lib/seo.ts`: `getCatalogSeo` / `getCatalogContent` / `catalogJsonLd` landing'i destekler; breadcrumb: Home › Trouwkaarten › Geschept papier.
-- Canonical: landing kendi URL'si; `/trouwkaarten?stijl=geschept-papier` → **landing'e** canonical (ya da 301), çift içerik olmasın.
-- İç linkleme: kategori sayfasındaki stil pill'i landing varsa ona gider; footer "Uitnodigingen" sütununa en fazla 2–3 landing linki; kategori intro'sunda doğal metin linki; ilgili ürün sayfası breadcrumb'ında landing.
-- `nl.ts → seo.landings.*` (title, description, h1, introH, intro, faqs) + `tr.ts` karşılığı; testler.
+**Uygulama:**
+- `src/data/landings.ts`: landing config (kategoriler, sabit stil, breadcrumb ebeveyni, OG rengi).
+- `src/lib/routes.ts`: `LANDING_SLUGS`, `CatalogPage` → `{ kind: "landing" }`, `landingPath`, `styleLandingHref`; `CATALOG_SLUGS` üzerinden `generateStaticParams`, sitemap ve OG görseli otomatik.
+- `src/lib/search.ts`: `landing:<id>` filtresi (`matchesFilter`, `getResultsTitle`).
+- `src/lib/seo.ts`: landing title/H1/description/intro/SSS (`seo.landings`), FAQPage, 3 seviyeli `BreadcrumbList`, `getLandingLinks`.
+- Canonical: her landing kendi URL'si. `/trouwkaarten?stijl=geschept-papier` gibi filtreler eskisi gibi `/trouwkaarten`'a canonical (filtre görünümü; sayfa statik kalsın diye query'ye göre canonical değiştirilmedi). Landing'in kendisi daha zengin içerikle bu terimleri hedefliyor.
+
+**⚠️ Risk (bilinçli kabul edildi):** Stil landing'lerinde şu an 3–4 model var. Google bunları "ince" bulursa sıralama zayıf kalır ya da `/trouwkaarten` ile yarışabilir. Önlem: her landing'de benzersiz intro + 3 özel SSS var. Takip: Search Console'da 4–8 hafta sonra bu URL'lerin gösterim/tıklamasına bakın; her stile yeni model eklendikçe güçlenir (hedef ≥ 6). Gerekirse bir landing'i `noindex` yapmak tek satır.
 
 ---
 
 ## 5. Sahibe sorular (ürün–anahtar kelime uyumu)
 
 1. **Geschept papier:** Kağıt gerçekten el yapımı (handgeschept, scheprand) mı, yoksa "handgeschept look" mu? Metinlerde "handgeschept papier" kullanıldı (mevcut `nl.ts` ve NOTES'taki fiziksel ürün tanımına göre). Look ise metinler "handgeschept look" olarak değişmeli.
-2. **Acetaat vs acryl:** Transparan kart acetaat mı (ince, esnek) yoksa acryl/plexiglas (2 mm sert) mi? Acryl ise `acryl trouwkaarten` ayrı bir hedef olur; değilse acryl terimi sadece site içi aramada kalır.
+2. ~~**Acetaat vs acryl**~~ → **cevaplandı: acetaat.** "acryl" hedeflenmiyor.
 3. **İki dilli kart:** Bir kartta NL + TR metin birlikte basılabilir mi (SSS'de "kan ook" deniyor)? Değilse SSS cevabı düzeltilmeli.
 4. **Vellum/kalkpapier:** Davetiyelerde de vellum omslag olacak mı? Olursa `trouwkaarten kalkpapier` güçlü bir hedef olur.
-5. **Landing route'lar:** §4'teki sıraya onay; özellikle `/turkse-trouwkaarten` mı `/tweetalige-trouwkaarten` mı (ya da ikisi: biri canonical)?
+5. ~~**Landing route'lar**~~ → **cevaplandı: dördü de açıldı** (§4).
 
 ---
 
@@ -228,7 +228,8 @@ Hedef URL'ler mevcut route'lar (`src/lib/routes.ts`). ⏳ = yeni route, **karar 
 - `src/components/home/Faq.tsx`: `items`/`title` prop'ları; tüm cevaplar HTML'de (`hidden`).
 - `src/components/home/LowerSections.tsx`: kategori SSS'sini alır (önce kategoriye özel, sonra genel sorular).
 - `src/app/page.tsx` + `HeroCarousel.tsx`: sabit `sr-only` H1, slayt başlığı H2 (görünüm aynı).
-- Testler: uzun kuyruk aramalar, ürün title'ları, FAQPage JSON-LD, intro/SSS benzersizliği ve yer tutucu kontrolü, title/description uzunlukları.
+- 4 landing route (§4): `data/landings.ts`, `routes.ts`, `search.ts`, `seo.ts`, `CatalogRoute`/`CatalogView` (3 seviyeli breadcrumb), `CatalogIntro` ("Populair" link satırı), footer linki, landing OG renkleri; `nl.ts`/`tr.ts` → `seo.landings`.
+- Testler: landing slug'ları ve ürün seçimi, stil pill → landing linkleri, landing breadcrumb/SSS/iç linkler, uzun kuyruk aramalar, ürün title'ları, FAQPage JSON-LD, intro/SSS benzersizliği ve yer tutucu kontrolü, title/description uzunlukları.
 
 ---
 
@@ -236,7 +237,7 @@ Hedef URL'ler mevcut route'lar (`src/lib/routes.ts`). ⏳ = yeni route, **karar 
 
 Ticari sayfalara iç link taşıyacak kısa rehberler (sadece gerçek bilgiyle, uydurma istatistik yok):
 - `Wat zet je op een trouwkaart?` (+ NL/TR örnek metinler) → `/trouwkaarten`
-- `Tweetalige trouwkaart: voorbeeldteksten Nederlands–Turks` → ⏳ `/turkse-trouwkaarten`
+- `Tweetalige trouwkaart: voorbeeldteksten Nederlands–Turks` → `/turkse-trouwkaarten`
 - `Wat is een kına-avond?` → `/kina-uitnodigingen`
 - `Wanneer verstuur je trouwkaarten en save the dates?` (bestelplanner'a link) → `/save-the-date`
 - `Geschept papier, lakzegel of goudfolie: welke stijl past bij jullie?` → stil landing'leri

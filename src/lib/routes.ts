@@ -1,11 +1,13 @@
+import { getStyleLanding, type LandingId } from "@/data/landings";
 import type { CategoryId, RowId, StyleId } from "@/data/types";
-import type { BrowseFilter, SortOrder, StyleFilter } from "./search";
+import { isLandingFilter, landingFilter, type BrowseFilter, type SortOrder, type StyleFilter } from "./search";
 
 /*
  * URL-structuur van de catalogus (pure functies). Nederlandse slugs, omdat ze
  * zichtbaar zijn in de adresbalk en meetellen voor SEO.
  *
  *   /trouwkaarten …               één route per categorie
+ *   /turkse-trouwkaarten …        landingspagina's (data/landings.ts)
  *   /sets, /alle-modellen         overzichten
  *   /alle-modellen?groep=…        groepen (rijen op de homepage, menu-kolommen)
  *   /zoeken?q=…, /favorieten      niet geïndexeerd
@@ -29,6 +31,13 @@ export const CATEGORY_SLUGS: Record<CategoryId, string> = {
   std: "save-the-date",
   place: "tafelkaartjes",
   program: "programma-menukaarten",
+};
+
+export const LANDING_SLUGS: Record<LandingId, string> = {
+  turkish: "turkse-trouwkaarten",
+  cotton: "trouwkaarten-geschept-papier",
+  seal: "trouwkaarten-met-lakzegel",
+  acetate: "transparante-trouwkaarten",
 };
 
 export const STYLE_SLUGS: Record<StyleId, string> = {
@@ -64,19 +73,29 @@ export const PARAM = {
 } as const;
 
 /** Pagina's onder /[categorie]. */
-export type CatalogPage = { kind: "category"; cat: CategoryId } | { kind: "sets" } | { kind: "all" };
+export type CatalogPage =
+  | { kind: "category"; cat: CategoryId }
+  | { kind: "landing"; id: LandingId }
+  | { kind: "sets" }
+  | { kind: "all" };
 
 const SETS_SLUG = ROUTES.sets.slice(1);
 const ALL_SLUG = ROUTES.all.slice(1);
 
 /** Alle slugs voor /[categorie] (generateStaticParams, sitemap). */
-export const CATALOG_SLUGS: readonly string[] = [...Object.values(CATEGORY_SLUGS), SETS_SLUG, ALL_SLUG];
+export const CATALOG_SLUGS: readonly string[] = [
+  ...Object.values(CATEGORY_SLUGS),
+  ...Object.values(LANDING_SLUGS),
+  SETS_SLUG,
+  ALL_SLUG,
+];
 
 function invert<K extends string>(map: Record<K, string>): Map<string, K> {
   return new Map(Object.entries(map).map(([k, v]) => [v as string, k as K]));
 }
 
 const CATEGORY_BY_SLUG = invert(CATEGORY_SLUGS);
+const LANDING_BY_SLUG = invert(LANDING_SLUGS);
 const STYLE_BY_SLUG = invert(STYLE_SLUGS);
 const SORT_BY_SLUG = invert(SORT_SLUGS);
 const GROUP_BY_SLUG = invert(GROUP_SLUGS);
@@ -84,8 +103,24 @@ const GROUP_BY_SLUG = invert(GROUP_SLUGS);
 export function resolveCatalogSlug(slug: string): CatalogPage | null {
   if (slug === SETS_SLUG) return { kind: "sets" };
   if (slug === ALL_SLUG) return { kind: "all" };
+  const landing = LANDING_BY_SLUG.get(slug);
+  if (landing) return { kind: "landing", id: landing };
   const cat = CATEGORY_BY_SLUG.get(slug);
   return cat ? { kind: "category", cat } : null;
+}
+
+export function landingPath(id: LandingId): string {
+  return `/${LANDING_SLUGS[id]}`;
+}
+
+/**
+ * Link voor een stijl-pill buiten de eigen pagina: de stijl-landing als die er is,
+ * anders de categorie met ?stijl=… ("Alle stijlen" = de categorie zelf).
+ */
+export function styleLandingHref(style: StyleFilter, fallbackCat: CategoryId, sort: SortOrder = "rec"): string {
+  const landing = style === "all" ? null : getStyleLanding(style);
+  if (landing) return landingPath(landing.id) + buildQueryString({ sort });
+  return categoryPath(fallbackCat) + buildQueryString({ style, sort });
 }
 
 export function categoryPath(cat: CategoryId): string {
@@ -103,6 +138,7 @@ export function resolveCategorySlug(slug: string): CategoryId | null {
 export function catalogPath(page: CatalogPage): string {
   if (page.kind === "sets") return ROUTES.sets;
   if (page.kind === "all") return ROUTES.all;
+  if (page.kind === "landing") return landingPath(page.id);
   return categoryPath(page.cat);
 }
 
@@ -154,6 +190,7 @@ const ROW_TARGET: Record<RowId, BrowseFilter> = {
 export function browseHref(filter: BrowseFilter, opts: { style?: StyleFilter; sort?: SortOrder } = {}): string {
   const target = filter in ROW_TARGET ? ROW_TARGET[filter as RowId] : filter;
   const view = { style: opts.style, sort: opts.sort };
+  if (isLandingFilter(target)) return landingPath(target.slice("landing:".length) as LandingId) + buildQueryString(view);
   switch (target) {
     case "all":
       return ROUTES.all + buildQueryString(view);
@@ -177,6 +214,7 @@ export function searchHref(query: string, view: Partial<Omit<ViewParams, "query"
 /** Het filter dat bij een catalogus-pagina + query hoort. */
 export function catalogFilter(page: CatalogPage, view: Pick<ViewParams, "group">): BrowseFilter {
   if (page.kind === "category") return page.cat;
+  if (page.kind === "landing") return landingFilter(page.id);
   if (page.kind === "sets") return "set";
   return view.group ?? "all";
 }

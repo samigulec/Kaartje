@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { MobileBar } from "@/components/layout/MobileBar";
 import { t } from "@/i18n";
 import { CATALOG_SLUGS, catalogPath, resolveCatalogSlug } from "@/lib/routes";
-import { catalogJsonLd, getCatalogContent, getCatalogSeo, pageMetadata } from "@/lib/seo";
+import { catalogJsonLd, getCatalogContent, getCatalogSeo, getLandingLinks, pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ categorie: string }> };
 
@@ -34,7 +34,7 @@ export default async function CatalogPage({ params }: Props) {
     <>
       <main>
         <CatalogRoute page={page} />
-        <CatalogIntro content={content} />
+        <CatalogIntro content={content} links={getLandingLinks(page)} />
         <LowerSections faqs={faqs} faqTitle={content.faqH} />
       </main>
       <MobileBar />

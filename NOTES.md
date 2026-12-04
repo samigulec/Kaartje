@@ -193,11 +193,15 @@ Ayrıntılar, anahtar kelime haritası ve gerekçeler: **[SEO_PLAN.md](SEO_PLAN.
 - `nl.ts → searchKeywords`: acryl, kalkpapier, transparante, naamkaartjes, menukaart, henna-avond, strik/lint, handgeschept, tweetalig… + `stopWords` ("trouwkaart met lint" artık bulunuyor).
 - `CatalogIntro` (ürün ızgarasının altında, mevcut `bg-soft2` panel stili), kategoriye özel SSS (`LowerSections`/`Faq` prop'ları), FAQPage JSON-LD (yer tutucu içeren cevaplar hariç), CollectionPage `@id`/`isPartOf`.
 - `Faq`: tüm cevaplar HTML'de (`hidden`). Ana sayfa: `sr-only` H1, slayt başlığı H2 (aynı görünüm).
-- `tr.ts` aynı yapıya getirildi. Testler eklendi (toplam 51 test).
+- `tr.ts` aynı yapıya getirildi. Testler eklendi (toplam 54 test).
 
-**Sahibin kararı / doğrulaması gereken:**
-1. Yeni landing route'lar (SEO_PLAN §4): öneri `/turkse-trouwkaarten` şimdi; geschept papier / lakzegel / transparant landing'leri 4+ model olunca (şu an stil başına 1 trouwkaart → thin content riski).
-2. Kağıt gerçekten handgeschept mi, "look" mu? Transparan kart acetaat mı, acryl mi? Bir kartta NL + TR birlikte basılabiliyor mu? (SEO_PLAN §5)
+**Landing route'lar (sahip kararı: dördü de şimdi):** `/turkse-trouwkaarten` (10 model), `/trouwkaarten-geschept-papier` (4), `/trouwkaarten-met-lakzegel` (3), `/transparante-trouwkaarten` (3). Config `src/data/landings.ts`; her birinde kendi title/H1/intro/3 SSS, FAQPage + 3 seviyeli BreadcrumbList, sitemap ve OG görseli. İç link: footer ("Turkse trouwkaarten"), düğün günüyle ilgili katalog sayfalarında intro altındaki "Populair" satırı, stil landing'lerinde stil pill'leri. Stil landing'leri az modelli (ince içerik riski bilinçli kabul edildi, SEO_PLAN §4).
+
+**Sahip onayı:** Transparan kart **acetaat** (acryl değil) → "acryl" hiçbir title/H1'de yok.
+
+**Hâlâ açık (SEO_PLAN §5):**
+1. Kağıt gerçekten handgeschept mi, yoksa "look" mu?
+2. Bir kartta NL + TR birlikte basılabiliyor mu (SSS'de "kan ook" yazıyor)?
 3. Product JSON-LD için gerçek ürün fotoğrafı (`image`) ve Organization için logo/iletişim.
 
-**Doğrulama:** `npm run lint`, `npm run typecheck`, `npm test` ve `npm run build` (78/78 statik sayfa, ürün OG görselleri dahil) temiz. Not: bu sandbox Google Fonts'a erişemediği için build `NEXT_FONT_GOOGLE_MOCKED_RESPONSES` ile çalıştırıldı; normal ortamda ek ayar gerekmez.
+**Doğrulama:** `npm run lint`, `npm run typecheck`, `npm test` ve `npm run build` (86/86 statik sayfa, landing ve ürün OG görselleri dahil) temiz. Not: bu sandbox Google Fonts'a erişemediği için build `NEXT_FONT_GOOGLE_MOCKED_RESPONSES` ile çalıştırıldı; normal ortamda ek ayar gerekmez.

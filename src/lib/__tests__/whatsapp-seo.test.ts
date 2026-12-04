@@ -2,12 +2,15 @@ import { describe, expect, it } from "vitest";
 import { getProduct, PRODUCTS } from "@/data/products";
 import { calculateQuote, getUnitPriceRange } from "../price";
 import { CATEGORY_IDS } from "@/data/categories";
+import { LANDING_IDS } from "@/data/landings";
+import { LANDING_SLUGS } from "../routes";
 import { t } from "@/i18n";
 import { tr } from "@/i18n/tr";
 import {
   catalogJsonLd,
   getCatalogContent,
   getCatalogProducts,
+  getLandingLinks,
   getProductSeo,
   homeJsonLd,
   productPageJsonLd,
@@ -101,6 +104,24 @@ describe("seo", () => {
       }
       expect(intros.size).toBe(CATEGORY_IDS.length);
     }
+  });
+  it("gives landings their own content, breadcrumb and internal links", () => {
+    type Graph = { "@graph": { "@type": string; itemListElement?: { name: string }[]; mainEntity?: unknown }[] };
+    for (const id of LANDING_IDS) {
+      const page = { kind: "landing", id } as const;
+      const c = getCatalogContent(page);
+      expect(c.faqs).toHaveLength(3);
+      expect(c.intro + JSON.stringify(t.seo.landings[id])).not.toMatch(/\bacryl trouwkaart/i);
+      const ld = catalogJsonLd(page) as Graph;
+      const crumbs = ld["@graph"].find((n) => n["@type"] === "BreadcrumbList")!.itemListElement!.map((i) => i.name);
+      expect(crumbs).toEqual(["Home", "Trouwkaarten", t.seo.landings[id].h1]);
+      expect(getLandingLinks(page).map((l) => l.href)).not.toContain(`/${LANDING_SLUGS[id]}`);
+      expect(getLandingLinks(page)).toHaveLength(LANDING_IDS.length - 1);
+      expect(t.seo.landings[id].title.length).toBeLessThanOrEqual(60);
+      expect(t.seo.landings[id].description.length).toBeLessThanOrEqual(160);
+    }
+    expect(getLandingLinks({ kind: "category", cat: "wedding" })).toHaveLength(LANDING_IDS.length);
+    expect(getLandingLinks({ kind: "category", cat: "bday" })).toEqual([]);
   });
   it("keeps meta descriptions within ~160 characters", () => {
     for (const cat of CATEGORY_IDS) {

@@ -500,6 +500,109 @@ export const tr: Dictionary = {
       intro:
         "Burada tüm modelleri bulursunuz: düğün, nişan ve kına davetiyeleri, save the date kartları, doğum günü ve bekarlığa veda davetiyeleri, ayrıca masa, program ve menü kartları. Daha hızlı seçmek için kutlamaya ya da stile göre filtreleyin.",
     },
+    landings: {
+      turkish: {
+        link: "Türkçe davetiyeler",
+        h1: "Türkçe ve iki dilli düğün davetiyeleri",
+        title: "Türkçe düğün davetiyesi, Hollandaca–Türkçe iki dilli",
+        description:
+          "Türkçe ve iki dilli düğün, nişan ve kına davetiyeleri. Metin Türkçe, Hollandaca ya da ikisi birden; Türkçe karakterler doğru basılır. Önce numune.",
+        introH: "Hem Türkçe hem Hollandaca davetiyeler",
+        intro:
+          "Aileniz hem Hollanda’da hem Türkiye’de mi? O zaman davetiyeyi herkesin okuyabilmesini istersiniz. Her modelde canlı önizlemede Türkçe, Hollandaca ya da İngilizce örnek metni seçebilir, iki dili aynı karta koyabilirsiniz; ı, ğ, ş ve İ gibi harfler doğru basılır. Böylece düğün, nişan ve kına davetiyelerini aynı tarzda sipariş edersiniz.",
+        faqH: "Türkçe davetiyeler hakkında sorular",
+        faqs: [
+          {
+            q: "Türkçe ve Hollandaca aynı kartta olabilir mi?",
+            a: "Evet. İki metni önizlemeye yazın ya da neyin nereye geleceğini bize iletin; tasarım ekibimiz yerleşimi ücretsiz düzenler, iki dil de rahatça okunur.",
+          },
+          {
+            q: "Türkçe harfler doğru basılıyor mu?",
+            a: "Evet. Kartlardaki yazı tipleri ı, İ, ğ, ş, ç, ö ve ü gibi tüm Türkçe karakterleri destekler. Önizlemede metninizi hemen görürsünüz.",
+          },
+          {
+            q: "Nişan ve kına davetiyeleriniz de var mı?",
+            a: "Evet, bu sayfada düğün, nişan ve kına davetiyeleri var. Set modellerinde masa ve menü kartlarını da aynı tasarımda sipariş edebilirsiniz.",
+          },
+        ],
+      },
+      cotton: {
+        link: "El yapımı kağıt",
+        h1: "El yapımı kağıt düğün davetiyeleri",
+        title: "El yapımı kağıt ve saten kurdeleli düğün davetiyesi",
+        description:
+          "Yırtık kenarlı el yapımı kağıt ve beş renk saten kurdeleli düğün ve nişan davetiyeleri, uyumlu masa kartlarıyla. Önce numune.",
+        introH: "Yırtık kenarlı el yapımı kağıt ve kurdele",
+        intro:
+          "El yapımı kağıdın yumuşak, düzensiz bir kenarı ve hissedilen bir dokusu vardır: her kart biraz farklıdır. Biz onu çikolata kahve, krem, bordo, zümrüt yeşili ya da lacivert saten kurdeleyle birleştiriyoruz. Düğün için Dila’yı, nişan, masa kartı ve program için Nora setini seçin.",
+        faqH: "El yapımı kağıt hakkında sorular",
+        faqs: [
+          {
+            q: "El yapımı kağıt nedir?",
+            a: "Rulodan kesilmek yerine kalıptan tek tek çekilen kağıttır. Bu yüzden yumuşak, tırtıklı bir kenarı ve doğal bir dokusu olur.",
+          },
+          {
+            q: "Hangi kurdele renkleri var?",
+            a: "Çikolata kahve, krem, bordo, zümrüt yeşili ve lacivert. Rengi eklentilerden seçersiniz; önizlemede kurdeleyi hemen görürsünüz.",
+          },
+          {
+            q: "Her kart tam olarak aynı boyutta mı?",
+            a: "Tırtıklı kenar nedeniyle her kartın şekli çok az farklıdır; bu el yapımı kağıdın doğasıdır. Kağıdı elinizde hissetmek için önce numune isteyin.",
+          },
+        ],
+      },
+      seal: {
+        link: "Mühürlü davetiyeler",
+        h1: "Mühürlü düğün davetiyeleri",
+        title: "Mühürlü düğün davetiyesi sipariş et",
+        description:
+          "Mühürlü düğün, nişan ve kına davetiyeleri; bu modellerde mühür fiyata dahil. Önce numuneyi evinde gör.",
+        introH: "Klasik bir dokunuş: balmumu mühür",
+        intro:
+          "Balmumu mühür bir davetiyeyi hemen özel kılar: klasik, romantik ve dokunulabilir. Bu sayfadaki modellerde mühür fiyata dahildir; diğer davetiyelere ekstra olarak ekleyebilirsiniz. Tam bir görünüm için özel zarf ya da saten kurdeleyle birleştirin.",
+        faqH: "Mühürlü davetiyeler hakkında sorular",
+        faqs: [
+          {
+            q: "Mühür fiyata dahil mi?",
+            a: "Evet, mühürlü modellerde mühür için ekstra ödemezsiniz. Diğer davetiyelerde mühür adet başı bir eklentidir.",
+          },
+          {
+            q: "Mühür nereye konuyor?",
+            a: "Modele göre kartın ya da zarfın üzerine. Canlı önizlemede tam yerini görürsünüz.",
+          },
+          {
+            q: "Başka bir modele mühür ekleyebilir miyim?",
+            a: "Evet, tüm davetiyelerde mühür eklentiler arasında.",
+          },
+        ],
+      },
+      acetate: {
+        link: "Şeffaf davetiyeler",
+        h1: "Şeffaf düğün davetiyeleri",
+        title: "Şeffaf asetat düğün davetiyesi",
+        description:
+          "Şeffaf asetattan düğün davetiyeleri, uyumlu masa kartı ve menü kartıyla. Modern ve hafif. Önce tek bir numune sipariş et.",
+        introH: "Şeffaf, modern ve hafif",
+        intro:
+          "Şeffaf davetiyeler, metnin havada duruyormuş gibi göründüğü ince ve esnek bir plastik olan asetata basılır. Lune modelinin uyumlu masa kartları ve menü kartı da var, böylece masa da aynı tarzda olur. Emin değil misiniz? Önce tek bir numune isteyin.",
+        faqH: "Şeffaf davetiyeler hakkında sorular",
+        faqs: [
+          {
+            q: "Asetat ile akrilik arasındaki fark nedir?",
+            a: "Asetat ince, esnek bir şeffaf folyodur; akrilik (pleksiglas) kalın, sert bir levhadır. Bizim şeffaf kartlarımız asetattır, yani daha hafif ve esnektir.",
+          },
+          {
+            q: "Metin şeffaf kartta okunaklı mı?",
+            a: "Evet, yeterli kontrast olduğu sürece. Tasarım ekibimiz renk ve yerleşime ücretsiz bakar; numuneyle sonucu evde görürsünüz.",
+          },
+          {
+            q: "Vellum (aydınger) da var mı?",
+            a: "Evet, program ve menü kartlarına ekstra olarak vellum kapak seçebilirsiniz: yumuşak, mat görünümlü yarı saydam kağıt.",
+          },
+        ],
+      },
+    },
+    landingLinksH: "Popüler",
     productTitle: "{model} – {style} {cat}",
     categorySingular: {
       wedding: "düğün davetiyesi",

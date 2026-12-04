@@ -8,7 +8,7 @@ import { requestCurrentSample } from "@/lib/actions";
 import { useWhatsappHref } from "@/lib/hooks";
 import { browseHref } from "@/lib/routes";
 import { SECTION } from "@/lib/scroll";
-import type { BrowseFilter } from "@/lib/search";
+import { landingFilter, type BrowseFilter } from "@/lib/search";
 import { Logo } from "./Logo";
 import { SectionLink } from "./SectionLink";
 
@@ -48,6 +48,7 @@ export function Footer() {
                 {t.categories[c.id]}
               </ProductLink>
             ))}
+            <ProductLink filter={landingFilter("turkish")}>{t.seo.landings.turkish.link}</ProductLink>
           </Column>
           <Column title={t.nav2}>
             {TABLE_CATEGORIES.map((c) => (

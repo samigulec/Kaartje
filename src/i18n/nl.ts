@@ -521,6 +521,111 @@ export const nl = {
       intro:
         "Hier vind je alle modellen: trouwkaarten, verlovingskaarten, kına-uitnodigingen, save the date-kaarten, verjaardags- en vrijgezellenuitnodigingen, plus tafelkaartjes, programma’s en menukaarten. Filter op gelegenheid of stijl om sneller te kiezen.",
     },
+    /** Landingspagina's (data/landings.ts, SEO_PLAN.md §4). Acetaat ≠ acryl: noem het nooit acryl. */
+    landings: {
+      turkish: {
+        link: "Turkse trouwkaarten",
+        h1: "Turkse & tweetalige trouwkaarten",
+        title: "Turkse trouwkaarten, ook tweetalig Nederlands–Turks",
+        description:
+          "Turkse en tweetalige trouwkaarten, nişan- en kına-uitnodigingen. Tekst in het Turks, Nederlands of beide, met correcte Turkse tekens. Eerst een proefdruk.",
+        introH: "Trouwkaarten in het Turks én het Nederlands",
+        intro:
+          "Trouwen jullie met familie in Nederland én in Turkije? Dan wil je dat iedereen de uitnodiging kan lezen. Bij elk model kies je in de live voorvertoning een voorbeeldtekst in het Turks, Nederlands of Engels, en je kunt beide talen op één kaart zetten; letters als ı, ğ, ş en İ worden correct gedrukt. Zo bestel je trouwkaarten, nişan- en kına-uitnodigingen in dezelfde stijl.",
+        faqH: "Vragen over Turkse trouwkaarten",
+        faqs: [
+          {
+            q: "Kunnen Turks en Nederlands op één kaart?",
+            a: "Ja. Typ beide teksten in de voorvertoning of laat ons weten wat waar moet komen; ons ontwerpteam zet de opmaak gratis voor je recht, zodat beide talen goed leesbaar zijn.",
+          },
+          {
+            q: "Worden Turkse letters correct gedrukt?",
+            a: "Ja. De lettertypen op de kaarten ondersteunen alle Turkse tekens, zoals ı, İ, ğ, ş, ç, ö en ü. In de voorvertoning zie je direct hoe je tekst eruitziet.",
+          },
+          {
+            q: "Hebben jullie ook nişan- en kına-uitnodigingen?",
+            a: "Ja, op deze pagina staan trouwkaarten, verlovingskaarten (nişan) en kına-uitnodigingen. Bij modellen uit een set bestel je ook tafelkaartjes en menukaarten in hetzelfde ontwerp.",
+          },
+        ],
+      },
+      cotton: {
+        link: "Trouwkaarten geschept papier",
+        h1: "Trouwkaarten op geschept papier",
+        title: "Trouwkaarten op geschept papier met satijnen lint",
+        description:
+          "Trouwkaarten en verlovingskaarten op handgeschept papier met scheprand en satijnen lint in vijf kleuren, met bijpassende tafelkaartjes. Eerst een proefdruk.",
+        introH: "Handgeschept papier met scheprand en lint",
+        intro:
+          "Handgeschept papier heeft een zachte, onregelmatige scheprand en een voelbare structuur: elke kaart is net even anders. Wij combineren het met een satijnen lint in chocoladebruin, crème, bordeaux, smaragdgroen of donkerblauw. Kies Dila voor de bruiloft of de Nora-set voor verloving, tafelkaartjes en programma in hetzelfde ontwerp.",
+        faqH: "Vragen over geschept papier",
+        faqs: [
+          {
+            q: "Wat is geschept papier?",
+            a: "Geschept papier wordt vel voor vel uit een mal geschept in plaats van van een rol gesneden. Daardoor heeft het een zachte, rafelige rand (scheprand) en een natuurlijke structuur.",
+          },
+          {
+            q: "Welke kleuren satijnen lint zijn er?",
+            a: "Chocoladebruin, crème, bordeaux, smaragdgroen en donkerblauw. Je kiest de kleur bij de extra’s; in de voorvertoning zie je het lint meteen.",
+          },
+          {
+            q: "Is elke kaart precies even groot?",
+            a: "Door de scheprand verschilt elke kaart een fractie in vorm; dat hoort bij het karakter van geschept papier. Bestel eerst een proefdruk om het papier in het echt te voelen.",
+          },
+        ],
+      },
+      seal: {
+        link: "Trouwkaarten met lakzegel",
+        h1: "Trouwkaarten met lakzegel",
+        title: "Trouwkaarten met lakzegel bestellen",
+        description:
+          "Trouwkaarten, verlovingskaarten en kına-uitnodigingen met lakzegel; bij deze modellen is de lakzegel inbegrepen. Bekijk eerst een proefdruk thuis.",
+        introH: "Een lakzegel als klassieke finishing touch",
+        intro:
+          "Een lakzegel maakt van een uitnodiging meteen iets bijzonders: klassiek, romantisch en voelbaar. Bij de modellen op deze pagina is de lakzegel inbegrepen; bij andere uitnodigingen voeg je hem als extra toe. Combineer met een luxe envelop of satijnen lint voor een complete look.",
+        faqH: "Vragen over trouwkaarten met lakzegel",
+        faqs: [
+          {
+            q: "Is de lakzegel inbegrepen?",
+            a: "Ja, bij de modellen met lakzegel betaal je niets extra voor de zegel. Bij andere uitnodigingen kies je de lakzegel als extra per stuk.",
+          },
+          {
+            q: "Waar komt de lakzegel?",
+            a: "Op de kaart of op de envelop, afhankelijk van het model. In de live voorvertoning zie je precies waar.",
+          },
+          {
+            q: "Kan ik een lakzegel aan een ander model toevoegen?",
+            a: "Ja, bij alle uitnodigingen staat de lakzegel bij de extra’s.",
+          },
+        ],
+      },
+      acetate: {
+        link: "Transparante trouwkaarten",
+        h1: "Transparante trouwkaarten",
+        title: "Transparante trouwkaarten van acetaat",
+        description:
+          "Transparante trouwkaarten van doorzichtig acetaat, met bijpassende tafelkaartjes en menukaart. Modern en licht. Bestel eerst één proefdruk.",
+        introH: "Doorzichtig, modern en licht",
+        intro:
+          "Transparante trouwkaarten worden gedrukt op doorzichtig acetaat, een dunne, soepele kunststof waarop de tekst lijkt te zweven. Het model Lune heeft bijpassende tafelkaartjes en een menukaart, zodat ook de tafel in dezelfde stijl staat. Twijfel je? Bestel eerst één proefdruk.",
+        faqH: "Vragen over transparante trouwkaarten",
+        faqs: [
+          {
+            q: "Wat is het verschil tussen acetaat en acryl?",
+            a: "Acetaat is een dunne, soepele transparante folie; acryl (plexiglas) is een dikke, harde plaat. Onze transparante kaarten zijn van acetaat en dus lichter en soepeler.",
+          },
+          {
+            q: "Is de tekst goed leesbaar op transparant?",
+            a: "Ja, zolang er genoeg contrast is. Ons ontwerpteam kijkt gratis mee naar kleur en opmaak, en met een proefdruk zie je het resultaat thuis.",
+          },
+          {
+            q: "Is er ook vellum (kalkpapier)?",
+            a: "Ja, voor programma- en menukaarten kies je als extra een omslag van vellum: doorschijnend kalkpapier met een zacht, mat effect.",
+          },
+        ],
+      },
+    },
+    /** Linkrij met landingspagina's onder de intro van catalogus-pagina's rond de trouwdag. */
+    landingLinksH: "Populair",
     /** Achter de modelnaam in de <title> van een productpagina: "Ayla – Trouwkaart met goudfolie". */
     productTitle: "{model} – {cat} {style}",
     /** Enkelvoud per categorie, voor productpagina-titels. */

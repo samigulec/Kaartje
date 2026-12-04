@@ -2,7 +2,8 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useMemo } from "react";
-import { getCatalogSeo } from "@/lib/seo";
+import { getLanding } from "@/data/landings";
+import { catalogBreadcrumb, getCatalogSeo } from "@/lib/seo";
 import {
   browseHref,
   buildQueryString,
@@ -10,6 +11,7 @@ import {
   catalogPath,
   DEFAULT_VIEW,
   parseViewParams,
+  styleLandingHref,
   type CatalogPage,
   type ViewParams,
 } from "@/lib/routes";
@@ -22,19 +24,32 @@ function CatalogRouteView({ page, view }: { page: CatalogPage; view: ViewParams 
   const filter = catalogFilter(page, view);
   const group = page.kind === "all" ? view.group : null;
   const title = group ? getResultsTitle({ filter: group, query: "" }) : getCatalogSeo(page).h1;
-  const { style, sort } = view;
-  const own = { group, style, sort };
+  const landing = page.kind === "landing" ? getLanding(page.id) : null;
+  // Stijl-landing: de stijl ligt vast; andere stijl-pills gaan naar hun eigen landing of de categorie.
+  const fixedStyle = landing?.style ?? null;
+  const style = fixedStyle ?? view.style;
+  const { sort } = view;
+  const own = { group, style: fixedStyle ? undefined : style, sort };
+  const crumbs = catalogBreadcrumb(page);
+  const parent = crumbs.length > 2 ? { label: crumbs[1].name, href: crumbs[1].path } : undefined;
 
   return (
     <CatalogView
       title={title}
+      parent={parent}
       filter={filter}
       query=""
       style={style}
       sort={sort}
       activeOccasion={page.kind === "category" ? page.cat : page.kind === "all" && !group ? "all" : null}
-      occasionHref={(k) => browseHref(k, { style, sort })}
-      styleHref={(s) => path + buildQueryString({ ...own, style: s })}
+      occasionHref={(k) => browseHref(k, { style: fixedStyle ? undefined : style, sort })}
+      styleHref={(s) =>
+        landing && fixedStyle
+          ? s === fixedStyle
+            ? path + buildQueryString({ sort })
+            : styleLandingHref(s, landing.parent, sort)
+          : path + buildQueryString({ ...own, style: s })
+      }
       onSort={(s) => router.replace(path + buildQueryString({ ...own, sort: s }), { scroll: false })}
     />
   );
