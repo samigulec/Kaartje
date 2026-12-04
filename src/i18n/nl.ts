@@ -107,6 +107,7 @@ export const nl = {
     foil: "Goudfolie",
     acetate: "Acetaat",
     seal: "Met lakzegel",
+    cotton: "Geschept papier",
     minimal: "Minimalistisch",
   },
   noResH: "Niets gevonden",
@@ -144,8 +145,15 @@ export const nl = {
     label: "Naametiket",
     foilname: "Naam in goudfolie",
     stand: "Kaartstandaard",
-    ribbon: "Lint",
+    ribbon: "Satijnen lint",
     vellum: "Vellum omslag",
+  },
+  ribbonColors: {
+    chocolate: "Chocoladebruin",
+    cream: "Crème",
+    bordeaux: "Bordeaux",
+    emerald: "Smaragdgroen",
+    black: "Donkerblauw",
   },
   included: "Inbegrepen",
   minNote: "Minimaal {n} stuks voor dit product.",
@@ -256,8 +264,35 @@ export const nl = {
       foil: "goud gouden folie",
       acetate: "transparant doorzichtig plexi",
       seal: "lakzegel zegel wax",
+      cotton: "geschept papier katoen katoenpapier scheprand handgeschept pamuk lint strik",
       minimal: "strak simpel sober modern",
     },
+  },
+  /** Teksten op de productpagina (/[categorie]/[slug]) met live voorvertoning. */
+  pdp: {
+    tabFront: "Voorkant",
+    tabBack: "Achterkant",
+    tabEnvelope: "Envelop",
+    previewAria: "Live voorvertoning van de kaart",
+    editH: "Jouw tekst op de kaart",
+    editSub: "Typ direct mee en bekijk het voorbeeld links. Na bestelling zetten wij de opmaak gratis voor je recht.",
+    templateLbl: "Voorbeeldtaal",
+    eyebrowLbl: "Bovenregel (optioneel)",
+    namesLbl: "Namen / hoofdtitel",
+    dateLbl: "Datum",
+    timeLbl: "Tijd",
+    venueLbl: "Locatie & adres",
+    noteLbl: "Korte tekst / boodschap",
+    ribbonColorLbl: "Kleur satijnen lint",
+    noEnvelopeHint: "Vink ‘Luxe envelop’ aan bij Extra’s om de envelop mee te bestellen.",
+    backNote: "Voorbeeld achterkant · opmaak naar wens aan te passen",
+    relatedSetH: "Bijpassend in deze set",
+    relatedSetSub: "Hetzelfde ontwerp voor de rest van jullie feestdag",
+    relatedMoreH: "Vergelijkbare modellen",
+    relatedMoreSub: "Andere ontwerpen in dezelfde sfeer",
+    waAsk: "Vraag stellen over dit model via WhatsApp",
+    cartTextPrefix: "Tekst",
+    cartRibbonPrefix: "Lint",
   },
   /** SEO-teksten per pagina (title krijgt automatisch " | [merk]" erachter). */
   seo: {
@@ -269,13 +304,13 @@ export const nl = {
         h1: "Trouwkaarten",
         title: "Trouwkaarten bestellen",
         description:
-          "Trouwkaarten in goudfolie, acetaat, met lakzegel of minimalistisch. Bestel eerst één proefdruk en bereken direct je prijs per stuk.",
+          "Trouwkaarten in goudfolie, acetaat, geschept papier, met lakzegel of minimalistisch. Bestel eerst één proefdruk en bereken direct je prijs per stuk.",
       },
       engage: {
         h1: "Verlovingskaarten",
         title: "Verlovingskaarten bestellen",
         description:
-          "Verlovingskaarten met lakzegel of goudfolie. Bekijk eerst een proefdruk thuis en bereken direct je prijs per stuk.",
+          "Verlovingskaarten op handgeschept papier, met lakzegel of goudfolie. Bekijk eerst een proefdruk thuis en bereken direct je prijs per stuk.",
       },
       kina: {
         h1: "Kına-uitnodigingen",
@@ -311,7 +346,7 @@ export const nl = {
         h1: "Programma- & menukaarten",
         title: "Programma- en menukaarten bestellen",
         description:
-          "Programma- en menukaarten in hetzelfde ontwerp als je uitnodiging, met lint of vellum omslag als extra.",
+          "Programma- en menukaarten in hetzelfde ontwerp als je uitnodiging, met satijnen lint of vellum omslag als extra.",
       },
     },
     sets: {
@@ -324,6 +359,8 @@ export const nl = {
       description:
         "Alle modellen: uitnodigingen voor bruiloft, verloving, kına-avond, verjaardag en vrijgezellenfeest, plus tafelkaartjes en programma’s.",
     },
+    productDescription:
+      "Model {model} ({cat} · {style}): pas direct je tekst aan in de live voorvertoning, bereken je staffelprijs en bestel eerst één proefdruk.",
     search: "Zoeken",
     favs: "Je favorieten",
     notFound: "Pagina niet gevonden",
@@ -331,8 +368,10 @@ export const nl = {
   productTags: {
     ayla: "Tijdloos klassiek",
     lune: "Transparant & modern",
+    dila: "Handgeschept & tijdloos",
     mina: "Romantisch met zegel",
     eda: "Strak en chic",
+    nora: "Scheprand & satijnen lint",
     defne: "Elegant met lakzegel",
     ela: "Sprankelende verloving",
     sera: "Zet de datum vast",
@@ -345,9 +384,11 @@ export const nl = {
     pia: "Eerste verjaardag",
     zen: "Voor je 40e",
     "ayla-mk": "Past bij de Ayla-set",
+    "nora-mk": "Past bij de Nora-set",
     "sera-mk": "Past op elke tafel",
     "lune-mk": "Past bij de Lune-set",
     "ayla-pr": "Past bij de Ayla-set",
+    "nora-pr": "Past bij de Nora-set",
     "lune-mn": "Menukaart",
   },
 };

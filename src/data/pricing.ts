@@ -14,7 +14,7 @@ export const PRICE_TYPES: Record<PriceTypeId, PriceType> = {
       { min: 300, base: 105 },
       { min: 500, base: 95 },
     ],
-    addons: ["env", "seal", "label"],
+    addons: ["env", "seal", "ribbon", "label"],
     chips: [50, 100, 200, 300, 500],
   },
   place: {

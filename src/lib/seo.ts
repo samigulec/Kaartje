@@ -3,8 +3,9 @@ import { PRODUCTS } from "@/data/products";
 import { SITE } from "@/data/site";
 import type { Product } from "@/data/types";
 import { t, type Dictionary } from "@/i18n";
+import { fill } from "./format";
 import { getUnitPriceRange } from "./price";
-import { catalogFilter, catalogPath, DEFAULT_VIEW, ROUTES, type CatalogPage } from "./routes";
+import { catalogFilter, catalogPath, categoryPath, DEFAULT_VIEW, productPath, ROUTES, type CatalogPage } from "./routes";
 import { matchesFilter } from "./search";
 
 /*
@@ -25,6 +26,19 @@ export function getCatalogSeo(page: CatalogPage, dict: Dictionary = t): PageSeo 
   if (page.kind === "category") return dict.seo.categories[page.cat];
   if (page.kind === "sets") return { ...dict.seo.sets, h1: dict.sets };
   return { ...dict.seo.all, h1: dict.allModels };
+}
+
+export function getProductSeo(product: Product, dict: Dictionary = t): PageSeo {
+  const catSeo = dict.seo.categories[product.cat];
+  return {
+    title: `${product.name} – ${catSeo.h1}`,
+    h1: product.name,
+    description: fill(dict.seo.productDescription, {
+      model: product.name,
+      cat: dict.categories[product.cat],
+      style: dict.styles[product.style],
+    }),
+  };
 }
 
 /** Producten op een catalogus-pagina zonder filters uit de query (= wat in de statische HTML staat). */
@@ -75,9 +89,11 @@ type JsonLd = Record<string, unknown>;
 
 export function productJsonLd(product: Product, dict: Dictionary = t): JsonLd {
   const { low, high } = getUnitPriceRange(product);
+  const url = absoluteUrl(productPath(product));
   return {
     "@type": "Product",
     name: `${product.name} – ${dict.seo.categories[product.cat].h1}`,
+    url,
     category: dict.categories[product.cat],
     description: dict.productTags[product.id as keyof Dictionary["productTags"]],
     brand: { "@type": "Brand", name: BRAND },
@@ -87,6 +103,7 @@ export function productJsonLd(product: Product, dict: Dictionary = t): JsonLd {
       priceCurrency: "EUR",
       lowPrice: schemaPrice(low),
       highPrice: schemaPrice(high),
+      url,
     },
   };
 }
@@ -130,6 +147,23 @@ export function catalogJsonLd(page: CatalogPage, dict: Dictionary = t): JsonLd {
       breadcrumbJsonLd([
         { name: dict.home, path: ROUTES.home },
         { name: seo.h1, path },
+      ]),
+    ],
+  };
+}
+
+/** JSON-LD voor een productpagina: Product + BreadcrumbList. */
+export function productPageJsonLd(product: Product, dict: Dictionary = t): JsonLd {
+  const catSeo = dict.seo.categories[product.cat];
+  const path = productPath(product);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      productJsonLd(product, dict),
+      breadcrumbJsonLd([
+        { name: dict.home, path: ROUTES.home },
+        { name: catSeo.h1, path: categoryPath(product.cat) },
+        { name: product.name, path },
       ]),
     ],
   };

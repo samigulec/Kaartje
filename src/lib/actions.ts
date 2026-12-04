@@ -1,5 +1,6 @@
 "use client";
 
+import type { CardPersonalization } from "@/data/types";
 import { t } from "@/i18n";
 import { useCalculator } from "@/store/calculator";
 import { useCart } from "@/store/cart";
@@ -33,15 +34,21 @@ export function toggleFavorite(productId: string) {
   if (added) showToast(t.toastFav);
 }
 
-/** Kies een model in de calculator en scroll erheen (later: naar de productpagina). */
+/** Kies een model in de calculator en scroll erheen. */
 export function customize(productId: string) {
   useCalculator.getState().setProduct(productId);
   scrollToSection(SECTION.calculator);
 }
 
-export function addPackageToCart() {
-  const { productId, qty, addons } = useCalculator.getState();
-  useCart.getState().setPackage({ productId, qty, addons: { ...addons } });
+export function addPackageToCart(personalization?: CardPersonalization) {
+  const { productId, qty, addons, ribbonColor } = useCalculator.getState();
+  useCart.getState().setPackage({
+    productId,
+    qty,
+    addons: { ...addons },
+    ...(addons.ribbon ? { ribbonColor } : {}),
+    ...(personalization ? { personalization: { ...personalization, ...(addons.ribbon ? { ribbonColor } : {}) } } : {}),
+  });
   showToast(t.toastPkg);
 }
 

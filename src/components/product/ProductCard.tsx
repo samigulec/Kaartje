@@ -1,13 +1,14 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { PASTEL_BG, STYLE_ACCENT } from "@/data/categories";
 import type { Product } from "@/data/types";
 import { t } from "@/i18n";
-import { customize, requestSample } from "@/lib/actions";
+import { requestSample } from "@/lib/actions";
 import { formatPrice } from "@/lib/format";
 import { getFromPrice } from "@/lib/price";
-import { SECTION } from "@/lib/scroll";
+import { productPath } from "@/lib/routes";
 import { useCart } from "@/store/cart";
 import { useUi } from "@/store/ui";
 import { CardArt } from "./CardArt";
@@ -18,19 +19,12 @@ export function ProductCard({ product }: { product: Product }) {
   const sampled = useCart((s) => s.samples.includes(product.id));
   const catLabel = t.categories[product.cat];
   const tag = t.productTags[product.id as keyof typeof t.productTags];
-  // Later: link naar de productpagina (/[categorie]/[slug]). De calculator staat op elke overzichtspagina.
-  const href = `#${SECTION.calculator}`;
-
-  const onSelect = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    customize(product.id);
-  };
+  const href = productPath(product);
 
   return (
     <article className="relative flex min-w-0 flex-col">
-      <a
+      <Link
         href={href}
-        onClick={onSelect}
         aria-label={`${product.name}, ${catLabel} – ${tag}`}
         className={`relative block aspect-[4/5] overflow-hidden rounded-card transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-[3px] hover:shadow-card-hover ${PASTEL_BG[product.pastel]}`}
       >
@@ -48,22 +42,22 @@ export function ProductCard({ product }: { product: Product }) {
             accent={STYLE_ACCENT[product.style]}
             sun={product.sun}
             opacity={product.style === "acetate" ? 0.55 : 1}
+            cotton={product.style === "cotton"}
             main={product.main}
           />
         )}
         <span className="absolute bottom-2.5 left-2.5 max-w-[calc(100%-20px)] overflow-hidden rounded-full bg-white px-2.5 py-[7px] text-[11px] leading-none font-extrabold text-ellipsis whitespace-nowrap text-navy">
           {tag}
         </span>
-      </a>
+      </Link>
       <FavButton productId={product.id} />
       <div className="flex flex-col gap-0.5 px-1 pt-2.5">
-        <a
+        <Link
           href={href}
-          onClick={onSelect}
           className="font-display text-[19px] leading-[1.15] font-bold text-navy no-underline hover:text-blue"
         >
           {product.name}
-        </a>
+        </Link>
         <div className="truncate text-[13px] font-bold text-muted">
           {catLabel} · {t.styles[product.style]}
         </div>

@@ -35,6 +35,7 @@ export const STYLE_SLUGS: Record<StyleId, string> = {
   foil: "goudfolie",
   acetate: "acetaat",
   seal: "lakzegel",
+  cotton: "geschept-papier",
   minimal: "minimalistisch",
 };
 
@@ -89,6 +90,14 @@ export function resolveCatalogSlug(slug: string): CatalogPage | null {
 
 export function categoryPath(cat: CategoryId): string {
   return `/${CATEGORY_SLUGS[cat]}`;
+}
+
+export function productPath(product: { cat: CategoryId; slug: string }): string {
+  return `${categoryPath(product.cat)}/${product.slug}`;
+}
+
+export function resolveCategorySlug(slug: string): CategoryId | null {
+  return CATEGORY_BY_SLUG.get(slug) ?? null;
 }
 
 export function catalogPath(page: CatalogPage): string {

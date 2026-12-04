@@ -76,7 +76,7 @@ describe("from price (cards)", () => {
 
 describe("addons", () => {
   it("only offers the addons of the product type", () => {
-    expect(getAddonLines(ayla, {}).map((a) => a.id)).toEqual(["env", "seal", "label"]);
+    expect(getAddonLines(ayla, {}).map((a) => a.id)).toEqual(["env", "seal", "ribbon", "label"]);
     expect(getAddonLines(aylaPlace, {}).map((a) => a.id)).toEqual(["foilname", "stand"]);
     expect(getAddonLines(luneMenu, {}).map((a) => a.id)).toEqual(["ribbon", "vellum"]);
   });

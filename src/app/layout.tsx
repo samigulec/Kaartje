@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fredoka, Nunito } from "next/font/google";
+import { Cormorant_Garamond, Fredoka, Great_Vibes, Nunito } from "next/font/google";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -29,6 +29,22 @@ const nunito = Nunito({
   display: "swap",
 });
 
+/** Serif + kalligrafie (latin-ext: volledige ondersteuning voor NL én TR-tekens in de live kaartvoorvertoning). */
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+  display: "swap",
+});
+
+const greatVibes = Great_Vibes({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400"],
+  variable: "--font-script",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.siteUrl),
   title: { default: `${t.seo.homeTitle} | ${BRAND}`, template: `%s | ${BRAND}` },
@@ -43,7 +59,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="nl" data-scroll-behavior="smooth" className={`${fredoka.variable} ${nunito.variable}`}>
+    <html
+      lang="nl"
+      data-scroll-behavior="smooth"
+      className={`${fredoka.variable} ${nunito.variable} ${cormorant.variable} ${greatVibes.variable}`}
+    >
       <body>
         <div id="top" className="min-h-screen bg-white text-navy">
           <TopBar />

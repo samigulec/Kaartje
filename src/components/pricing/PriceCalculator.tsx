@@ -19,7 +19,7 @@ const labelCls = "mb-2.5 block text-[13px] font-extrabold text-muted";
 
 export function PriceCalculator() {
   const { product, quote } = useCalculatorQuote();
-  const { addons, setProduct, setQty, toggleAddon } = useCalculator();
+  const { addons, ribbonColor, setProduct, setQty, toggleAddon, setRibbonColor } = useCalculator();
   const promoApplied = useUi((s) => s.promoApplied);
   const customPriceHref = useWhatsappHref("custom");
   const type = getPriceType(product);
@@ -122,7 +122,12 @@ export function PriceCalculator() {
 
               <fieldset className="m-0 border-0 p-0">
                 <legend className={`${labelCls} p-0`}>{t.lAddons}</legend>
-                <AddonList lines={getAddonLines(product, addons)} onToggle={toggleAddon} />
+                <AddonList
+                  lines={getAddonLines(product, addons)}
+                  onToggle={toggleAddon}
+                  ribbonColor={ribbonColor}
+                  onRibbonColor={setRibbonColor}
+                />
               </fieldset>
             </div>
             <QuoteSummary product={product} quote={quote} promoApplied={promoApplied} />

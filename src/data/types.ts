@@ -10,9 +10,24 @@ export type CategoryId =
 
 export type PriceTypeId = "invite" | "place" | "program";
 
-export type StyleId = "foil" | "acetate" | "seal" | "minimal";
+export type StyleId = "foil" | "acetate" | "seal" | "cotton" | "minimal";
 
 export type AddonId = "env" | "seal" | "label" | "foilname" | "stand" | "ribbon" | "vellum";
+
+export type RibbonColorId = "chocolate" | "cream" | "bordeaux" | "emerald" | "black";
+
+export type TemplateLang = "nl" | "tr" | "en";
+
+/** Live-tekst voor de voorvertoning op de productpagina (en meegestuurd in het winkelmandje). */
+export interface CardPersonalization {
+  eyebrow: string;
+  names: string;
+  date: string;
+  time: string;
+  venue: string;
+  note: string;
+  ribbonColor?: RibbonColorId;
+}
 
 export type Pastel = "sand" | "mint" | "rose" | "henna" | "sky" | "sun" | "lilac" | "peach";
 

@@ -59,7 +59,7 @@ export function QuoteSummary({ product, quote, promoApplied }: { product: Produc
           {formatPrice(quote.savings)} {fill(t.saveTxt, { n: quote.minQty })}
         </div>
       )}
-      <button type="button" className="btn btn-blue w-full" onClick={addPackageToCart}>
+      <button type="button" className="btn btn-blue w-full" onClick={() => addPackageToCart()}>
         {hasPkg ? t.ctaPkgDone : t.ctaPkg}
       </button>
       <button type="button" className="btn btn-outline mt-2.5 w-full" onClick={requestCurrentSample}>

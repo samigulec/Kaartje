@@ -30,14 +30,16 @@ export function useCalculatorQuote() {
 export function useWhatsappHref(kind: "quote" | "custom" = "quote"): string {
   const { product, quote } = useCalculatorQuote();
   const addons = useCalculator((s) => s.addons);
+  const ribbonColor = useCalculator((s) => s.ribbonColor);
   const touched = useCalculator((s) => s.touched);
   const promoApplied = useUi((s) => s.promoApplied);
   return useMemo(() => {
     let text: string = t.waMsg.generic;
     if (kind === "custom") text = buildCustomPriceMessage(product, QTY_SLIDER_MAX);
-    else if (touched) text = buildQuoteMessage({ product, quote, addons, promoCode: promoApplied ? PROMO.code : null });
+    else if (touched)
+      text = buildQuoteMessage({ product, quote, addons, ribbonColor, promoCode: promoApplied ? PROMO.code : null });
     return whatsappHref(SITE.whatsappUrl, text);
-  }, [kind, product, quote, addons, touched, promoApplied]);
+  }, [kind, product, quote, addons, ribbonColor, touched, promoApplied]);
 }
 
 export function useMediaQuery(query: string): boolean {

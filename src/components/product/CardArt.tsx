@@ -10,6 +10,8 @@ interface CardArtProps {
   sun: string;
   /** Doorzichtigheid van de kaart (acetaat = 0.55). */
   opacity?: number;
+  /** Handgeschept katoenpapier met scheprand en satijnen strik. */
+  cotton?: boolean;
   /** Tekst op de kaart: leeftijd, naam of PROGRAM/MENU. */
   main?: string;
   className?: string;
@@ -19,7 +21,7 @@ interface CardArtProps {
  * Illustratie van een productkaart (8 scènes, één per categorie).
  * Later te vervangen door echte foto's via next/image.
  */
-export function CardArt({ kind, accent, sun, opacity = 1, main = "", className }: CardArtProps) {
+export function CardArt({ kind, accent, sun, opacity = 1, cotton = false, main = "", className }: CardArtProps) {
   return (
     <svg
       viewBox="0 0 320 200"
@@ -29,7 +31,7 @@ export function CardArt({ kind, accent, sun, opacity = 1, main = "", className }
     >
       <circle cx="222" cy="34" r="16" fill={sun} />
       <path d="M0 168 Q80 146 160 162 T320 156 V200 H0Z" fill="#fff" opacity=".6" />
-      <Scene kind={kind} accent={accent} opacity={opacity} main={main} />
+      <Scene kind={kind} accent={accent} opacity={opacity} cotton={cotton} main={main} />
     </svg>
   );
 }
@@ -44,7 +46,46 @@ function Lines({ items }: { items: [number, number, number][] }) {
   );
 }
 
-function Scene({ kind, accent, opacity, main }: { kind: CategoryId; accent: string; opacity: number; main: string }) {
+const DECKLE_CARD =
+  "M112 35 L126 33 L142 36 L160 33 L178 36 L194 33 L208 35 L210 58 L207 84 L210 112 L207 140 L209 166 L192 168 L172 165 L152 168 L130 165 L112 167 L110 142 L113 114 L110 82 L113 56 Z";
+
+function Scene({
+  kind,
+  accent,
+  opacity,
+  cotton,
+  main,
+}: {
+  kind: CategoryId;
+  accent: string;
+  opacity: number;
+  cotton: boolean;
+  main: string;
+}) {
+  if (cotton && (kind === "wedding" || kind === "engage")) {
+    return (
+      <>
+        <g transform={kind === "engage" ? "rotate(4 160 104)" : "rotate(-5 160 104)"}>
+          <path d={DECKLE_CARD} fill="#FAF7F2" stroke="#C9B9A6" strokeWidth="2.5" strokeLinejoin="round" />
+          <path d="M132 54 H188" stroke={accent} strokeWidth="2" strokeLinecap="round" opacity=".55" />
+          <path
+            d="M134 94 C144 76, 156 76, 160 88 C164 76, 176 76, 186 94"
+            fill="none"
+            stroke={accent}
+            strokeWidth="3.2"
+            strokeLinecap="round"
+          />
+          <Lines items={[[130, 114, 60], [138, 128, 44], [144, 142, 32]]} />
+        </g>
+        {/* Satijnen strikje in chocoladebruin */}
+        <g transform="translate(200 44) rotate(14)">
+          <path d="M0 0 C-14 -10 -18 8 0 4 C18 8 14 -10 0 0Z" fill="#5A3828" />
+          <path d="M-2 3 L-9 18 M2 3 L10 17" stroke="#5A3828" strokeWidth="3.5" strokeLinecap="round" />
+          <circle cx="0" cy="2" r="3" fill="#3F251A" />
+        </g>
+      </>
+    );
+  }
   switch (kind) {
     case "wedding":
       return (

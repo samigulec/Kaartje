@@ -69,6 +69,16 @@ export function CartDrawer() {
             <span className="block text-[13px] font-semibold text-muted">
               {pkgView.quote.qty} {t.pcs} · {formatPrice(pkgView.quote.unit)} / {t.pcsOne}
             </span>
+            {pkg?.personalization?.names && (
+              <span className="mt-0.5 block truncate text-xs font-bold text-body2">
+                {t.pdp.cartTextPrefix}: {pkg.personalization.names}
+              </span>
+            )}
+            {pkg?.addons.ribbon && pkg.ribbonColor && (
+              <span className="mt-0.5 block text-xs font-semibold text-muted">
+                {t.pdp.cartRibbonPrefix}: {t.ribbonColors[pkg.ribbonColor]}
+              </span>
+            )}
             {promoApplied && pkgView.quote.discount > 0 && (
               <span className="mt-0.5 block text-xs font-extrabold text-green-ink">
                 {PROMO.code} (−{formatPrice(pkgView.quote.discount)})

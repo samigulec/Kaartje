@@ -30,6 +30,7 @@ describe("search", () => {
     expect(ids({ query: "AYLA" })).toEqual(["ayla", "ayla-mk", "ayla-pr"]);
     expect(ids({ query: "kına" })).toEqual(["hira", "nar"]);
     expect(ids({ query: "kina" })).toEqual(["hira", "nar"]);
+    expect(ids({ query: "geschept" })).toEqual(["dila", "nora", "nora-mk", "nora-pr"]);
     expect(ids({ query: "goudfolie" })).toContain("zen");
     expect(ids({ query: "confetti" })).toEqual(["lila"]);
   });
@@ -38,10 +39,11 @@ describe("search", () => {
     expect(ids({ query: "lune bestaatniet" })).toEqual([]);
   });
   it("finds synonyms and Dutch page names", () => {
-    expect(ids({ query: "trouwkaarten" })).toEqual(["ayla", "lune", "mina", "eda"]);
+    expect(ids({ query: "trouwkaarten" })).toEqual(["ayla", "lune", "dila", "mina", "eda"]);
     expect(ids({ query: "huwelijk goud" })).toEqual(["ayla"]);
     expect(ids({ query: "henna" })).toEqual(["hira", "nar"]);
-    expect(ids({ query: "naamkaartje" })).toEqual(["ayla-mk", "sera-mk", "lune-mk"]);
+    expect(ids({ query: "katoenpapier" })).toEqual(["dila", "nora", "nora-mk", "nora-pr"]);
+    expect(ids({ query: "naamkaartje" })).toEqual(["ayla-mk", "nora-mk", "sera-mk", "lune-mk"]);
   });
   it("treats whitespace-only queries as empty", () => {
     expect(matchesQuery(PRODUCTS[0], "   ")).toBe(true);
@@ -52,19 +54,32 @@ describe("filters", () => {
   it("filters by category, row, set, invites, tables and favourites", () => {
     expect(ids({ filter: "bday" })).toEqual(["nova", "pia", "zen"]);
     expect(ids({ filter: "g_kina" })).toEqual(["hira", "nar", "bella", "lila"]);
-    expect(ids({ filter: "set" })).toEqual(["ayla", "lune", "sera", "ayla-mk", "sera-mk", "lune-mk", "ayla-pr", "lune-mn"]);
-    expect(ids({ filter: "tables" })).toHaveLength(5);
-    expect(ids({ filter: "invites" })).toHaveLength(15);
+    expect(ids({ filter: "set" })).toEqual([
+      "ayla",
+      "lune",
+      "nora",
+      "sera",
+      "ayla-mk",
+      "nora-mk",
+      "sera-mk",
+      "lune-mk",
+      "ayla-pr",
+      "nora-pr",
+      "lune-mn",
+    ]);
+    expect(ids({ filter: "tables" })).toHaveLength(7);
+    expect(ids({ filter: "invites" })).toHaveLength(17);
     expect(ids({ filter: "favs" }, ["zen", "ada"])).toEqual(["ada", "zen"]);
   });
   it("combines with style", () => {
     expect(ids({ filter: "wedding", style: "seal" })).toEqual(["mina"]);
+    expect(ids({ filter: "engage", style: "cotton" })).toEqual(["nora"]);
   });
   it("sorts by from price", () => {
     const asc = selectProducts(PRODUCTS, { ...base, filter: "wedding", sort: "asc" }, []).map((p) => p.id);
-    expect(asc).toEqual(["eda", "ayla", "mina", "lune"]);
+    expect(asc).toEqual(["eda", "ayla", "mina", "dila", "lune"]);
     const desc = selectProducts(PRODUCTS, { ...base, filter: "wedding", sort: "desc" }, []).map((p) => p.id);
-    expect(desc).toEqual(["lune", "mina", "ayla", "eda"]);
+    expect(desc).toEqual(["lune", "dila", "mina", "ayla", "eda"]);
   });
 });
 

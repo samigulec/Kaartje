@@ -1,4 +1,4 @@
-import type { Product } from "@/data/types";
+import type { Product, RibbonColorId } from "@/data/types";
 import { t, type Dictionary } from "@/i18n";
 import { fill, formatPrice } from "./format";
 import { getAddonLines, type AddonSelection, type Quote } from "./price";
@@ -20,13 +20,21 @@ export interface QuoteMessageInput {
   addons: AddonSelection;
   /** Toegepaste kortingscode, of null. */
   promoCode: string | null;
+  ribbonColor?: RibbonColorId;
 }
 
 /** Bericht met de keuze uit de prijscalculator: model, aantal, extra's, korting en totaal. */
-export function buildQuoteMessage({ product, quote, addons, promoCode }: QuoteMessageInput, dict: Dictionary = t): string {
+export function buildQuoteMessage(
+  { product, quote, addons, promoCode, ribbonColor }: QuoteMessageInput,
+  dict: Dictionary = t,
+): string {
   const extras = getAddonLines(product, addons)
     .filter((l) => l.on)
-    .map((l) => (l.included ? `${dict.addons[l.id]} (${dict.included.toLocaleLowerCase("nl-NL")})` : dict.addons[l.id]));
+    .map((l) => {
+      if (l.included) return `${dict.addons[l.id]} (${dict.included.toLocaleLowerCase("nl-NL")})`;
+      if (l.id === "ribbon" && ribbonColor) return `${dict.addons[l.id]} (${dict.ribbonColors[ribbonColor]})`;
+      return dict.addons[l.id];
+    });
   const lines = [
     fill(dict.waMsg.model, { model: product.name, cat: dict.categories[product.cat], style: dict.styles[product.style] }),
     fill(dict.waMsg.qty, { n: quote.qty }),

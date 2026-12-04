@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getProduct, PRODUCTS } from "@/data/products";
 import { calculateQuote, getUnitPriceRange } from "../price";
-import { catalogJsonLd, getCatalogProducts, homeJsonLd, schemaPrice, serializeJsonLd } from "../seo";
+import { catalogJsonLd, getCatalogProducts, homeJsonLd, productPageJsonLd, schemaPrice, serializeJsonLd } from "../seo";
 import { buildCustomPriceMessage, buildQuoteMessage, whatsappHref } from "../whatsapp";
 
 describe("whatsapp", () => {
@@ -12,15 +12,15 @@ describe("whatsapp", () => {
     expect(whatsappHref("https://wa.me/", "")).toBe("https://wa.me/");
     expect(whatsappHref("https://x.test/?a=1", "b")).toBe("https://x.test/?a=1&text=b");
   });
-  it("describes the calculator choice", () => {
+  it("describes the calculator choice including ribbon color", () => {
     const product = getProduct("mina");
-    const addons = { env: true };
+    const addons = { env: true, ribbon: true };
     const quote = calculateQuote({ product, qty: 100, addons, promoApplied: true });
-    const msg = buildQuoteMessage({ product, quote, addons, promoCode: "WELKOM10" });
+    const msg = buildQuoteMessage({ product, quote, addons, ribbonColor: "chocolate", promoCode: "WELKOM10" });
     const lines = msg.split("\n");
     expect(lines[0]).toBe("Hallo! Ik heb een vraag over model Mina (Bruiloft · Met lakzegel).");
     expect(lines[1]).toBe("Aantal: 100 stuks");
-    expect(lines[2]).toBe("Extra’s: Luxe envelop, Lakzegel (inbegrepen)");
+    expect(lines[2]).toBe("Extra’s: Luxe envelop, Lakzegel (inbegrepen), Satijnen lint (Chocoladebruin)");
     expect(lines[3]).toBe("Kortingscode: WELKOM10");
     expect(lines[4]).toMatch(/^Totaal volgens de prijscalculator: €\d+,\d\d$/);
   });
@@ -43,13 +43,16 @@ describe("seo", () => {
       expect(low).toBeLessThan(high);
     }
   });
-  it("lists the products of a catalog page", () => {
+  it("lists the products of a catalog page and builds product JSON-LD", () => {
     expect(getCatalogProducts({ kind: "category", cat: "bday" }).map((p) => p.id)).toEqual(["nova", "pia", "zen"]);
     expect(getCatalogProducts({ kind: "all" })).toHaveLength(PRODUCTS.length);
     const ld = catalogJsonLd({ kind: "category", cat: "wedding" }) as { "@graph": Record<string, unknown>[] };
     const page = ld["@graph"][0] as { url: string; mainEntity: { numberOfItems: number } };
     expect(page.url).toMatch(/\/trouwkaarten$/);
-    expect(page.mainEntity.numberOfItems).toBe(4);
+    expect(page.mainEntity.numberOfItems).toBe(5);
+
+    const pld = productPageJsonLd(getProduct("nora")) as { "@graph": Record<string, unknown>[] };
+    expect(pld["@graph"][0]).toMatchObject({ "@type": "Product", url: expect.stringMatching(/\/verlovingskaarten\/nora$/) });
   });
   it("escapes < in JSON-LD", () => {
     const out = serializeJsonLd({ name: "</script><b>" });

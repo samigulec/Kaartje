@@ -1,12 +1,15 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
+import type { CardPersonalization, RibbonColorId } from "@/data/types";
 import type { AddonSelection } from "@/lib/price";
 
-/** Eén pakket: momentopname van de calculator op het moment van toevoegen. */
+/** Eén pakket: momentopname van de calculator of productpagina op het moment van toevoegen. */
 export interface CartPackage {
   productId: string;
   qty: number;
   addons: AddonSelection;
+  ribbonColor?: RibbonColorId;
+  personalization?: CardPersonalization;
 }
 
 interface CartState {

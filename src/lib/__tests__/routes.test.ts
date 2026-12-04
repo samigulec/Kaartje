@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { getCardPreset, getMonogram } from "@/data/cardTemplates";
 import { CATEGORY_IDS } from "@/data/categories";
-import { PRODUCTS, slugify } from "@/data/products";
+import { getProduct, getProductByCategoryAndSlug, getRelatedProducts, PRODUCTS, slugify } from "@/data/products";
 import {
   browseHref,
   buildQueryString,
@@ -9,7 +10,9 @@ import {
   catalogPath,
   DEFAULT_VIEW,
   parseViewParams,
+  productPath,
   resolveCatalogSlug,
+  resolveCategorySlug,
   searchHref,
 } from "../routes";
 
@@ -37,6 +40,7 @@ describe("catalog slugs", () => {
 describe("query parameters", () => {
   it("parses known values and ignores unknown ones", () => {
     expect(params("stijl=goudfolie&sort=prijs-op")).toEqual({ ...DEFAULT_VIEW, style: "foil", sort: "asc" });
+    expect(params("stijl=geschept-papier")).toEqual({ ...DEFAULT_VIEW, style: "cotton" });
     expect(params("groep=bruiloft-verloving&sort=prijs-af")).toEqual({ ...DEFAULT_VIEW, group: "g_wed", sort: "desc" });
     expect(params("q=lune&categorie=tafelkaartjes")).toEqual({ ...DEFAULT_VIEW, query: "lune", category: "place" });
     expect(params("stijl=paars&sort=random&groep=x")).toEqual(DEFAULT_VIEW);
@@ -44,6 +48,7 @@ describe("query parameters", () => {
   it("builds query strings without defaults, round-trip", () => {
     expect(buildQueryString(DEFAULT_VIEW)).toBe("");
     expect(buildQueryString({ style: "seal", sort: "rec" })).toBe("?stijl=lakzegel");
+    expect(buildQueryString({ style: "cotton", sort: "rec" })).toBe("?stijl=geschept-papier");
     const view = { query: "ayla goud", group: "tables", category: "std", style: "minimal", sort: "desc" } as const;
     const qs = buildQueryString(view);
     expect(qs).toBe("?q=ayla+goud&groep=tafel-programma&categorie=save-the-date&stijl=minimalistisch&sort=prijs-af");
@@ -71,12 +76,34 @@ describe("browseHref", () => {
   });
 });
 
-describe("product slugs", () => {
-  it("are unique within a category", () => {
+describe("product slugs, routes and templates", () => {
+  it("are unique within a category and resolve back to the product", () => {
     for (const cat of CATEGORY_IDS) {
       const slugs = PRODUCTS.filter((p) => p.cat === cat).map((p) => p.slug);
       expect(new Set(slugs).size).toBe(slugs.length);
     }
+    const nora = getProduct("nora");
+    expect(productPath(nora)).toBe("/verlovingskaarten/nora");
+    expect(resolveCategorySlug("verlovingskaarten")).toBe("engage");
+    expect(getProductByCategoryAndSlug("engage", "nora")?.id).toBe("nora");
+    expect(getProductByCategoryAndSlug("wedding", "nora")).toBeNull();
+  });
+  it("returns matching set siblings for set models and related models otherwise", () => {
+    const noraRelated = getRelatedProducts(getProduct("nora"));
+    expect(noraRelated.isSet).toBe(true);
+    expect(noraRelated.items.map((p) => p.id)).toEqual(["nora-mk", "nora-pr"]);
+
+    const dilaRelated = getRelatedProducts(getProduct("dila"));
+    expect(dilaRelated.isSet).toBe(false);
+    expect(dilaRelated.items.length).toBeGreaterThan(0);
+    expect(dilaRelated.items.every((p) => p.id !== "dila")).toBe(true);
+  });
+  it("builds NL/TR/EN presets and monograms", () => {
+    const nora = getProduct("nora");
+    expect(getCardPreset(nora, "tr").eyebrow).toBe("THE ENGAGEMENT OF");
+    expect(getCardPreset(nora, "nl").eyebrow).toBe("WIJ ZIJN VERLOOFD");
+    expect(getMonogram("Nesrin & Mahsum")).toBe("N & M");
+    expect(getMonogram("İrem & Şahin")).toBe("İ & Ş");
   });
   it("slugify strips diacritics and the dotless i", () => {
     expect(slugify("Kına Avond")).toBe("kina-avond");
