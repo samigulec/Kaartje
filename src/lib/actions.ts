@@ -58,10 +58,6 @@ export function applyPromo() {
   scrollToSection(SECTION.calculator);
 }
 
-export function notifyCheckoutSoon() {
-  showToast(t.toastCheckoutSoon);
-}
-
 export function notifyAccountSoon() {
   showToast(t.toastAccountSoon);
 }

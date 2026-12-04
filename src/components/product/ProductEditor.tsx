@@ -63,11 +63,7 @@ export function ProductEditor({ product, related }: ProductEditorProps) {
     if (state.productId !== product.id) {
       state.setProduct(product.id);
     }
-    // Bij geschept papier standaard satijnen lint aanzetten als er nog geen keuze is gemaakt.
-    if (product.style === "cotton" && state.addons.ribbon === undefined) {
-      useCalculator.setState((s) => ({ addons: { ...s.addons, ribbon: true } }));
-    }
-  }, [product.id, product.style]);
+  }, [product.id]);
 
   const quote = calculateQuote({ product, qty, addons, promoApplied });
 

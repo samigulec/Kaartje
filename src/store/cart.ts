@@ -19,7 +19,9 @@ interface CartState {
   addSample: (productId: string) => void;
   removeSample: (productId: string) => void;
   setPackage: (pkg: CartPackage) => void;
+  updatePackage: (patch: Partial<CartPackage>) => void;
   removePackage: () => void;
+  clearCart: () => void;
 }
 
 export const useCart = create<CartState>()(
@@ -30,7 +32,9 @@ export const useCart = create<CartState>()(
       addSample: (id) => set((s) => (s.samples.includes(id) ? s : { samples: [...s.samples, id] })),
       removeSample: (id) => set((s) => ({ samples: s.samples.filter((x) => x !== id) })),
       setPackage: (pkg) => set({ pkg }),
+      updatePackage: (patch) => set((s) => (s.pkg ? { pkg: { ...s.pkg, ...patch } } : s)),
       removePackage: () => set({ pkg: null }),
+      clearCart: () => set({ samples: [], pkg: null }),
     }),
     {
       name: "kaartje-cart",

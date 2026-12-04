@@ -20,7 +20,7 @@ interface CalculatorState {
 export const useCalculator = create<CalculatorState>()((set) => ({
   productId: DEFAULT_PRODUCT_ID,
   qty: 100,
-  addons: { env: true },
+  addons: {},
   ribbonColor: DEFAULT_RIBBON_COLOR,
   touched: false,
   setProduct: (productId) =>

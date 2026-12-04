@@ -1,6 +1,7 @@
 "use client";
 
 import { X } from "lucide-react";
+import Link from "next/link";
 import { useMemo } from "react";
 import { Drawer } from "@/components/ui/Drawer";
 import { PASTEL_BG } from "@/data/categories";
@@ -8,9 +9,9 @@ import { SAMPLE_PRICE } from "@/data/pricing";
 import { getProduct } from "@/data/products";
 import { PROMO } from "@/data/promo";
 import { t } from "@/i18n";
-import { notifyCheckoutSoon } from "@/lib/actions";
 import { formatPrice } from "@/lib/format";
 import { calculateQuote } from "@/lib/price";
+import { ROUTES } from "@/lib/routes";
 import { useCart } from "@/store/cart";
 import { useUi } from "@/store/ui";
 
@@ -52,10 +53,15 @@ export function CartDrawer() {
       side="right"
       title={t.cart}
       footer={
-        // TODO (stap 5): naar /winkelmand en checkout.
-        <button type="button" disabled={empty} onClick={notifyCheckoutSoon} className="btn btn-blue w-full">
-          {t.checkout}
-        </button>
+        empty ? (
+          <button type="button" disabled className="btn btn-blue w-full">
+            {t.checkout}
+          </button>
+        ) : (
+          <Link href={ROUTES.cart} onClick={() => setCartOpen(false)} className="btn btn-blue w-full">
+            {t.checkout}
+          </Link>
+        )
       }
     >
       {empty && <div className="px-2.5 py-10 text-center font-bold text-muted">{t.cartEmpty}</div>}

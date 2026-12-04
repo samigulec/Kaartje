@@ -20,6 +20,8 @@ export const ROUTES = {
   all: "/alle-modellen",
   search: "/zoeken",
   favorites: "/favorieten",
+  cart: "/winkelmand",
+  thankYou: "/bedankt",
 } as const;
 
 export const CATEGORY_SLUGS: Record<CategoryId, string> = {

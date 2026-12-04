@@ -1,11 +1,12 @@
 "use client";
 
 import { Copy, X } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { PROMO } from "@/data/promo";
 import { t } from "@/i18n";
 import { applyPromo } from "@/lib/actions";
+import { ROUTES } from "@/lib/routes";
 import { SECTION } from "@/lib/scroll";
 import { useUi } from "@/store/ui";
 
@@ -14,6 +15,7 @@ import { useUi } from "@/store/ui";
  * Pas zichtbaar na het inladen van de opgeslagen status, zodat terugkerende bezoekers hem niet even open zien.
  */
 export function PromoWidget() {
+  const pathname = usePathname();
   const router = useRouter();
   const hydrated = useUi((s) => s.hydrated);
   const promo = useUi((s) => s.promo);
@@ -21,7 +23,7 @@ export function PromoWidget() {
   const setPromo = useUi((s) => s.setPromo);
   const [copied, setCopied] = useState(false);
 
-  if (!hydrated) return null;
+  if (!hydrated || pathname === ROUTES.cart || pathname === ROUTES.thankYou) return null;
 
   if (promo === "min") {
     return (

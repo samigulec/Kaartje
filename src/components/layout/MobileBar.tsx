@@ -25,18 +25,20 @@ export function MobileBar({ current, cta }: MobileBarProps = {}) {
   const setCartOpen = useUi((s) => s.setCartOpen);
 
   return (
-    <div className="hidden max-[720px]:fixed max-[720px]:right-2.5 max-[720px]:bottom-2.5 max-[720px]:left-2.5 max-[720px]:z-[27] max-[720px]:flex max-[720px]:items-center max-[720px]:gap-2.5 max-[720px]:rounded-[22px] max-[720px]:bg-white max-[720px]:py-2.5 max-[720px]:pr-2.5 max-[720px]:pl-4 max-[720px]:shadow-mbar">
+    <div className="hidden max-[720px]:fixed max-[720px]:right-2.5 max-[720px]:bottom-2.5 max-[720px]:left-2.5 max-[720px]:z-[27] max-[720px]:flex max-[720px]:items-center max-[720px]:gap-2 max-[720px]:rounded-[22px] max-[720px]:bg-white max-[720px]:py-2.5 max-[720px]:pr-2.5 max-[720px]:pl-3.5 max-[720px]:shadow-mbar">
       <div className="min-w-0 flex-1">
         <small className="block truncate text-xs font-bold text-muted">
           {quote.qty} {t.pcs} · {product.name} · {t.categories[product.cat]}
         </small>
-        <b className="font-display text-[21px] font-bold text-price">{formatPrice(quote.total)}</b>
+        <b className="block font-display text-[19px] leading-tight font-bold whitespace-nowrap text-price">
+          {formatPrice(quote.total)}
+        </b>
       </div>
       <button
         type="button"
         aria-label={`${t.cart} (${cartCount})`}
         onClick={() => setCartOpen(true)}
-        className="btn btn-outline relative min-h-12 rounded-[14px] px-[18px]"
+        className="btn btn-outline relative min-h-12 flex-none rounded-[14px] px-3.5"
       >
         <ShoppingBag size={18} strokeWidth={2.2} aria-hidden="true" />
         {cartCount > 0 && (
@@ -48,7 +50,7 @@ export function MobileBar({ current, cta }: MobileBarProps = {}) {
       <button
         type="button"
         onClick={cta?.onClick ?? requestCurrentSample}
-        className="btn btn-blue min-h-12 rounded-[14px] px-[18px]"
+        className="btn btn-blue min-h-12 flex-none rounded-[14px] px-4 text-[15px] whitespace-nowrap"
       >
         {cta?.label ?? t.mbarCta}
       </button>

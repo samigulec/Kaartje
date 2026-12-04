@@ -69,7 +69,7 @@ Fiziksel ürün referansına (el yapımı yırtık kenarlı pamuk kağıt nişan
 2. ~~**Adım 3 (`PROMPTS.md`)**~~ → tamamlandı, bkz. bölüm 4.
 3. ~~**Adım 4 (`PROMPTS.md`)**~~ → tamamlandı, bkz. bölüm 5 (Claude kontrolüne hazır).
 4. **SEO:** bkz. bölüm 8 ve `SEO_PLAN.md` (landing route kararı ve ürün–terim soruları sahipte).
-5. **Adım 5 (`PROMPTS.md`):** `/winkelmand` sayfası ve test modunda Mollie (iDEAL) checkout akışı + `/bedankt`.
+5. ~~**Adım 5 (`PROMPTS.md`):** `/winkelmand` sayfası ve test modunda Mollie (iDEAL) checkout akışı + `/bedankt`.~~ → tamamlandı, bkz. bölüm 9 (Claude kontrolüne hazır).
 
 ---
 
@@ -197,11 +197,51 @@ Ayrıntılar, anahtar kelime haritası ve gerekçeler: **[SEO_PLAN.md](SEO_PLAN.
 
 **Landing route'lar (sahip kararı: dördü de şimdi):** `/turkse-trouwkaarten` (10 model), `/trouwkaarten-geschept-papier` (4), `/trouwkaarten-met-lakzegel` (3), `/transparante-trouwkaarten` (3). Config `src/data/landings.ts`; her birinde kendi title/H1/intro/3 SSS, FAQPage + 3 seviyeli BreadcrumbList, sitemap ve OG görseli. İç link: footer ("Turkse trouwkaarten"), düğün günüyle ilgili katalog sayfalarında intro altındaki "Populair" satırı, stil landing'lerinde stil pill'leri. Stil landing'leri az modelli (ince içerik riski bilinçli kabul edildi, SEO_PLAN §4).
 
-**Sahip onayı:** Transparan kart **acetaat** (acryl değil) → "acryl" hiçbir title/H1'de yok.
+**Sahip onayı (4 Aralık 2026):**
+- Transparan kart **acetaat** (acryl değil) → "acryl" hiçbir title/H1'de yok.
+- **İki dilli (NL + TR) aynı kartta baskı:** Onaylandı (**Evet**).
+- **Ücretli eklentiler (AB CRD md. 22):** Varsayılan olarak kapalı hale getirildi (`useCalculator` başlangıç `addons: {}`, `ProductEditor` `cotton` ürünlerinde kurdeleyi otomatik işaretlemiyor).
 
 **Hâlâ açık (SEO_PLAN §5):**
-1. Kağıt gerçekten handgeschept mi, yoksa "look" mu?
-2. Bir kartta NL + TR birlikte basılabiliyor mu (SSS'de "kan ook" yazıyor)?
-3. Product JSON-LD için gerçek ürün fotoğrafı (`image`) ve Organization için logo/iletişim.
+1. Kağıt gerçekten el yapımı (`handgeschept`) mı, yoksa "look" mu? (Sahibi arkadaşından teyit bekliyor.)
+2. Product JSON-LD için gerçek ürün fotoğrafı (`image`) ve Organization için logo/iletişim/KvK/BTW/teslimat süresi/numune fiyatı (`SAMPLE_PRICE`).
 
 **Doğrulama:** `npm run lint`, `npm run typecheck`, `npm test` ve `npm run build` (86/86 statik sayfa, landing ve ürün OG görselleri dahil) temiz. Not: bu sandbox Google Fonts'a erişemediği için build `NEXT_FONT_GOOGLE_MOCKED_RESPONSES` ile çalıştırıldı; normal ortamda ek ayar gerekmez.
+
+---
+
+## 9. Adım 5: `/winkelmand` + Mollie iDEAL Test Modu + `/bedankt` (Antigravity, tamamlandı — Claude kontrolüne hazır)
+
+**Yasal düzeltme (AB CRD md. 22):**
+- `src/store/calculator.ts` başlangıç `addons` değeri `{ env: true }` → `{}` yapıldı.
+- `src/components/product/ProductEditor.tsx` içinde `cotton` ürünlerinde `ribbon: true` otomatik işaretlemesi kaldırıldı. Müşteri tüm ücretli ekstraları kendisi seçiyor.
+
+**Yeni sayfalar (`noindex, follow`, sitemap'te yok):**
+- **`/winkelmand`** (`src/app/winkelmand/page.tsx` + `src/components/checkout/CheckoutView.tsx`, `dynamic = "force-dynamic"`):
+  - Sepet satırları (paket adet hızlı çipleriyle değiştirilebilir, seçili eklentiler + kurdele rengi + kart metni görünür, numuneler tek tek çıkarılabilir).
+  - Kortingscode alanı (`WELKOM10`, Enter tuşuyla da uygulanır, sadece pakete uygulanır, proefdruk'ta geçersiz).
+  - Hollanda teslimat adresi formu: `postcode` (`7031ew` → `7031 EW`), sayısal `huisnummer` (+ opsiyonel `toevoeging`), `straat`, `plaats`, `e-mail`, `telefoon` (opsiyonel), sipariş notu ve varsayılan işaretsiz koşullar onay kutusu.
+  - Yapışkan (sticky) özet + iDEAL (Mollie test modu) rozeti ve ödeme başlatma.
+  - `CartDrawer` içindeki `"Bestelling afronden"` butonu artık `/winkelmand` linkine gider.
+- **`/bedankt`** (`src/app/bedankt/page.tsx` + `src/components/checkout/ThankYouView.tsx`):
+  - `?order=<id>&t=<token>` ile siparişi sunucudan güvenle çeker.
+  - `paid` durumunda sepeti temizler (`useCart.clearCart()`), sipariş numarasını (`KJ-YYYY-XXXX`), teslimat adresini ve özeti gösterir.
+  - `failed` / `canceled` / `expired` durumunda sepeti korur ve `/winkelmand` tekrar dene linki sunar.
+  - `pending` durumunda `"Status vernieuwen"` butonu sunar.
+
+**Sunucu tarafı fiyatlama, Mollie REST v2 (test modu) ve saklama:**
+- `src/lib/order.ts`: saf tipler, NL postcode/adres doğrulama, `calculateOrderPricing` (tutarlar sunucuda `PRODUCTS` + `PRICE_TYPES` üzerinden sıfırdan hesaplanır; istemci tutarına asla güvenilmez).
+- `src/lib/orderStore.ts`: `data/orders.json` (`.gitignore`'a eklendi) üzerinde atomik geçici dosya + rename yazımı ve seri yazma kuyruğu. Her siparişe 16 byte rastgele `statusToken` atanır.
+- `src/lib/mollie.ts`: ek bağımlılık olmadan resmi Mollie v2 REST API istemcisi (`method: "ideal"`). Sadece `test_` önekli `MOLLIE_API_KEY` kabul eder (`.env.local` içinden okunur, `.env.example`'da yer tutucu var). `localhost` üzerinde `webhookUrl` gönderilmez, `/api/orders/[id]` GET çağrısı durumu doğrudan Mollie API'den yoklar.
+- **API Route'ları:**
+  - `POST /api/checkout`: doğrulama + sunucu fiyat hesaplama + sipariş kaydı + Mollie Test API ödemesi. `MOLLIE_API_KEY` tanımlı değilse `local-test` moduna geçer ve `/bedankt` sayfasında `Betaald / Mislukt / Geannuleerd` yerel test simülasyonu sunar.
+  - `POST /api/mollie/webhook`: Mollie'den gelen `id` ile ödemeyi API'den tekrar çeker, idempotent olarak durumu günceller.
+  - `GET / POST /api/orders/[id]`: timing-safe `statusToken` doğrulamasıyla durum döner (POST simülasyonu yalnızca `mode === "local-test"` siparişlerde çalışır).
+- `src/i18n/checkout.ts`: checkout metinleri `nl.ts`'den ayrı tutuldu; ana sayfa istemci paketi büyümedi.
+
+**Sahibinin Mollie test anahtarını eklemesi için:**
+- Proje köküne `.env.local` oluşturup `MOLLIE_API_KEY=test_...` eklemek yeterli; kodda değişiklik gerekmez.
+- Not: `SAMPLE_PRICE` şu an `null` olduğu için sadece proefdruk içeren sepette gerçek Mollie ödemesi başlatılamaz (sunucu açıklayıcı 400 hatası döner); paket + proefdruk veya yerel test modunda tam akış çalışır.
+
+**Sıradaki adım (Adım 6):** AVG/GDPR çerez bilgilendirmesi + `/algemene-voorwaarden`, `/privacy`, `/retour` yasal yer tutucu sayfaları.
+

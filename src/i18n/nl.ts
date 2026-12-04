@@ -234,7 +234,6 @@ export const nl = {
   toastSample: "Proefdruk toegevoegd",
   toastPkg: "Pakket toegevoegd",
   toastFav: "Toegevoegd aan favorieten",
-  toastCheckoutSoon: "Online afrekenen volgt binnenkort",
   toastAccountSoon: "Inloggen volgt binnenkort",
   notFoundH: "Deze pagina bestaat niet (meer)",
   notFoundP: "Misschien vind je hier wat je zocht:",
