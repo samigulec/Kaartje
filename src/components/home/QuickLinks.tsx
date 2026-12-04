@@ -1,8 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { t } from "@/i18n";
-import { requestCurrentSample, showProducts } from "@/lib/actions";
-import { SECTION } from "@/lib/scroll";
+import { requestCurrentSample } from "@/lib/actions";
+import { browseHref } from "@/lib/routes";
 import type { BrowseFilter } from "@/lib/search";
 
 const QUICK: { filter: BrowseFilter; label: string }[] = [
@@ -25,17 +26,9 @@ export function QuickLinks() {
           {t.ql1}
         </button>
         {QUICK.map((q) => (
-          <a
-            key={q.filter}
-            href={`#${SECTION.products}`}
-            onClick={(e) => {
-              e.preventDefault();
-              showProducts(q.filter);
-            }}
-            className={`${pill} bg-soft text-navy hover:bg-soft-hover`}
-          >
+          <Link key={q.filter} href={browseHref(q.filter)} className={`${pill} bg-soft text-navy hover:bg-soft-hover`}>
             {q.label}
-          </a>
+          </Link>
         ))}
       </div>
     </div>

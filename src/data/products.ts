@@ -1,5 +1,16 @@
 import type { CategoryId, Pastel, Product, StyleId } from "./types";
 
+/** "Ayla" → "ayla", "Kına" → "kina". */
+export function slugify(s: string): string {
+  return s
+    .toLocaleLowerCase("nl-NL")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/ı/g, "i")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
 function p(
   id: string,
   name: string,
@@ -11,7 +22,7 @@ function p(
   set: boolean,
   main = "",
 ): Product {
-  return { id, name, cat, style, add, pastel, sun, set, main };
+  return { id, slug: slugify(name), name, cat, style, add, pastel, sun, set, main };
 }
 
 /**

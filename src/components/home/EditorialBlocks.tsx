@@ -1,8 +1,6 @@
-"use client";
-
+import Link from "next/link";
 import { t } from "@/i18n";
-import { showProducts } from "@/lib/actions";
-import { SECTION } from "@/lib/scroll";
+import { browseHref } from "@/lib/routes";
 import type { BrowseFilter } from "@/lib/search";
 import { moreLinkCls, SectionTitle } from "./ui";
 
@@ -22,16 +20,9 @@ export function EditorialBlocks() {
             <div key={b.h}>
               <h3 className="m-0 mb-2 font-display text-xl font-bold">{b.h}</h3>
               <p className="m-0 mb-2 text-[15px] leading-[1.6] text-body2">{b.p}</p>
-              <a
-                href={`#${SECTION.products}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  showProducts(b.filter);
-                }}
-                className={moreLinkCls}
-              >
+              <Link href={browseHref(b.filter)} className={moreLinkCls}>
                 {b.link} →
-              </a>
+              </Link>
             </div>
           ))}
         </div>

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { PRODUCTS } from "@/data/products";
 import { fill, formatPrice } from "../format";
 import { buildPlan, daysUntil, formatLongDate, parseIsoDate } from "../plan";
-import { getResultsTitle, isHomeView, matchesQuery, selectProducts, type BrowseState } from "../search";
+import { getResultsTitle, matchesQuery, selectProducts, type BrowseState } from "../search";
 
 const base: BrowseState = { filter: "all", style: "all", sort: "rec", query: "" };
 const ids = (s: Partial<BrowseState>, favs: string[] = []) =>
@@ -37,6 +37,12 @@ describe("search", () => {
     expect(ids({ query: "lune tafelkaartjes" })).toEqual(["lune-mk"]);
     expect(ids({ query: "lune bestaatniet" })).toEqual([]);
   });
+  it("finds synonyms and Dutch page names", () => {
+    expect(ids({ query: "trouwkaarten" })).toEqual(["ayla", "lune", "mina", "eda"]);
+    expect(ids({ query: "huwelijk goud" })).toEqual(["ayla"]);
+    expect(ids({ query: "henna" })).toEqual(["hira", "nar"]);
+    expect(ids({ query: "naamkaartje" })).toEqual(["ayla-mk", "sera-mk", "lune-mk"]);
+  });
   it("treats whitespace-only queries as empty", () => {
     expect(matchesQuery(PRODUCTS[0], "   ")).toBe(true);
   });
@@ -62,16 +68,12 @@ describe("filters", () => {
   });
 });
 
-describe("view + title", () => {
-  it("shows home only without filter and query", () => {
-    expect(isHomeView({ filter: "home", query: "" })).toBe(true);
-    expect(isHomeView({ filter: "home", query: "x" })).toBe(false);
-    expect(isHomeView({ filter: "all", query: "" })).toBe(false);
-  });
+describe("title", () => {
   it("builds titles", () => {
-    expect(getResultsTitle({ filter: "home", query: " lune " })).toBe("Zoeken: “lune”");
+    expect(getResultsTitle({ filter: "all", query: " lune " })).toBe("Zoeken: “lune”");
+    expect(getResultsTitle({ filter: "all", query: "" })).toBe("Alle modellen");
     expect(getResultsTitle({ filter: "g_wed", query: "" })).toBe("Bruiloft & verloving");
-    expect(getResultsTitle({ filter: "kina", query: "" })).toBe("Kına-avond");
+    expect(getResultsTitle({ filter: "kina", query: "" })).toBe("Kına-uitnodigingen");
     expect(getResultsTitle({ filter: "favs", query: "" })).toBe("Je favorieten");
   });
 });

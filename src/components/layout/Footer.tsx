@@ -1,28 +1,25 @@
 "use client";
 
+import Link from "next/link";
 import { INVITE_CATEGORIES, TABLE_CATEGORIES } from "@/data/categories";
 import { SITE } from "@/data/site";
 import { t } from "@/i18n";
-import { requestCurrentSample, showProducts } from "@/lib/actions";
+import { requestCurrentSample } from "@/lib/actions";
+import { useWhatsappHref } from "@/lib/hooks";
+import { browseHref } from "@/lib/routes";
 import { SECTION } from "@/lib/scroll";
 import type { BrowseFilter } from "@/lib/search";
 import { Logo } from "./Logo";
+import { SectionLink } from "./SectionLink";
 
 const linkCls =
   "block border-0 bg-transparent py-2 text-left text-sm leading-[1.2] font-bold text-footer-text no-underline hover:text-white";
 
 function ProductLink({ filter, children }: { filter: BrowseFilter; children: string }) {
   return (
-    <a
-      href={`#${SECTION.products}`}
-      onClick={(e) => {
-        e.preventDefault();
-        showProducts(filter);
-      }}
-      className={linkCls}
-    >
+    <Link href={browseHref(filter)} className={linkCls}>
       {children}
-    </a>
+    </Link>
   );
 }
 
@@ -36,6 +33,7 @@ function Column({ title, children }: { title: string; children: React.ReactNode 
 }
 
 export function Footer() {
+  const whatsappHref = useWhatsappHref();
   return (
     <footer className="mt-6 bg-navy pt-[52px] pb-7 text-footer-text max-[720px]:pb-[168px]">
       <div className="wrap">
@@ -60,21 +58,21 @@ export function Footer() {
             <ProductLink filter="set">{t.navSet}</ProductLink>
           </Column>
           <Column title={t.help}>
-            <a href={`#${SECTION.faq}`} className={linkCls}>
+            <SectionLink id={SECTION.faq} className={linkCls}>
               {t.faqH}
-            </a>
-            <a href={`#${SECTION.planner}`} className={linkCls}>
+            </SectionLink>
+            <SectionLink id={SECTION.planner} className={linkCls}>
               {t.navPlan}
-            </a>
-            <a href={`#${SECTION.calculator}`} className={linkCls}>
+            </SectionLink>
+            <SectionLink id={SECTION.calculator} className={linkCls}>
               {t.navCalc}
-            </a>
+            </SectionLink>
             <button type="button" onClick={requestCurrentSample} className={linkCls}>
               {t.navSample}
             </button>
           </Column>
           <Column title={t.contact}>
-            <a href={SITE.whatsappUrl} target="_blank" rel="noopener" className={linkCls}>
+            <a href={whatsappHref} target="_blank" rel="noopener" className={linkCls}>
               WhatsApp
             </a>
             <a href={SITE.emailHref} className={linkCls}>

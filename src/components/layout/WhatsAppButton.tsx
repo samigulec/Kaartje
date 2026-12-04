@@ -1,11 +1,15 @@
-import { MessageCircleMore } from "lucide-react";
-import { SITE } from "@/data/site";
-import { t } from "@/i18n";
+"use client";
 
+import { MessageCircleMore } from "lucide-react";
+import { t } from "@/i18n";
+import { useWhatsappHref } from "@/lib/hooks";
+
+/** Zwevende WhatsApp-knop; het bericht bevat de keuze uit de prijscalculator (zie useWhatsappHref). */
 export function WhatsAppButton() {
+  const href = useWhatsappHref();
   return (
     <a
-      href={SITE.whatsappUrl}
+      href={href}
       target="_blank"
       rel="noopener"
       aria-label={t.wa}

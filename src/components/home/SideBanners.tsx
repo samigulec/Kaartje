@@ -1,8 +1,7 @@
-"use client";
-
+import Link from "next/link";
 import { PlannerBannerArt, SetsBannerArt } from "@/components/illustrations";
 import { t } from "@/i18n";
-import { showProducts } from "@/lib/actions";
+import { ROUTES } from "@/lib/routes";
 import { SECTION } from "@/lib/scroll";
 
 const bannerCls =
@@ -23,17 +22,10 @@ function Text({ title, sub, cta }: { title: string; sub: string; cta: string }) 
 export function SideBanners() {
   return (
     <div className="grid grid-rows-2 gap-4 max-[960px]:grid-cols-2 max-[960px]:grid-rows-none max-[640px]:grid-cols-1">
-      <a
-        href={`#${SECTION.products}`}
-        onClick={(e) => {
-          e.preventDefault();
-          showProducts("set");
-        }}
-        className={`${bannerCls} bg-pastel-sun`}
-      >
+      <Link href={ROUTES.sets} className={`${bannerCls} bg-pastel-sun`}>
         <Text title={t.sb1} sub={t.sb1s} cta={t.sb1c} />
         <SetsBannerArt className="absolute right-4 bottom-3 h-auto w-[100px]" />
-      </a>
+      </Link>
       <a href={`#${SECTION.planner}`} className={`${bannerCls} bg-pastel-lilac`}>
         <Text title={t.sb2} sub={t.sb2s} cta={t.sb2c} />
         <PlannerBannerArt className="absolute right-4 bottom-3 h-auto w-[100px]" />

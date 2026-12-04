@@ -7,9 +7,12 @@ import { MobileNav } from "@/components/layout/MobileNav";
 import { TopBar } from "@/components/layout/TopBar";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { PromoWidget } from "@/components/promo/PromoWidget";
+import { RouteChangeHandler } from "@/components/RouteChangeHandler";
 import { StoreHydrator } from "@/components/StoreHydrator";
 import { Toast } from "@/components/ui/Toast";
+import { SITE } from "@/data/site";
 import { t } from "@/i18n";
+import { BRAND } from "@/lib/seo";
 import "./globals.css";
 
 const fredoka = Fredoka({
@@ -26,11 +29,12 @@ const nunito = Nunito({
   display: "swap",
 });
 
-const brand = `${t.brandA}${t.brandB}`;
-
 export const metadata: Metadata = {
-  title: `Uitnodigingen en feestkaarten | ${brand}`,
-  description: t.ftTag,
+  metadataBase: new URL(SITE.siteUrl),
+  title: { default: `${t.seo.homeTitle} | ${BRAND}`, template: `%s | ${BRAND}` },
+  description: t.seo.homeDescription,
+  applicationName: BRAND,
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
@@ -39,7 +43,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="nl" className={`${fredoka.variable} ${nunito.variable}`}>
+    <html lang="nl" data-scroll-behavior="smooth" className={`${fredoka.variable} ${nunito.variable}`}>
       <body>
         <div id="top" className="min-h-screen bg-white text-navy">
           <TopBar />
@@ -52,6 +56,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <MobileNav />
           <Toast />
           <StoreHydrator />
+          <RouteChangeHandler />
         </div>
       </body>
     </html>

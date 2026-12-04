@@ -5,12 +5,10 @@ import { getFromPrice } from "./price";
 
 /*
  * Filteren, zoeken en sorteren van de catalogus (pure functies).
- * De weergave-status (`BrowseState`) is zo opgezet dat hij later 1-op-1
- * naar een route + query (bv. /trouwkaarten?stijl=goudfolie&sort=prijs-op) kan.
+ * Welke weergave bij welke URL hoort staat in lib/routes.ts.
  */
 
 export type BrowseFilter =
-  | "home"
   | "all"
   | "set"
   | "favs"
@@ -40,7 +38,6 @@ export function normalizeText(s: string): string {
 
 export function matchesFilter(product: Product, filter: BrowseFilter, favorites: readonly string[]): boolean {
   switch (filter) {
-    case "home":
     case "all":
       return true;
     case "set":
@@ -57,14 +54,17 @@ export function matchesFilter(product: Product, filter: BrowseFilter, favorites:
   return product.cat === filter;
 }
 
-/** Tekst waarin gezocht wordt: naam, categorie, stijl en label. */
+/** Tekst waarin gezocht wordt: naam, categorie, stijl, label en zoekwoorden (synoniemen). */
 export function searchHaystack(product: Product, dict: Dictionary = t): string {
   return normalizeText(
     [
       product.name,
       dict.categories[product.cat],
+      dict.seo.categories[product.cat].h1,
       dict.styles[product.style],
       dict.productTags[product.id as keyof Dictionary["productTags"]] ?? "",
+      dict.searchKeywords.categories[product.cat],
+      dict.searchKeywords.styles[product.style],
     ].join(" "),
   );
 }
@@ -94,16 +94,10 @@ export function selectProducts(
   return list;
 }
 
-/** Homepage tonen = filter "home" en geen zoekopdracht. */
-export function isHomeView(state: Pick<BrowseState, "filter" | "query">): boolean {
-  return state.filter === "home" && normalizeText(state.query) === "";
-}
-
 export function getResultsTitle(state: Pick<BrowseState, "filter" | "query">, dict: Dictionary = t): string {
   const q = state.query.trim();
   if (q) return `${dict.searchFor}: “${q}”`;
   switch (state.filter) {
-    case "home":
     case "all":
       return dict.allModels;
     case "set":
@@ -116,5 +110,5 @@ export function getResultsTitle(state: Pick<BrowseState, "filter" | "query">, di
       return dict.tables;
   }
   if (state.filter in dict.rows) return dict.rows[state.filter as RowId].title;
-  return dict.categories[state.filter as CategoryId];
+  return dict.seo.categories[state.filter as CategoryId].h1;
 }

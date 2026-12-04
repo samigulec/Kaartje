@@ -149,7 +149,8 @@ export const tr: Dictionary = {
   },
   included: "Modelde dahil",
   minNote: "Bu üründe en az {n} adet.",
-  bigNote: "600’den fazlası için WhatsApp’tan özel fiyat al.",
+  bigNote: "{n}’den fazlası mı?",
+  bigNoteLink: "WhatsApp’tan özel fiyat al.",
   perPiece: "Adet başı",
   pcs: "adet",
   pcsOne: "adet",
@@ -221,6 +222,94 @@ export const tr: Dictionary = {
   toastFav: "Favorilere eklendi",
   toastCheckoutSoon: "Online ödeme yakında açılacak",
   toastAccountSoon: "Hesap girişi yakında açılacak",
+  notFoundH: "Bu sayfa yok (artık)",
+  notFoundP: "Aradığın şey belki burada:",
+  waMsg: {
+    generic: "Merhaba! Davetiye ve kartlarınızla ilgili bir sorum var.",
+    model: "Merhaba! {model} modeli ({cat} · {style}) hakkında bir sorum var.",
+    qty: "Adet: {n}",
+    addons: "Eklentiler: {list}",
+    promo: "İndirim kodu: {code}",
+    total: "Fiyat hesaplayıcıya göre toplam: {total}",
+    custom: "Merhaba! {model} modelinden ({cat}) {n} adetten fazlası için özel fiyat almak istiyorum.",
+  },
+  searchKeywords: {
+    categories: {
+      wedding: "düğün dugun davetiye trouwkaart",
+      engage: "nişan nisan söz verlovingskaart",
+      kina: "kına kina henna",
+      bday: "doğum günü dogum parti",
+      bach: "bekarlığa veda bekarliga kızlar gecesi",
+      std: "save the date tarih",
+      place: "masa kartı isim kartı",
+      program: "program menü menu",
+    },
+    styles: {
+      foil: "altın varak yaldız",
+      acetate: "şeffaf asetat",
+      seal: "mühür balmumu",
+      minimal: "sade minimalist",
+    },
+  },
+  seo: {
+    homeTitle: "Davetiye ve kutlama kartları",
+    homeDescription:
+      "Düğün, nişan, kına, doğum günü ve tüm kutlamalar için davetiye ve kartlar. Önce tek bir numune sipariş et, fiyatını hemen hesapla.",
+    categories: {
+      wedding: {
+        h1: "Düğün davetiyeleri",
+        title: "Düğün davetiyesi sipariş et",
+        description:
+          "Varak yaldız, asetat, mühürlü ya da minimalist düğün davetiyeleri. Önce tek bir numune sipariş et, adet başı fiyatını hemen hesapla.",
+      },
+      engage: {
+        h1: "Nişan davetiyeleri",
+        title: "Nişan davetiyesi sipariş et",
+        description: "Mühürlü ya da varaklı nişan davetiyeleri. Önce numuneyi evinde gör, adet başı fiyatını hemen hesapla.",
+      },
+      kina: {
+        h1: "Kına davetiyeleri",
+        title: "Kına davetiyesi sipariş et",
+        description: "Kırmızı ve altın kına davetiyeleri: modern dokunuşlu geleneksel renkler. Önce numune, sonra karar.",
+      },
+      bday: {
+        h1: "Doğum günü davetiyeleri",
+        title: "Doğum günü davetiyesi sipariş et",
+        description: "İlk yaştan 40. yaşa doğum günü davetiyeleri. Stilini seç, önce numune iste, fiyatını hemen gör.",
+      },
+      bach: {
+        h1: "Bekarlığa veda davetiyeleri",
+        title: "Bekarlığa veda davetiyeleri",
+        description: "Bekarlığa veda ve kızlar gecesi için eğlenceli, varaklı ya da asetat davetiyeler. Önce numune, sonra karar.",
+      },
+      std: {
+        h1: "Save the date kartları",
+        title: "Save the date kartı sipariş et",
+        description: "Tarihinizi kaydetmek için sade ya da varaklı save the date kartları. Davetiye, program ve masa kartıyla set olarak da var.",
+      },
+      place: {
+        h1: "Masa kartları",
+        title: "Masa kartı sipariş et",
+        description: "Davetiyenle aynı tasarımda masa kartları; ekstra olarak varak isim baskısı ya da kart standı.",
+      },
+      program: {
+        h1: "Program & menü kartları",
+        title: "Program ve menü kartı sipariş et",
+        description: "Davetiyenle aynı tasarımda program ve menü kartları; ekstra olarak kurdele ya da vellum kapak.",
+      },
+    },
+    sets: {
+      title: "Setler: bütün gün için tek tasarım",
+      description: "Save the date, davetiye, program ve masa kartı aynı tasarımda. Bütün gün için tek bir model seç.",
+    },
+    all: {
+      title: "Tüm davetiye ve kartlar",
+      description: "Tüm modeller: düğün, nişan, kına, doğum günü ve bekarlığa veda davetiyeleri; masa kartları ve programlar.",
+    },
+    search: "Arama",
+    favs: "Favorilerin",
+    notFound: "Sayfa bulunamadı",
+  },
   productTags: {
     ayla: "Zamansız klasik",
     lune: "Şeffaf & modern",

@@ -1,10 +1,8 @@
-"use client";
-
+import Link from "next/link";
 import { OccasionIcon } from "@/components/illustrations/OccasionIcon";
 import { CATEGORIES, PASTEL_BG } from "@/data/categories";
 import { t } from "@/i18n";
-import { showProducts } from "@/lib/actions";
-import { SECTION } from "@/lib/scroll";
+import { categoryPath } from "@/lib/routes";
 import { SectionTitle } from "./ui";
 
 export function OccasionStrip() {
@@ -16,13 +14,9 @@ export function OccasionStrip() {
         </div>
         <div className="grid grid-cols-8 gap-2.5 max-[960px]:-mx-6 max-[960px]:flex max-[960px]:scrollbar-none max-[960px]:gap-1 max-[960px]:overflow-x-auto max-[960px]:px-6">
           {CATEGORIES.map((c) => (
-            <a
+            <Link
               key={c.id}
-              href={`#${SECTION.products}`}
-              onClick={(e) => {
-                e.preventDefault();
-                showProducts(c.id);
-              }}
+              href={categoryPath(c.id)}
               className="group flex flex-col items-center gap-2.5 px-0.5 py-1 text-center text-sm font-extrabold text-navy no-underline max-[960px]:flex-[0_0_88px]"
             >
               <span
@@ -31,7 +25,7 @@ export function OccasionStrip() {
                 <OccasionIcon kind={c.id} />
               </span>
               {t.categories[c.id]}
-            </a>
+            </Link>
           ))}
         </div>
       </div>

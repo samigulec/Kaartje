@@ -42,8 +42,16 @@ export interface Row {
   cats: readonly CategoryId[];
 }
 
+/** Echte productfoto (later). Zolang die er niet is, tekent CardArt een illustratie. */
+export interface ProductImage {
+  src: string;
+  alt: string;
+}
+
 export interface Product {
   id: string;
+  /** URL-deel binnen de categorie (later /[categorie]/[slug]); uniek per categorie. */
+  slug: string;
   name: string;
   cat: CategoryId;
   style: StyleId;
@@ -56,4 +64,5 @@ export interface Product {
   set: boolean;
   /** Tekst in de illustratie (leeftijd, naam, PROGRAM/MENU). */
   main: string;
+  image?: ProductImage;
 }

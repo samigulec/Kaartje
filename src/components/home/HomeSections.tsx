@@ -1,19 +1,12 @@
-"use client";
-
 import { ROWS } from "@/data/categories";
-import { isHomeView } from "@/lib/search";
-import { useBrowse } from "@/store/browse";
 import { HeroCarousel } from "./HeroCarousel";
 import { OccasionStrip } from "./OccasionStrip";
 import { ProductRow } from "./ProductRow";
 import { QuickLinks } from "./QuickLinks";
-import { ResultsView } from "./ResultsView";
 import { SideBanners } from "./SideBanners";
 
-/** Homepage-blokken, of de resultatenweergave zodra er een filter of zoekopdracht is. */
-export function BrowseSection() {
-  const home = useBrowse((s) => isHomeView(s));
-  if (!home) return <ResultsView />;
+/** Bovenste homepage-blokken: snelkoppelingen, hero + banners, gelegenheden en productrijen. */
+export function HomeSections() {
   return (
     <>
       <QuickLinks />

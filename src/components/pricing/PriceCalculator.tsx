@@ -6,7 +6,7 @@ import { QTY_SLIDER_MAX, QTY_SLIDER_STEP } from "@/data/pricing";
 import { PRODUCTS } from "@/data/products";
 import { t } from "@/i18n";
 import { fill } from "@/lib/format";
-import { useCalculatorQuote } from "@/lib/hooks";
+import { useCalculatorQuote, useWhatsappHref } from "@/lib/hooks";
 import { getAddonLines, getPriceType } from "@/lib/price";
 import { SECTION } from "@/lib/scroll";
 import { useCalculator } from "@/store/calculator";
@@ -21,6 +21,7 @@ export function PriceCalculator() {
   const { product, quote } = useCalculatorQuote();
   const { addons, setProduct, setQty, toggleAddon } = useCalculator();
   const promoApplied = useUi((s) => s.promoApplied);
+  const customPriceHref = useWhatsappHref("custom");
   const type = getPriceType(product);
   const minQ = quote.minQty;
   const pct = `${(((Math.min(quote.qty, QTY_SLIDER_MAX) - minQ) / (QTY_SLIDER_MAX - minQ)) * 100).toFixed(1)}%`;
@@ -107,7 +108,10 @@ export function PriceCalculator() {
                   })}
                 </div>
                 <p className="mt-3 mb-0 text-[13px] font-semibold text-muted">
-                  {fill(t.minNote, { n: minQ })} {t.bigNote}
+                  {fill(t.minNote, { n: minQ })} {fill(t.bigNote, { n: QTY_SLIDER_MAX })}{" "}
+                  <a href={customPriceHref} target="_blank" rel="noopener" className="text-inherit underline">
+                    {t.bigNoteLink}
+                  </a>
                 </p>
               </div>
 

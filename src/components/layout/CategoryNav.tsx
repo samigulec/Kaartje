@@ -1,41 +1,35 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { INVITE_CATEGORIES, STYLE_IDS, TABLE_CATEGORIES } from "@/data/categories";
 import { t } from "@/i18n";
-import { requestCurrentSample, showProducts } from "@/lib/actions";
+import { closeMenus, requestCurrentSample } from "@/lib/actions";
+import { browseHref, ROUTES } from "@/lib/routes";
 import { SECTION } from "@/lib/scroll";
 import type { BrowseFilter, StyleFilter } from "@/lib/search";
 import { useUi, type MegaMenuId } from "@/store/ui";
+import { SectionLink as BaseSectionLink } from "./SectionLink";
 
 const navItem =
   "flex items-center gap-1.5 border-0 border-b-[3px] border-solid border-transparent bg-transparent px-3.5 text-[15px] leading-none font-extrabold whitespace-nowrap text-navy no-underline hover:border-blue hover:text-blue";
 
+const menuLinkCls = "block py-2 text-[15px] font-bold text-navy no-underline hover:text-blue";
+
 function ProductLink({ filter, style, children }: { filter: BrowseFilter; style?: StyleFilter; children: string }) {
   return (
-    <a
-      href={`#${SECTION.products}`}
-      onClick={(e) => {
-        e.preventDefault();
-        showProducts(filter, style);
-      }}
-      className="block py-2 text-[15px] font-bold text-navy no-underline hover:text-blue"
-    >
+    <Link href={browseHref(filter, { style })} onClick={closeMenus} className={menuLinkCls}>
       {children}
-    </a>
+    </Link>
   );
 }
 
 function SectionLink({ id, children }: { id: string; children: string }) {
   return (
-    <a
-      href={`#${id}`}
-      onClick={() => useUi.getState().setMegaMenu(null)}
-      className="block py-2 text-[15px] font-bold text-navy no-underline hover:text-blue"
-    >
+    <BaseSectionLink id={id} className={menuLinkCls}>
       {children}
-    </a>
+    </BaseSectionLink>
   );
 }
 
@@ -118,16 +112,9 @@ function TablesMenu() {
       <div className="rounded-[22px] bg-pastel-mint p-5 text-green-ink">
         <b className="mb-1.5 block font-display text-xl text-navy">{t.megaH2}</b>
         <p className="m-0 mb-3.5 text-sm font-semibold text-body2">{t.megaP2}</p>
-        <a
-          className="btn btn-navy"
-          href={`#${SECTION.products}`}
-          onClick={(e) => {
-            e.preventDefault();
-            showProducts("set");
-          }}
-        >
+        <Link className="btn btn-navy" href={ROUTES.sets} onClick={closeMenus}>
           {t.navSet}
-        </a>
+        </Link>
       </div>
     </MegaPanel>
   );
@@ -205,23 +192,15 @@ export function CategoryNav() {
       <div className="wrap flex min-h-[52px] items-stretch gap-1">
         {trigger("inv", t.nav1)}
         {trigger("tbl", t.nav2)}
-        <a
-          href={`#${SECTION.products}`}
-          onMouseEnter={close}
-          onClick={(e) => {
-            e.preventDefault();
-            showProducts("set");
-          }}
-          className={navItem}
-        >
+        <Link href={ROUTES.sets} onMouseEnter={close} onClick={close} className={navItem}>
           {t.navSet}
-        </a>
-        <a href={`#${SECTION.planner}`} onMouseEnter={close} onClick={close} className={navItem}>
+        </Link>
+        <BaseSectionLink id={SECTION.planner} onMouseEnter={close} className={navItem}>
           {t.navPlan}
-        </a>
-        <a href={`#${SECTION.calculator}`} onMouseEnter={close} onClick={close} className={navItem}>
+        </BaseSectionLink>
+        <BaseSectionLink id={SECTION.calculator} onMouseEnter={close} className={navItem}>
           {t.navCalc}
-        </a>
+        </BaseSectionLink>
         <button
           type="button"
           onMouseEnter={close}

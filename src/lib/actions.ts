@@ -1,28 +1,20 @@
 "use client";
 
 import { t } from "@/i18n";
-import { useBrowse } from "@/store/browse";
 import { useCalculator } from "@/store/calculator";
 import { useCart } from "@/store/cart";
 import { useFavorites } from "@/store/favorites";
 import { showToast } from "@/store/toast";
 import { useUi } from "@/store/ui";
 import { scrollToSection, SECTION } from "./scroll";
-import type { BrowseFilter, StyleFilter } from "./search";
 
 /*
- * Gedeelde acties die meerdere stores raken (zoals `go()` en `addSample()` in het ontwerp).
+ * Gedeelde acties die meerdere stores raken (zoals `addSample()` in het ontwerp). Navigatie gaat via links (lib/routes.ts).
  */
 
-/** Toon een productweergave (categorie, set, favorieten …) en scroll erheen. */
-export function showProducts(filter: BrowseFilter, style: StyleFilter = "all") {
-  useBrowse.getState().open(filter, style);
+/** Gedeeld door alle menu-links: sluit megamenu en mobiel menu. */
+export function closeMenus() {
   useUi.getState().closeMenus();
-  scrollToSection(filter === "home" ? SECTION.top : SECTION.products);
-}
-
-export function goHome() {
-  showProducts("home");
 }
 
 export function requestSample(productId: string) {

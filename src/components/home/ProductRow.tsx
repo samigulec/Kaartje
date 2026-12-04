@@ -1,13 +1,14 @@
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ProductCard } from "@/components/product/ProductCard";
 import { PRODUCTS } from "@/data/products";
 import type { Row } from "@/data/types";
 import { t } from "@/i18n";
-import { showProducts } from "@/lib/actions";
-import { prefersReducedMotion, SECTION } from "@/lib/scroll";
+import { browseHref } from "@/lib/routes";
+import { prefersReducedMotion } from "@/lib/scroll";
 import { moreLinkCls, SectionSub, SectionTitle } from "./ui";
 
 const arrowCls =
@@ -60,16 +61,9 @@ export function ProductRow({ row }: { row: Row }) {
             <SectionSub>{text.sub}</SectionSub>
           </div>
           <div className="flex items-center gap-2">
-            <a
-              href={`#${SECTION.products}`}
-              onClick={(e) => {
-                e.preventDefault();
-                showProducts(row.id);
-              }}
-              className={moreLinkCls}
-            >
+            <Link href={browseHref(row.id)} className={moreLinkCls}>
               {t.seeAll} ({items.length}) →
-            </a>
+            </Link>
             {hasOverflow && (
               <>
                 <button

@@ -1,0 +1,60 @@
+import { describe, expect, it } from "vitest";
+import { getProduct, PRODUCTS } from "@/data/products";
+import { calculateQuote, getUnitPriceRange } from "../price";
+import { catalogJsonLd, getCatalogProducts, homeJsonLd, schemaPrice, serializeJsonLd } from "../seo";
+import { buildCustomPriceMessage, buildQuoteMessage, whatsappHref } from "../whatsapp";
+
+describe("whatsapp", () => {
+  it("adds an encoded text parameter", () => {
+    expect(whatsappHref("https://wa.me/31600000000", "Hoi & dag\n€1")).toBe(
+      "https://wa.me/31600000000?text=Hoi%20%26%20dag%0A%E2%82%AC1",
+    );
+    expect(whatsappHref("https://wa.me/", "")).toBe("https://wa.me/");
+    expect(whatsappHref("https://x.test/?a=1", "b")).toBe("https://x.test/?a=1&text=b");
+  });
+  it("describes the calculator choice", () => {
+    const product = getProduct("mina");
+    const addons = { env: true };
+    const quote = calculateQuote({ product, qty: 100, addons, promoApplied: true });
+    const msg = buildQuoteMessage({ product, quote, addons, promoCode: "WELKOM10" });
+    const lines = msg.split("\n");
+    expect(lines[0]).toBe("Hallo! Ik heb een vraag over model Mina (Bruiloft · Met lakzegel).");
+    expect(lines[1]).toBe("Aantal: 100 stuks");
+    expect(lines[2]).toBe("Extra’s: Luxe envelop, Lakzegel (inbegrepen)");
+    expect(lines[3]).toBe("Kortingscode: WELKOM10");
+    expect(lines[4]).toMatch(/^Totaal volgens de prijscalculator: €\d+,\d\d$/);
+  });
+  it("leaves out extras and promo when there are none", () => {
+    const product = getProduct("eda");
+    const quote = calculateQuote({ product, qty: 50, addons: {}, promoApplied: false });
+    expect(buildQuoteMessage({ product, quote, addons: {}, promoCode: null }).split("\n")).toHaveLength(3);
+    expect(buildCustomPriceMessage(product, 600)).toBe(
+      "Hallo! Ik wil graag een prijs op maat voor meer dan 600 stuks van model Eda (Bruiloft).",
+    );
+  });
+});
+
+describe("seo", () => {
+  it("formats schema prices and price ranges", () => {
+    expect(schemaPrice(130)).toBe("1.30");
+    for (const p of PRODUCTS) {
+      const { low, high } = getUnitPriceRange(p);
+      expect(low).toBeGreaterThan(0);
+      expect(low).toBeLessThan(high);
+    }
+  });
+  it("lists the products of a catalog page", () => {
+    expect(getCatalogProducts({ kind: "category", cat: "bday" }).map((p) => p.id)).toEqual(["nova", "pia", "zen"]);
+    expect(getCatalogProducts({ kind: "all" })).toHaveLength(PRODUCTS.length);
+    const ld = catalogJsonLd({ kind: "category", cat: "wedding" }) as { "@graph": Record<string, unknown>[] };
+    const page = ld["@graph"][0] as { url: string; mainEntity: { numberOfItems: number } };
+    expect(page.url).toMatch(/\/trouwkaarten$/);
+    expect(page.mainEntity.numberOfItems).toBe(4);
+  });
+  it("escapes < in JSON-LD", () => {
+    const out = serializeJsonLd({ name: "</script><b>" });
+    expect(out).not.toContain("<");
+    expect(JSON.parse(out)).toEqual({ name: "</script><b>" });
+    expect(serializeJsonLd(homeJsonLd())).toContain("SearchAction");
+  });
+});

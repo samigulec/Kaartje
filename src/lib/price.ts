@@ -48,6 +48,12 @@ export function getFromPrice(product: Product): number {
   return type.tiers[1].base + product.add;
 }
 
+/** Laagste (grootste staffel) en hoogste (kleinste staffel) prijs per stuk, zonder extra's. */
+export function getUnitPriceRange(product: Product): { low: number; high: number } {
+  const units = getTierTable(product).map((r) => r.unit);
+  return { low: Math.min(...units), high: Math.max(...units) };
+}
+
 /** Staffeltabel voor dit model (staffelprijs + meerprijs). */
 export function getTierTable(product: Product): { min: number; unit: number }[] {
   return getPriceType(product).tiers.map((tier) => ({ min: tier.min, unit: tier.base + product.add }));

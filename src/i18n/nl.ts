@@ -148,7 +148,8 @@ export const nl = {
   },
   included: "Inbegrepen",
   minNote: "Minimaal {n} stuks voor dit product.",
-  bigNote: "Meer dan 600? Vraag via WhatsApp een prijs op maat.",
+  bigNote: "Meer dan {n}?",
+  bigNoteLink: "Vraag via WhatsApp een prijs op maat.",
   perPiece: "Per stuk",
   pcs: "stuks",
   pcsOne: "stuk",
@@ -226,6 +227,106 @@ export const nl = {
   toastFav: "Toegevoegd aan favorieten",
   toastCheckoutSoon: "Online afrekenen volgt binnenkort",
   toastAccountSoon: "Inloggen volgt binnenkort",
+  notFoundH: "Deze pagina bestaat niet (meer)",
+  notFoundP: "Misschien vind je hier wat je zocht:",
+  /** Vooraf ingevulde WhatsApp-berichten (lib/whatsapp.ts). */
+  waMsg: {
+    generic: "Hallo! Ik heb een vraag over jullie uitnodigingen en kaarten.",
+    model: "Hallo! Ik heb een vraag over model {model} ({cat} · {style}).",
+    qty: "Aantal: {n} stuks",
+    addons: "Extra’s: {list}",
+    promo: "Kortingscode: {code}",
+    total: "Totaal volgens de prijscalculator: {total}",
+    custom: "Hallo! Ik wil graag een prijs op maat voor meer dan {n} stuks van model {model} ({cat}).",
+  },
+  /** Extra zoekwoorden (synoniemen) per categorie en stijl; niet zichtbaar op de site. */
+  searchKeywords: {
+    categories: {
+      wedding: "trouwkaart trouwkaarten trouwen huwelijk bruiloft",
+      engage: "verlovingskaart verlovingskaarten verloofd nişan nisan",
+      kina: "kına kina henna hennaavond",
+      bday: "verjaardagskaart verjaardagsuitnodiging feestje party",
+      bach: "vrijgezellenavond vrijgezellen bachelorette meidenavond",
+      std: "save-the-date savethedate datum",
+      place: "tafelkaart plaatskaart naamkaart naamkaartje",
+      program: "programma menu menukaart dagprogramma",
+    },
+    styles: {
+      foil: "goud gouden folie",
+      acetate: "transparant doorzichtig plexi",
+      seal: "lakzegel zegel wax",
+      minimal: "strak simpel sober modern",
+    },
+  },
+  /** SEO-teksten per pagina (title krijgt automatisch " | [merk]" erachter). */
+  seo: {
+    homeTitle: "Uitnodigingen en feestkaarten",
+    homeDescription:
+      "Uitnodigingen en kaarten voor bruiloft, verloving, kına-avond, verjaardag en elk feest. Bestel eerst één proefdruk en bereken direct je prijs.",
+    categories: {
+      wedding: {
+        h1: "Trouwkaarten",
+        title: "Trouwkaarten bestellen",
+        description:
+          "Trouwkaarten in goudfolie, acetaat, met lakzegel of minimalistisch. Bestel eerst één proefdruk en bereken direct je prijs per stuk.",
+      },
+      engage: {
+        h1: "Verlovingskaarten",
+        title: "Verlovingskaarten bestellen",
+        description:
+          "Verlovingskaarten met lakzegel of goudfolie. Bekijk eerst een proefdruk thuis en bereken direct je prijs per stuk.",
+      },
+      kina: {
+        h1: "Kına-uitnodigingen",
+        title: "Kına-uitnodigingen bestellen",
+        description:
+          "Kına-uitnodigingen in rood en goud: traditionele kleuren met een moderne touch. Eerst een proefdruk, dan beslissen.",
+      },
+      bday: {
+        h1: "Verjaardagsuitnodigingen",
+        title: "Verjaardagsuitnodigingen bestellen",
+        description:
+          "Verjaardagsuitnodigingen van eerste verjaardag tot je 40e. Kies je stijl, bestel eerst een proefdruk en zie direct je prijs.",
+      },
+      bach: {
+        h1: "Vrijgezellenfeest-uitnodigingen",
+        title: "Uitnodigingen voor je vrijgezellenfeest",
+        description:
+          "Vrolijke uitnodigingen voor het vrijgezellenfeest of de meidenavond, met goudfolie of acetaat. Eerst een proefdruk, dan beslissen.",
+      },
+      std: {
+        h1: "Save the date-kaarten",
+        title: "Save the date-kaarten bestellen",
+        description:
+          "Save the date-kaarten om jullie datum vast te zetten, strak of met goudfolie. Ook als set met uitnodiging, programma en tafelkaartje.",
+      },
+      place: {
+        h1: "Tafelkaartjes",
+        title: "Tafelkaartjes bestellen",
+        description:
+          "Tafelkaartjes in hetzelfde ontwerp als je uitnodiging, met naam in goudfolie of een kaartstandaard als extra.",
+      },
+      program: {
+        h1: "Programma- & menukaarten",
+        title: "Programma- en menukaarten bestellen",
+        description:
+          "Programma- en menukaarten in hetzelfde ontwerp als je uitnodiging, met lint of vellum omslag als extra.",
+      },
+    },
+    sets: {
+      title: "Sets: één ontwerp voor de hele dag",
+      description:
+        "Save the date, uitnodiging, programma en tafelkaartje in hetzelfde ontwerp. Kies één model voor de hele dag.",
+    },
+    all: {
+      title: "Alle uitnodigingen en kaarten",
+      description:
+        "Alle modellen: uitnodigingen voor bruiloft, verloving, kına-avond, verjaardag en vrijgezellenfeest, plus tafelkaartjes en programma’s.",
+    },
+    search: "Zoeken",
+    favs: "Je favorieten",
+    notFound: "Pagina niet gevonden",
+  },
   productTags: {
     ayla: "Tijdloos klassiek",
     lune: "Transparant & modern",

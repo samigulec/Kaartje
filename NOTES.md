@@ -66,5 +66,42 @@ Fiziksel ürün referansına (el yapımı yırtık kenarlı pamuk kağıt nişan
 1. **Sahibinden alınacak yer tutucular (`CLAUDE.md §7`):**
    - Marka adı (`[merk]`), gerçek kademe + proefdruk fiyatları (`[prijs]`), teslimat süresi (`[X–Y] werkdagen`), WhatsApp numarası ve e-posta adresi (`[adres]`).
    - Yukarıdaki 2. bölümdeki fikirlerden hangilerinin (özellikle `geschept papier` stili ve davetiyede `satijnen lint` eklentisi) onaylandığı netleştirilmeli.
-2. **Adım 3 (`PROMPTS.md`):** Gerçek Hollandaca kategori route'ları (`/trouwkaarten`, `/verlovingskaarten`, `/kina-uitnodigingen`, vb.), URL query filtre/sıralama (`?stijl=...&sort=...`), SEO metadata, `sitemap.xml`, `robots.txt`, JSON-LD.
+2. ~~**Adım 3 (`PROMPTS.md`)**~~ → tamamlandı, bkz. bölüm 4.
 3. **Adım 4 (`PROMPTS.md`):** `/[categorie]/[model]` canlı kart önizlemeli ürün sayfası (ön/arka/zarf sekmeleri, canlı metin düzenleme, NL/TR/EN hazır şablonlar, `PriceCalculator` entegrasyonu ve "Bijpassend in deze set" satırı).
+
+---
+
+## 4. Faz 0 + Adım 3 (Claude, tamamlandı)
+
+**Route'lar** (`src/lib/routes.ts`, hepsi statik üretiliyor):
+- `/trouwkaarten`, `/verlovingskaarten`, `/kina-uitnodigingen`, `/verjaardagsuitnodigingen`, `/vrijgezellenfeest-uitnodigingen`, `/save-the-date`, `/tafelkaartjes`, `/programma-menukaarten`, `/sets`, `/alle-modellen`.
+- Gruplar: `/alle-modellen?groep=bruiloft-verloving | kina-vrijgezellen | uitnodigingen | tafel-programma`. "Verjaardag" satırının "Bekijk alles" linki doğrudan `/verjaardagsuitnodigingen`'e gider. Gruplar ileride kendi route'larına kolayca taşınabilir.
+- Query: `?stijl=goudfolie|acetaat|lakzegel|minimalistisch`, `&sort=prijs-op|prijs-af`. Canonical her zaman query'siz.
+- `/zoeken?q=…` (gelegenheid/stijl/sıralama ile birleşebilir) ve `/favorieten`: `noindex`, sitemap'te yok.
+- Bilinmeyen slug → Hollandaca 404 sayfası.
+
+**Davranış:**
+- Ana sayfa bölümleri artık sadece `/`'da. Her ürün listesinin altında planner, hesaplayıcı, USP, SSS ve editoryal bloklar var; ürün kartı tıklanınca modeli hesaplayıcıda seçer.
+- Arama: ilk harf `/zoeken`'e götürür. Yazarken sonuçlar anında güncellenir, URL 300 ms gecikmeyle takip eder (input takılmaz, eski "sayfa başa zıplıyor" hatası da çözüldü). × butonu aramanın başladığı sayfaya döner.
+- Planner / Prijs berekenen / FAQ linkleri: bölüm sayfadaysa oraya kayar, yoksa (ör. 404) `/#bolum`'e gider.
+- Mobil menü: "Populair" grubu altında Sets ve Alle modellen.
+
+**SEO:**
+- Sayfa başına Hollandaca title/description (`nl.ts → seo`), canonical, Open Graph + Twitter.
+- Kategori başına OG görseli (`next/og`, Fredoka fontu `src/assets/fonts`, OFL).
+- `sitemap.xml`, `robots.txt`, favicon (`app/icon.svg`).
+- JSON-LD:
+  - Ana sayfa: Organization + WebSite + SearchAction.
+  - Kategori sayfaları: CollectionPage + ItemList(Product + AggregateOffer) + BreadcrumbList.
+  - **Not:** AggregateOffer örnek fiyatları içeriyor; canlıya çıkmadan gerçek fiyatlar girilmeli.
+- Kategori sayfalarında H1 artık SEO adı ("Bruiloft" yerine "Trouwkaarten"); geri almak için `seo.categories.*.h1`.
+- Alan adı yer tutucusu: `NEXT_PUBLIC_SITE_URL` (`.env.example`), varsayılan `https://merk.example`.
+
+**Dönüşüm (fikir D):** WhatsApp butonu ve footer linki, ziyaretçi hesaplayıcıda bir şey seçtiyse model, adet, eklentiler, indirim kodu ve toplamı önceden doldurur; seçmediyse genel bir mesaj gönderir. 600+ notundaki "Vraag via WhatsApp…" artık link (özel fiyat mesajı).
+
+**Veri:**
+- Ürünlerde `slug` alanı var (kategori içinde benzersiz, test ediliyor; Adım 4 için).
+- Opsiyonel `image` alanı: dolu ise `ProductCard` SVG yerine `next/image` gösterir.
+- Arama eş anlamlıları: `nl.ts → searchKeywords` ("huwelijk", "henna", "naamkaartje"…).
+
+**Ölçüm** (`next start`, Lighthouse mobil, /trouwkaarten): Performance 97, Accessibility 100, Best Practices 100, SEO 100.

@@ -1,9 +1,7 @@
-"use client";
-
+import Link from "next/link";
 import { SetPieceArt } from "@/components/illustrations";
 import { t } from "@/i18n";
-import { showProducts } from "@/lib/actions";
-import { SECTION } from "@/lib/scroll";
+import { ROUTES } from "@/lib/routes";
 
 const PIECES = [t.pc1, t.pc2, t.pc3, t.pc4];
 
@@ -21,16 +19,9 @@ export function SetCard() {
         ))}
       </div>
       <div className="mt-auto">
-        <a
-          className="btn btn-navy"
-          href={`#${SECTION.products}`}
-          onClick={(e) => {
-            e.preventDefault();
-            showProducts("set");
-          }}
-        >
+        <Link className="btn btn-navy" href={ROUTES.sets}>
           {t.smBtn}
-        </a>
+        </Link>
       </div>
     </div>
   );

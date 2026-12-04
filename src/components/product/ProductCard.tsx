@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { PASTEL_BG, STYLE_ACCENT } from "@/data/categories";
 import type { Product } from "@/data/types";
 import { t } from "@/i18n";
@@ -17,7 +18,7 @@ export function ProductCard({ product }: { product: Product }) {
   const sampled = useCart((s) => s.samples.includes(product.id));
   const catLabel = t.categories[product.cat];
   const tag = t.productTags[product.id as keyof typeof t.productTags];
-  // Later: link naar de productpagina (/[categorie]/[model]).
+  // Later: link naar de productpagina (/[categorie]/[slug]). De calculator staat op elke overzichtspagina.
   const href = `#${SECTION.calculator}`;
 
   const onSelect = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -30,16 +31,26 @@ export function ProductCard({ product }: { product: Product }) {
       <a
         href={href}
         onClick={onSelect}
-        aria-label={`${product.name}, ${catLabel}`}
+        aria-label={`${product.name}, ${catLabel} – ${tag}`}
         className={`relative block aspect-[4/5] overflow-hidden rounded-card transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-[3px] hover:shadow-card-hover ${PASTEL_BG[product.pastel]}`}
       >
-        <CardArt
-          kind={product.cat}
-          accent={STYLE_ACCENT[product.style]}
-          sun={product.sun}
-          opacity={product.style === "acetate" ? 0.55 : 1}
-          main={product.main}
-        />
+        {product.image ? (
+          <Image
+            src={product.image.src}
+            alt={product.image.alt}
+            fill
+            sizes="(max-width: 600px) 46vw, (max-width: 1100px) 25vw, 230px"
+            className="object-cover"
+          />
+        ) : (
+          <CardArt
+            kind={product.cat}
+            accent={STYLE_ACCENT[product.style]}
+            sun={product.sun}
+            opacity={product.style === "acetate" ? 0.55 : 1}
+            main={product.main}
+          />
+        )}
         <span className="absolute bottom-2.5 left-2.5 max-w-[calc(100%-20px)] overflow-hidden rounded-full bg-white px-2.5 py-[7px] text-[11px] leading-none font-extrabold text-ellipsis whitespace-nowrap text-navy">
           {tag}
         </span>

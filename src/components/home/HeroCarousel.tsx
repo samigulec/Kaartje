@@ -1,14 +1,13 @@
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { HeroArt } from "@/components/illustrations";
 import { t } from "@/i18n";
-import { requestCurrentSample, showProducts } from "@/lib/actions";
+import { requestCurrentSample } from "@/lib/actions";
 import { useReducedMotion } from "@/lib/hooks";
-import { SECTION } from "@/lib/scroll";
-import { isHomeView } from "@/lib/search";
-import { useBrowse } from "@/store/browse";
+import { categoryPath } from "@/lib/routes";
 
 const SLIDE_MS = 7000;
 const SWIPE_THRESHOLD = 40;
@@ -19,16 +18,15 @@ const arrowCls =
   "absolute top-1/2 z-[2] -mt-[22px] flex size-11 items-center justify-center rounded-full border-0 bg-white text-navy shadow-float max-[640px]:hidden";
 
 /**
- * 3 slides, wisselt elke 7 s. Stopt buiten de homeweergave, tijdens zoeken,
- * bij prefers-reduced-motion en zolang de muis/focus op de carrousel staat.
+ * 3 slides, wisselt elke 7 s. Staat alleen op de homepage (zoeken = /zoeken, dus geen carrousel).
+ * Stopt bij prefers-reduced-motion en zolang de muis/focus op de carrousel staat.
  */
 export function HeroCarousel() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
   const reducedMotion = useReducedMotion();
-  const onHome = useBrowse((s) => isHomeView(s));
-  const autoplay = onHome && !reducedMotion && !paused;
+  const autoplay = !reducedMotion && !paused;
 
   useEffect(() => {
     if (!autoplay) return;
@@ -81,16 +79,9 @@ export function HeroCarousel() {
               {slide.cta}
             </button>
           ) : (
-            <a
-              className={ctaCls}
-              href={`#${SECTION.products}`}
-              onClick={(e) => {
-                e.preventDefault();
-                showProducts(index === 0 ? "wedding" : "kina");
-              }}
-            >
+            <Link className={ctaCls} href={categoryPath(index === 0 ? "wedding" : "kina")}>
               {slide.cta}
-            </a>
+            </Link>
           )}
         </div>
       </div>
