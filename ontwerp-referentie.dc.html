@@ -1,0 +1,1157 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Uitnodigingen en feestkaarten — Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#2F5BD3}a:hover{color:#1E3FA0}
+.vp{font-family:'Nunito',system-ui,sans-serif;color:#1E2A44;background:#fff;-webkit-font-smoothing:antialiased;min-height:100vh}
+.vp *{box-sizing:border-box}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.fd{font-family:'Fredoka',sans-serif}
+
+.topbar{background:#1E2A44;color:#fff;font-size:13px;font-weight:700}
+.topbar .wrap{display:flex;justify-content:center;gap:28px;min-height:36px;align-items:center;flex-wrap:wrap}
+.topbar span{display:flex;align-items:center;gap:6px}
+.topbar svg{color:#8FE0B0}
+@media (max-width:720px){.topbar .wrap{gap:14px;font-size:12px}.topbar span:nth-child(n+2){display:none}}
+
+.hdr{position:sticky;top:0;z-index:30;background:#fff;box-shadow:0 1px 0 #EDF1F7}
+.hdr-in{display:flex;align-items:center;gap:20px;min-height:72px}
+.burger{display:none;width:44px;height:44px;border:0;background:#F1F5FB;border-radius:14px;align-items:center;justify-content:center;color:#1E2A44;cursor:pointer;flex:none}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:#1E2A44;font-family:'Fredoka',sans-serif;font-weight:700;font-size:23px;min-height:44px;white-space:nowrap;flex:none}
+.logo:hover{color:#1E2A44}
+.logo b{color:#E5532F;font-weight:700}
+.search{flex:1;position:relative;max-width:560px}
+.search input{width:100%;min-height:48px;border:2px solid #E3E8F0;background:#F7F9FC;border-radius:16px;padding:0 44px 0 46px;font:700 15px 'Nunito',sans-serif;color:#1E2A44;outline:none;transition:border-color .15s,background .15s}
+.search input::placeholder{color:#7A8398}
+.search input:focus{border-color:#2F5BD3;background:#fff}
+.search .si{position:absolute;left:16px;top:50%;margin-top:-10px;color:#5B6478;pointer-events:none}
+.search .sx{position:absolute;right:6px;top:50%;margin-top:-18px;width:36px;height:36px;border:0;background:transparent;border-radius:10px;cursor:pointer;color:#5B6478;display:flex;align-items:center;justify-content:center}
+.hdr-r{display:flex;align-items:center;gap:6px;margin-left:auto}
+.lang{display:flex;align-items:center;background:#F1F5FB;border-radius:999px;padding:4px;margin-right:4px}
+.lang button{border:0;background:transparent;font:800 13px/1 'Nunito',sans-serif;color:#5B6478;padding:0 12px;min-height:36px;border-radius:999px;cursor:pointer}
+.lang button.on{background:#fff;color:#1E2A44;box-shadow:0 2px 6px rgba(30,42,68,.12)}
+.ib{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:56px;min-height:48px;justify-content:center;border:0;background:transparent;border-radius:14px;cursor:pointer;color:#1E2A44;font:700 11px/1 'Nunito',sans-serif;text-decoration:none;padding:4px 6px}
+.ib:hover{background:#F1F5FB;color:#1E2A44}
+.badge{position:absolute;top:0;right:8px;min-width:18px;height:18px;border-radius:999px;background:#E5532F;color:#fff;font:800 11px/18px 'Nunito',sans-serif;text-align:center;padding:0 5px}
+.cnav{border-top:1px solid #EDF1F7;position:relative}
+.cnav-in{display:flex;gap:4px;min-height:52px;align-items:stretch}
+.cn{display:flex;align-items:center;gap:6px;border:0;background:transparent;font:800 15px/1 'Nunito',sans-serif;color:#1E2A44;padding:0 14px;cursor:pointer;text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+.cn:hover,.cn.on{color:#2F5BD3;border-bottom-color:#2F5BD3}
+.cn.hl{color:#D23F22}
+.mega{position:absolute;left:0;right:0;top:100%;background:#fff;box-shadow:0 24px 40px -20px rgba(30,42,68,.3);border-top:1px solid #EDF1F7;z-index:29}
+.mega-in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.2fr);gap:32px;padding:28px 24px 32px}
+.mega h4{font-family:'Fredoka',sans-serif;font-weight:700;font-size:16px;margin:0 0 8px}
+.mega a{display:block;color:#1E2A44;text-decoration:none;font-weight:700;font-size:15px;padding:8px 0}
+.mega a:hover{color:#2F5BD3}
+.mega-p{background:#FFE3D6;border-radius:22px;padding:20px;color:#8F2F16}
+.mega-p b{display:block;font-family:'Fredoka',sans-serif;font-size:20px;color:#1E2A44;margin-bottom:6px}
+.mega-p p{margin:0 0 14px;font-size:14px;font-weight:600;color:#3D4862}
+.qlinks{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:14px 0 4px}
+.ql{flex:none;border:0;background:#F1F5FB;color:#1E2A44;border-radius:999px;padding:0 16px;min-height:40px;font:800 13px/1 'Nunito',sans-serif;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.ql:hover{background:#E4EBF6}
+.ql.hot{background:#FFE3D6;color:#8F2F16}
+@media (max-width:960px){.cnav,.ib-t{display:none}.burger{display:flex}.hdr-in{flex-wrap:wrap;gap:10px;min-height:64px;padding-bottom:10px}.search{order:5;flex-basis:100%;max-width:none}.logo{font-size:20px}.ib{min-width:44px}.lang{display:none}}
+
+.drawer-bg{position:fixed;inset:0;background:rgba(15,23,41,.45);z-index:50}
+.drawer{position:fixed;top:0;bottom:0;width:min(420px,92vw);background:#fff;z-index:51;display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,.25)}
+.drawer.r{right:0;border-radius:28px 0 0 28px}
+.drawer.l{left:0;border-radius:0 28px 28px 0}
+.dr-h{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:2px solid #F1F5FB}
+.dr-h h3{font-family:'Fredoka',sans-serif;font-weight:700;font-size:24px;margin:0}
+.xbtn{width:44px;height:44px;border:0;background:#F1F5FB;border-radius:14px;cursor:pointer;color:#1E2A44;display:flex;align-items:center;justify-content:center}
+.dr-b{flex:1;overflow-y:auto;padding:14px 22px}
+.dr-f{padding:18px 22px 22px;border-top:2px solid #F1F5FB}
+.ci{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:2px dashed #EDF1F7}
+.ci-i{width:52px;height:52px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;font-family:'Fredoka',sans-serif;font-weight:700;font-size:20px}
+.ci-t{flex:1;min-width:0}
+.ci-t b{display:block;font-size:15px}
+.ci-t span{font-size:13px;font-weight:600;color:#5B6478}
+.ci-p{font-family:'Fredoka',sans-serif;font-weight:700;font-size:17px;white-space:nowrap}
+.rm{border:0;background:transparent;color:#5B6478;cursor:pointer;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.rm:hover{background:#F1F5FB}
+.empty-c{text-align:center;padding:40px 10px;color:#5B6478;font-weight:700}
+.mnav a{display:flex;justify-content:space-between;align-items:center;color:#1E2A44;text-decoration:none;font-weight:800;font-size:16px;min-height:52px;border-bottom:2px solid #F4F7FC}
+.mnav h4{font-family:'Fredoka',sans-serif;font-size:14px;color:#5B6478;margin:18px 0 4px;font-weight:600}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:16px;border:0;font:600 17px/1 'Fredoka',sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .15s ease,background .15s ease,box-shadow .15s ease,border-color .15s ease}
+.btn:active{transform:scale(.97)}
+.btn-b{background:#2F5BD3;color:#fff}.btn-b:hover{background:#2449B5;color:#fff;box-shadow:0 12px 22px -12px rgba(47,91,211,.9)}
+.btn-n{background:#1E2A44;color:#fff}.btn-n:hover{background:#0F1729;color:#fff}
+.btn-o{background:#fff;color:#1E2A44;border:2px solid #E3E8F0}.btn-o:hover{border-color:#1E2A44;color:#1E2A44}
+.btn-full{width:100%}
+
+.hero{padding:20px 0 8px}
+.hero-g{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+.slide{position:relative;border-radius:32px;padding:40px 44px;min-height:380px;display:flex;align-items:center;gap:24px;overflow:hidden}
+.slide-t{flex:1;min-width:0;position:relative;z-index:1}
+.slide .ey{display:inline-block;background:#fff;border-radius:999px;font-size:13px;font-weight:800;padding:8px 14px;margin-bottom:16px}
+.slide h1,.slide h2{font-family:'Fredoka',sans-serif;font-weight:700;font-size:46px;line-height:1.05;margin:0 0 12px;color:#1E2A44}
+.slide p{font-size:17px;line-height:1.55;color:#3D4862;margin:0 0 24px;max-width:420px}
+.slide-ctas{display:flex;gap:10px;flex-wrap:wrap}
+.slide svg.il{flex:none;width:260px;height:auto}
+.sl-sky{background:#EAF2FF}.sl-peach{background:#FFE6DC}.sl-henna{background:#FBDCD3}
+.sl-nav{position:absolute;left:44px;bottom:22px;display:flex;align-items:center;gap:10px;z-index:2}
+.dot{width:12px;height:12px;border-radius:999px;border:0;background:#1E2A44;opacity:.2;cursor:pointer;padding:0;transition:width .2s,opacity .2s}
+.dot.on{width:30px;opacity:1}
+.dotw{display:flex;align-items:center;justify-content:center;min-width:24px;min-height:44px;border:0;background:transparent;padding:0;cursor:pointer}
+.arr{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;box-shadow:0 6px 16px -8px rgba(30,42,68,.4);cursor:pointer;display:flex;align-items:center;justify-content:center;color:#1E2A44;z-index:2}
+.arr.l{left:14px}.arr.r{right:14px}
+.side{display:grid;grid-template-rows:1fr 1fr;gap:16px}
+.sb{border-radius:28px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:#1E2A44;position:relative;overflow:hidden;min-height:180px;transition:transform .2s}
+.sb:hover{color:#1E2A44;transform:translateY(-3px)}
+.sb b{font-family:'Fredoka',sans-serif;font-weight:700;font-size:24px;line-height:1.1;display:block;max-width:70%}
+.sb small{font-size:14px;font-weight:700;color:#3D4862;display:block;margin-top:6px;max-width:66%}
+.sb .go{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:14px;color:#2447A8}
+.sb svg.si2{position:absolute;right:16px;bottom:12px;width:100px;height:auto}
+.sb-sun{background:#FFF0C4}.sb-lilac{background:#ECE6FB}
+@media (max-width:960px){.hero-g{grid-template-columns:minmax(0,1fr)}.side{grid-template-columns:1fr 1fr;grid-template-rows:auto}}
+@media (max-width:640px){.slide{flex-direction:column-reverse;align-items:flex-start;padding:26px 22px 64px;min-height:0;border-radius:26px}.slide svg.il{width:150px}.slide h1,.slide h2{font-size:32px}.slide p{font-size:15px}.sl-nav{left:22px}.arr{display:none}.side{grid-template-columns:minmax(0,1fr)}.sb{min-height:140px}}
+
+.sec{padding:56px 0}
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.h2{font-family:'Fredoka',sans-serif;font-weight:700;font-size:32px;line-height:1.1;margin:0}
+.sub{font-size:15px;font-weight:600;color:#5B6478;margin:6px 0 0}
+.more{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:15px;color:#2F5BD3;text-decoration:none;border:0;background:transparent;cursor:pointer;min-height:44px;padding:0 4px}
+.rh-r{display:flex;align-items:center;gap:8px}
+.rarr{width:44px;height:44px;border-radius:50%;border:2px solid #E3E8F0;background:#fff;color:#1E2A44;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.rarr:hover{border-color:#1E2A44}
+@media (max-width:640px){.sec{padding:40px 0}.h2{font-size:26px}.rarr{display:none}}
+
+.occ{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+.oc{display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;color:#1E2A44;font-weight:800;font-size:14px;text-align:center;padding:4px 2px;border:0;background:transparent;cursor:pointer;font-family:'Nunito',sans-serif}
+.oc-i{width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .2s ease}
+.oc:hover .oc-i{transform:translateY(-4px) rotate(-4deg)}
+@media (max-width:960px){.occ{display:flex;overflow-x:auto;scrollbar-width:none;gap:4px;margin:0 -24px;padding:0 24px}.oc{flex:0 0 88px}.oc-i{width:70px;height:70px}}
+.bg-sand{background:#F7EBDA}.bg-mint{background:#DDF3E6}.bg-rose{background:#FBE1EA}.bg-henna{background:#F9D8CE}.bg-sky{background:#DCEBFF}.bg-sun{background:#FFF0C4}.bg-lilac{background:#ECE6FB}.bg-peach{background:#FFE3D6}
+
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 64px) / 5);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 12px;scroll-behavior:smooth}
+.row::-webkit-scrollbar{display:none}
+.row>*{scroll-snap-align:start}
+@media (max-width:1100px){.row{grid-auto-columns:calc((100% - 48px) / 4)}}
+@media (max-width:820px){.row{grid-auto-columns:calc((100% - 32px) / 3)}}
+@media (max-width:600px){.row{grid-auto-columns:46%;gap:12px;margin:0 -24px;padding:4px 24px 12px;scroll-padding:0 24px}}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:820px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+
+.pc{position:relative;display:flex;flex-direction:column;min-width:0}
+.pc-art{position:relative;display:block;aspect-ratio:4/5;border-radius:20px;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
+.pc-art:hover{transform:translateY(-3px);box-shadow:0 18px 30px -20px rgba(30,42,68,.5)}
+.pc-art svg{display:block;width:100%;height:100%}
+.tag{position:absolute;left:10px;bottom:10px;background:#fff;color:#1E2A44;border-radius:999px;font:800 11px/1 'Nunito',sans-serif;padding:7px 10px;max-width:calc(100% - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fav{position:absolute;top:8px;right:8px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);cursor:pointer;display:flex;align-items:center;justify-content:center;color:#1E2A44;transition:transform .15s}
+.fav:hover{transform:scale(1.08)}
+.fav.on{color:#E5532F}
+.pc-b{padding:10px 4px 0;display:flex;flex-direction:column;gap:2px}
+.pc-n{font-family:'Fredoka',sans-serif;font-weight:700;font-size:19px;color:#1E2A44;text-decoration:none;line-height:1.15}
+.pc-n:hover{color:#2F5BD3}
+.pc-s{font-size:13px;font-weight:700;color:#5B6478;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-f{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:4px}
+.pc-p{font-size:13px;font-weight:700;color:#5B6478}
+.pc-p b{font-family:'Fredoka',sans-serif;font-size:18px;color:#D23F22;font-weight:700}
+.smp{border:0;background:#F1F5FB;color:#1E2A44;border-radius:999px;font:800 12px/1 'Nunito',sans-serif;padding:0 12px;min-height:36px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.smp:hover{background:#E4EBF6}
+.smp.on{background:#DDF3E6;color:#1E6B3A}
+
+.res-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.crumb{font-size:14px;font-weight:700;color:#5B6478;margin-bottom:6px}
+.crumb button{border:0;background:transparent;font:inherit;color:#2F5BD3;cursor:pointer;padding:0;min-height:32px}
+.fpills{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px;margin-bottom:10px}
+.fp{border:0;background:#F1F5FB;color:#1E2A44;border-radius:999px;padding:0 16px;min-height:42px;font:800 14px/1 'Nunito',sans-serif;cursor:pointer;white-space:nowrap}
+.fp.on{background:#1E2A44;color:#fff}
+.sp{border:2px solid #E3E8F0;background:#fff;color:#1E2A44;border-radius:999px;padding:0 14px;min-height:42px;font:700 14px/1 'Nunito',sans-serif;cursor:pointer;white-space:nowrap}
+.sp.on{border-color:#2F5BD3;color:#2F5BD3;background:#EEF3FF}
+.sortw{position:relative}
+.sortw select{appearance:none;-webkit-appearance:none;min-height:44px;border:2px solid #E3E8F0;border-radius:14px;background:#fff;padding:0 40px 0 14px;font:800 14px 'Nunito',sans-serif;color:#1E2A44;cursor:pointer}
+.sortw svg{position:absolute;right:12px;top:50%;margin-top:-8px;pointer-events:none}
+.sortw label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.noresults{background:#F4F7FC;border-radius:24px;padding:36px 20px;text-align:center;font-weight:700;color:#5B6478}
+.noresults b{display:block;font-family:'Fredoka',sans-serif;font-size:22px;color:#1E2A44;margin-bottom:6px}
+
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card-l{border-radius:30px;padding:30px}
+.card-l h3{font-family:'Fredoka',sans-serif;font-weight:700;font-size:28px;line-height:1.1;margin:0 0 8px}
+.card-l>p{font-size:15px;font-weight:600;color:#3D4862;margin:0 0 18px;line-height:1.5}
+.pl{background:#EAF2FF}
+.pl-in{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-bottom:16px}
+.pl-in label{display:block;font-size:12px;font-weight:800;color:#5B6478;margin-bottom:6px}
+.pl-in input{min-height:50px;border:2px solid #fff;border-radius:14px;padding:0 14px;font:800 16px 'Nunito',sans-serif;color:#1E2A44;background:#fff}
+.pl-in input:focus{outline:none;border-color:#2F5BD3}
+.cd{background:#fff;border-radius:14px;padding:10px 16px;min-height:50px;display:flex;flex-direction:column;justify-content:center}
+.cd b{font-family:'Fredoka',sans-serif;font-size:20px;line-height:1}
+.cd span{font-size:12px;font-weight:700;color:#5B6478}
+.tl{background:#fff;border-radius:20px;padding:6px 16px}
+.tli{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:2px dashed #EDF1F7}
+.tli:last-child{border-bottom:0}
+.tli-d{width:12px;height:12px;border-radius:50%;flex:none}
+.tli-t{flex:1;font-weight:800;font-size:14px}
+.tli-w{font-size:13px;font-weight:800;color:#2447A8;white-space:nowrap}
+.tli.past{opacity:.55}
+.tli.past .tli-w{color:#5B6478}
+.pl-note{font-size:12px;font-weight:600;color:#5B6478;margin:10px 0 0}
+.sm{background:#FFF0C4;display:flex;flex-direction:column}
+.sm-pieces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:4px 0 20px}
+.sm-pc{background:#fff;border-radius:16px;padding:12px 6px;text-align:center;font-size:12px;font-weight:800}
+.sm-pc svg{display:block;margin:0 auto 8px;height:64px;width:auto}
+@media (max-width:900px){.duo{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.card-l{padding:22px;border-radius:24px}.sm-pieces{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.calc-w{background:#F4F7FC;border-radius:36px;padding:28px}
+.calc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+.panel{background:#fff;border-radius:26px;padding:28px}
+.fld{margin-bottom:24px}.fld:last-child{margin-bottom:0}
+.fl{display:block;font-size:13px;font-weight:800;color:#5B6478;margin-bottom:10px}
+.fl-h{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:6px}
+.qbig{font-family:'Fredoka',sans-serif;font-size:38px;font-weight:700;line-height:1}
+.qbig small{font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;color:#5B6478;margin-left:6px}
+.selw{position:relative}
+.sel{width:100%;min-height:54px;border:0;border-radius:16px;background:#F4F7FC;padding:0 44px 0 16px;font:800 16px 'Nunito',sans-serif;color:#1E2A44;appearance:none;-webkit-appearance:none;cursor:pointer}
+.selw svg{position:absolute;right:16px;top:50%;margin-top:-8px;pointer-events:none}
+.rng-w{padding:14px 0 4px}
+.rng{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:999px;cursor:pointer;margin:0}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid #2F5BD3;box-shadow:0 4px 10px -4px rgba(30,42,68,.5)}
+.rng::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid #2F5BD3}
+.rng-l{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#5B6478;margin-top:10px}
+.qchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.qc{min-height:44px;min-width:60px;padding:0 16px;border-radius:999px;border:0;background:#F1F5FB;font:800 14px/1 'Nunito',sans-serif;color:#1E2A44;cursor:pointer}
+.qc.on{background:#1E2A44;color:#fff}
+.note{font-size:13px;font-weight:600;color:#5B6478;margin:12px 0 0}
+.tiers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tier{background:#F4F7FC;border-radius:14px;padding:10px 4px;text-align:center;font-size:12px;font-weight:700;color:#5B6478;border:2px solid transparent}
+.tier b{display:block;font-family:'Fredoka',sans-serif;font-size:16px;color:#1E2A44;margin-top:2px}
+.tier.on{background:#EEF3FF;border-color:#2F5BD3}.tier.on b{color:#2F5BD3}
+.ad{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#F4F7FC;border-radius:16px;cursor:pointer;min-height:56px;border:2px solid transparent}
+.ad+.ad{margin-top:8px}
+.ad.on{background:#EEF3FF;border-color:#2F5BD3}
+.ad input{width:20px;height:20px;accent-color:#2F5BD3;margin:0;flex:none;cursor:pointer}
+.ad-t{flex:1;font-weight:800;font-size:15px}
+.ad-p{font-size:13px;font-weight:700;color:#5B6478;white-space:nowrap}
+.res{background:#fff;border-radius:26px;padding:28px;position:sticky;top:150px}
+.res-n{font-family:'Fredoka',sans-serif;font-weight:700;font-size:28px;margin:0}
+.res-s{font-size:14px;font-weight:700;color:#5B6478;margin:2px 0 18px}
+.unit{background:#FFF4EE;border-radius:20px;padding:16px 18px;display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
+.unit span{font-size:14px;font-weight:800;color:#8F2F16}
+.unit b{font-family:'Fredoka',sans-serif;font-size:44px;font-weight:700;color:#D23F22;line-height:1}
+.ln{display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:700;color:#3D4862;padding:11px 2px;border-bottom:2px dashed #EDF1F7}
+.ln-t{display:flex;justify-content:space-between;align-items:baseline;padding:16px 2px 12px}
+.ln-t span{font-weight:800;font-size:16px}
+.ln-t b{font-family:'Fredoka',sans-serif;font-size:34px;font-weight:700}
+.save{display:inline-flex;align-items:center;gap:6px;background:#DDF3E6;color:#1E6B3A;border-radius:999px;padding:8px 12px;font-size:13px;font-weight:800;margin-bottom:18px}
+.res .btn+.btn{margin-top:10px}
+.fine{font-size:12px;font-weight:600;color:#5B6478;text-align:center;margin:12px 0 0}
+@media (max-width:960px){.calc{grid-template-columns:minmax(0,1fr)}.res{position:static}}
+@media (max-width:560px){.calc-w{padding:12px;border-radius:26px;margin:0 -12px}.panel,.res{padding:20px;border-radius:22px}.tiers{grid-template-columns:repeat(3,minmax(0,1fr))}.ad-p{white-space:normal;text-align:right}}
+
+.usp{background:#F4F7FC}
+.usp-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:28px 0}
+.us{display:flex;align-items:center;gap:14px}
+.us-i{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;color:#1E2A44}
+.us b{display:block;font-size:15px;font-weight:800;line-height:1.3}
+.us span{font-size:13px;font-weight:600;color:#5B6478}
+@media (max-width:900px){.usp-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
+@media (max-width:480px){.us{flex-direction:column;align-items:flex-start;gap:8px}}
+
+.ed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.ed h3{font-family:'Fredoka',sans-serif;font-weight:700;font-size:20px;margin:0 0 8px}
+.ed p{font-size:15px;line-height:1.6;color:#3D4862;margin:0 0 8px}
+@media (max-width:820px){.ed{grid-template-columns:minmax(0,1fr)}}
+
+.faq{max-width:860px}
+.fq{background:#F4F7FC;border-radius:20px}
+.fq+.fq{margin-top:10px}
+.fq button{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;border:0;background:transparent;padding:18px 22px;font:600 17px/1.3 'Fredoka',sans-serif;color:#1E2A44;text-align:left;cursor:pointer;min-height:60px;border-radius:20px}
+.fq button svg{flex:none;transition:transform .2s ease}
+.fq.open button svg{transform:rotate(45deg)}
+.fq p{margin:0;padding:0 22px 20px;font-size:15px;line-height:1.6;color:#3D4862}
+
+.ft{background:#1E2A44;color:#C9D1E0;padding:52px 0 28px;margin-top:24px}
+.ft-g{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr));gap:28px}
+.ft .logo{color:#fff}
+.ft h4{font-family:'Fredoka',sans-serif;font-weight:600;font-size:17px;margin:0 0 10px;color:#fff}
+.ft p{font-size:14px;line-height:1.6;margin:12px 0 0;max-width:300px}
+.ft-l a,.ft-l button{display:block;color:#C9D1E0;text-decoration:none;font:700 14px/1.2 'Nunito',sans-serif;padding:8px 0;border:0;background:transparent;cursor:pointer;text-align:left}
+.ft-l a:hover,.ft-l button:hover{color:#fff}
+.ft-c{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:13px;font-weight:600;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:900px){.ft-g{grid-template-columns:repeat(2,minmax(0,1fr))}.ft-g>div:first-child{grid-column:1/-1}}
+
+.wa{position:fixed;right:24px;bottom:24px;z-index:28;display:flex;align-items:center;gap:10px;background:#1F7A4D;color:#fff;border-radius:999px;padding:0 22px 0 16px;min-height:56px;text-decoration:none;font:600 16px/1 'Fredoka',sans-serif;box-shadow:0 16px 30px -12px rgba(0,0,0,.4)}
+.wa:hover{color:#fff;background:#196640}
+.mbar{display:none}
+.promo{position:fixed;right:24px;bottom:96px;z-index:29;width:304px;background:#fff;border-radius:24px;box-shadow:0 24px 50px -18px rgba(30,42,68,.5);overflow:hidden;animation:vpin .5s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes vpin{from{transform:translateY(24px) scale(.95);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.promo{animation:none}}
+.promo-top{background:#FFE3D6;padding:16px 48px 14px 16px;position:relative;display:flex;gap:12px;align-items:center}
+.promo-badge{width:60px;height:60px;border-radius:50%;background:#E5532F;color:#fff;font:700 20px/1 'Fredoka',sans-serif;display:flex;align-items:center;justify-content:center;transform:rotate(-10deg);flex:none;box-shadow:0 0 0 4px #fff}
+.promo-top small{display:block;font-size:12px;font-weight:800;color:#8F2F16;margin-bottom:2px}
+.promo-top b{display:block;font-family:'Fredoka',sans-serif;font-weight:700;font-size:19px;line-height:1.15;color:#1E2A44}
+.promo-x{position:absolute;top:6px;right:6px;width:40px;height:40px;border:0;background:transparent;border-radius:12px;cursor:pointer;color:#1E2A44;display:flex;align-items:center;justify-content:center}
+.promo-x:hover{background:rgba(255,255,255,.6)}
+.promo-b{padding:14px 16px 16px}
+.promo-b p{font-size:13px;font-weight:600;color:#3D4862;margin:0 0 12px;line-height:1.45}
+.code{display:flex;align-items:center;justify-content:space-between;gap:8px;border:2px dashed #E5532F;border-radius:14px;padding:4px 4px 4px 14px;margin-bottom:10px}
+.code span{font:700 18px/1 'Fredoka',sans-serif;letter-spacing:.06em}
+.code button{border:0;background:#FFF4EE;color:#8F2F16;font:800 13px/1 'Nunito',sans-serif;border-radius:10px;min-height:40px;padding:0 12px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.promo .btn{width:100%;min-height:46px;font-size:16px}
+.promo-f{font-size:11px;font-weight:600;color:#5B6478;margin:8px 0 0;text-align:center}
+.promo-pill{position:fixed;right:24px;bottom:96px;z-index:29;display:flex;align-items:center;gap:8px;border:0;background:#E5532F;color:#fff;border-radius:999px;padding:0 16px 0 6px;min-height:48px;font:600 15px/1 'Fredoka',sans-serif;cursor:pointer;box-shadow:0 14px 28px -12px rgba(229,83,47,.8);animation:vpin .4s ease}
+.promo-pill .pb{width:36px;height:36px;border-radius:50%;background:#fff;color:#D23F22;font:700 13px/1 'Fredoka',sans-serif;display:flex;align-items:center;justify-content:center}
+.disc{color:#1E6B3A}
+.toast{position:fixed;top:170px;left:50%;transform:translateX(-50%);z-index:60;background:#1E2A44;color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;font-weight:800;display:flex;gap:8px;align-items:center;box-shadow:0 16px 30px -14px rgba(0,0,0,.5);white-space:nowrap}
+.toast svg{color:#8FE0B0}
+@media (max-width:720px){
+.mbar{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:27;background:#fff;border-radius:22px;padding:10px 10px 10px 16px;align-items:center;gap:10px;box-shadow:0 14px 36px -10px rgba(30,42,68,.45)}
+.mbar-t{flex:1;min-width:0}
+.mbar-t small{display:block;font-size:12px;font-weight:700;color:#5B6478;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mbar-t b{font-family:'Fredoka',sans-serif;font-size:21px;font-weight:700;color:#D23F22}
+.mbar .btn{min-height:48px;padding:0 18px;border-radius:14px}
+.wa{bottom:96px;right:14px;width:56px;height:56px;padding:0;justify-content:center}
+.wa-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ft{padding-bottom:110px}
+.toast{top:auto;bottom:170px}
+.promo{left:10px;right:10px;width:auto;bottom:86px}
+.promo-pill{right:auto;left:12px;bottom:92px;min-height:44px;font-size:14px}
+}
+</style>
+</helmet>
+<div class="vp" id="top">
+
+<div class="topbar"><div class="wrap">
+<span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>{{t.top1}}</span>
+<span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>{{t.top2}}</span>
+<span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>{{t.top3}}</span>
+</div></div>
+
+<header class="hdr" onMouseLeave="{{closeMenu}}">
+<div class="wrap hdr-in">
+<button type="button" class="burger" aria-label="{{t.menu}}" onClick="{{openMnav}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+<a class="logo" href="#top" onClick="{{goHome}}">
+<svg width="40" height="30" viewBox="0 0 160 120" aria-hidden="true"><rect x="16" y="22" width="128" height="86" rx="16" fill="#fff" stroke="#1E2A44" stroke-width="8"></rect><path d="M22 30 L80 74 L138 30" fill="none" stroke="#1E2A44" stroke-width="8" stroke-linejoin="round"></path><path d="M80 66c-6-8-18-4-14 6 2 5 14 12 14 12s12-7 14-12c4-10-8-14-14-6z" fill="#E5532F"></path></svg>
+<span>{{t.brandA}}<b>{{t.brandB}}</b></span>
+</a>
+<div class="search">
+<svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<input type="search" aria-label="{{t.searchPh}}" placeholder="{{t.searchPh}}" value="{{q}}" onChange="{{onSearch}}">
+<sc-if value="{{hasQ}}" hint-placeholder-val="{{ false }}"><button type="button" class="sx" aria-label="{{t.clear}}" onClick="{{clearSearch}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></sc-if>
+</div>
+<div class="hdr-r">
+<button type="button" class="ib" aria-label="{{favAria}}" onClick="{{showFavs}}">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+<span class="ib-t">{{t.favs}}</span>
+<sc-if value="{{hasFavs}}" hint-placeholder-val="{{ false }}"><span class="badge">{{favCount}}</span></sc-if>
+</button>
+<button type="button" class="ib" aria-label="{{t.account}}">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>
+<span class="ib-t">{{t.account}}</span>
+</button>
+<button type="button" class="ib" aria-label="{{cartAria}}" onClick="{{openCart}}">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+<span class="ib-t">{{t.cart}}</span>
+<sc-if value="{{hasCart}}" hint-placeholder-val="{{ false }}"><span class="badge">{{cartCount}}</span></sc-if>
+</button>
+</div>
+</div>
+<nav class="cnav" aria-label="{{t.navAria}}">
+<div class="wrap cnav-in">
+<button type="button" class="{{m1Cls}}" aria-expanded="{{m1Open}}" onMouseEnter="{{openM1}}" onClick="{{toggleM1}}">{{t.nav1}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+<button type="button" class="{{m2Cls}}" aria-expanded="{{m2Open}}" onMouseEnter="{{openM2}}" onClick="{{toggleM2}}">{{t.nav2}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+<a class="cn" href="#urunler" onMouseEnter="{{closeMenu}}" onClick="{{showSet}}">{{t.navSet}}</a>
+<a class="cn" href="#planla" onMouseEnter="{{closeMenu}}">{{t.navPlan}}</a>
+<a class="cn" href="#hesapla" onMouseEnter="{{closeMenu}}">{{t.navCalc}}</a>
+<button type="button" class="cn hl" onMouseEnter="{{closeMenu}}" onClick="{{sampleCalc}}">{{t.navSample}}</button>
+</div>
+<sc-if value="{{m1Open}}" hint-placeholder-val="{{ false }}">
+<div class="mega"><div class="wrap mega-in">
+<div><h4>{{t.byOcc}}</h4><sc-for list="{{inviteLinks}}" as="l" hint-placeholder-count="6"><a href="#urunler" onClick="{{l.pick}}">{{l.label}}</a></sc-for></div>
+<div><h4>{{t.byStyle}}</h4><sc-for list="{{styleLinks}}" as="l" hint-placeholder-count="4"><a href="#urunler" onClick="{{l.pick}}">{{l.label}}</a></sc-for></div>
+<div><h4>{{t.popular}}</h4><a href="#urunler" onClick="{{showSet}}">{{t.navSet}}</a><a href="#urunler" onClick="{{showAll}}">{{t.allModels}}</a><a href="#planla" onClick="{{closeMenu}}">{{t.navPlan}}</a></div>
+<div class="mega-p"><b>{{t.megaH}}</b><p>{{t.megaP}}</p><button type="button" class="btn btn-n" onClick="{{sampleCalc}}">{{t.navSample}}</button></div>
+</div></div>
+</sc-if>
+<sc-if value="{{m2Open}}" hint-placeholder-val="{{ false }}">
+<div class="mega"><div class="wrap mega-in">
+<div><h4>{{t.nav2}}</h4><sc-for list="{{tableLinks}}" as="l" hint-placeholder-count="2"><a href="#urunler" onClick="{{l.pick}}">{{l.label}}</a></sc-for><a href="#urunler" onClick="{{showSet}}">{{t.navSet}}</a></div>
+<div><h4>{{t.byStyle}}</h4><sc-for list="{{styleLinks}}" as="l" hint-placeholder-count="4"><a href="#urunler" onClick="{{l.pick}}">{{l.label}}</a></sc-for></div>
+<div><h4>{{t.help}}</h4><a href="#hesapla" onClick="{{closeMenu}}">{{t.navCalc}}</a><a href="#sss" onClick="{{closeMenu}}">{{t.faqH}}</a></div>
+<div class="mega-p" style="background: #DDF3E6; color: #1E6B3A"><b>{{t.megaH2}}</b><p>{{t.megaP2}}</p><a class="btn btn-n" href="#urunler" onClick="{{showSet}}">{{t.navSet}}</a></div>
+</div></div>
+</sc-if>
+</nav>
+</header>
+
+<main>
+<sc-if value="{{homeView}}" hint-placeholder-val="{{ true }}">
+<div class="wrap">
+<div class="qlinks">
+<button type="button" class="ql hot" onClick="{{sampleCalc}}">{{t.ql1}}</button>
+<sc-for list="{{quick}}" as="l" hint-placeholder-count="5"><a class="ql" href="#urunler" onClick="{{l.pick}}" style="text-decoration: none">{{l.label}}</a></sc-for>
+</div>
+</div>
+
+<section class="hero">
+<div class="wrap hero-g">
+<div class="{{slideCls}}" aria-roledescription="carousel" aria-label="{{t.slidesAria}}">
+<div class="slide-t">
+<span class="ey">{{sl.ey}}</span>
+<h1>{{sl.h}}</h1>
+<p>{{sl.p}}</p>
+<div class="slide-ctas"><a class="btn btn-b" href="#urunler" onClick="{{sl.go}}">{{sl.cta}}</a></div>
+</div>
+<sc-if value="{{sl0}}" hint-placeholder-val="{{ true }}">
+<svg class="il" viewBox="0 0 200 150" aria-hidden="true"><g fill="none" stroke="#9DB3D9" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"><path d="M8 92 H34"></path><path d="M14 108 H36"></path></g><path d="M164 30c-3-4-10-2-8 3 1 3 8 7 8 7s7-4 8-7c2-5-5-7-8-3z" fill="#FF9C86"></path><path d="M182 52c-2-3-7-1-6 2 1 2 6 5 6 5s5-3 6-5c1-3-4-5-6-2z" fill="#FFC2B4"></path><rect x="40" y="40" width="124" height="92" rx="18" fill="#fff" stroke="#1E2A44" stroke-width="6"></rect><path d="M46 48 L102 92 L158 48" fill="none" stroke="#1E2A44" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"></path><path d="M102 84c-6-8-19-4-15 6 2 5 15 13 15 13s13-8 15-13c4-10-9-14-15-6z" fill="#E5532F" stroke="#1E2A44" stroke-width="4"></path><circle cx="78" cy="110" r="5" fill="#1E2A44"></circle><circle cx="126" cy="110" r="5" fill="#1E2A44"></circle><ellipse cx="66" cy="118" rx="7" ry="4" fill="#FFB4A2"></ellipse><ellipse cx="138" cy="118" rx="7" ry="4" fill="#FFB4A2"></ellipse><path d="M95 116 Q102 123 109 116" fill="none" stroke="#1E2A44" stroke-width="4" stroke-linecap="round"></path></svg>
+</sc-if>
+<sc-if value="{{sl1}}" hint-placeholder-val="{{ false }}">
+<svg class="il" viewBox="0 0 180 150" aria-hidden="true"><g transform="rotate(-8 90 70)"><rect x="56" y="10" width="72" height="96" rx="8" fill="#fff" stroke="#1E2A44" stroke-width="4"></rect><circle cx="84" cy="48" r="10" fill="none" stroke="#D9A441" stroke-width="4"></circle><circle cx="100" cy="48" r="10" fill="none" stroke="#D9A441" stroke-width="4"></circle><rect x="72" y="74" width="40" height="5" rx="2.5" fill="#1E2A44" opacity=".22"></rect></g><rect x="22" y="70" width="120" height="74" rx="14" fill="#fff" stroke="#1E2A44" stroke-width="5"></rect><path d="M28 76 82 114 136 76" fill="none" stroke="#1E2A44" stroke-width="5" stroke-linejoin="round"></path><circle cx="66" cy="126" r="4" fill="#1E2A44"></circle><circle cx="98" cy="126" r="4" fill="#1E2A44"></circle><path d="M76 132q6 5 12 0" fill="none" stroke="#1E2A44" stroke-width="3.5" stroke-linecap="round"></path><ellipse cx="56" cy="133" rx="6" ry="3.5" fill="#FFB4A2"></ellipse><ellipse cx="108" cy="133" rx="6" ry="3.5" fill="#FFB4A2"></ellipse></svg>
+</sc-if>
+<sc-if value="{{sl2}}" hint-placeholder-val="{{ false }}">
+<svg class="il" viewBox="0 0 200 160" aria-hidden="true"><g transform="rotate(-5 90 80)"><rect x="46" y="14" width="96" height="128" rx="8" fill="#B83A2E" stroke="#1E2A44" stroke-width="4"></rect><rect x="56" y="24" width="76" height="108" rx="4" fill="none" stroke="#F2C46D" stroke-width="3"></rect><path d="M94 46c11 11 11 22 0 33-11-11-11-22 0-33z" fill="#F2C46D"></path><rect x="70" y="98" width="48" height="5" rx="2.5" fill="#F7D9A0"></rect><rect x="78" y="110" width="32" height="5" rx="2.5" fill="#F7D9A0"></rect></g><rect x="156" y="88" width="22" height="52" rx="5" fill="#fff" stroke="#1E2A44" stroke-width="4"></rect><path d="M167 66c9 9 7 18 0 19-7-1-9-10 0-19z" fill="#FFC14D" stroke="#1E2A44" stroke-width="3"></path></svg>
+</sc-if>
+<button type="button" class="arr l" aria-label="{{t.prev}}" onClick="{{prevSlide}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+<button type="button" class="arr r" aria-label="{{t.next}}" onClick="{{nextSlide}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+<div class="sl-nav"><sc-for list="{{dots}}" as="d" hint-placeholder-count="3"><button type="button" class="dotw" aria-label="{{d.label}}" aria-pressed="{{d.on}}" onClick="{{d.pick}}"><span class="{{d.cls}}"></span></button></sc-for></div>
+</div>
+<div class="side">
+<a class="sb sb-sun" href="#urunler" onClick="{{showSet}}">
+<div><b>{{t.sb1}}</b><small>{{t.sb1s}}</small></div>
+<span class="go">{{t.sb1c}} →</span>
+<svg class="si2" viewBox="0 0 120 100" aria-hidden="true"><rect x="10" y="20" width="44" height="62" rx="5" fill="#fff" stroke="#1E2A44" stroke-width="3.5" transform="rotate(-8 32 51)"></rect><circle cx="28" cy="46" r="6" fill="none" stroke="#C9952F" stroke-width="3"></circle><circle cx="38" cy="46" r="6" fill="none" stroke="#C9952F" stroke-width="3"></circle><rect x="64" y="10" width="26" height="70" rx="4" fill="#fff" stroke="#1E2A44" stroke-width="3.5" transform="rotate(6 77 45)"></rect><path d="M56 94 64 70h46l8 24Z" fill="#fff" stroke="#1E2A44" stroke-width="3.5" stroke-linejoin="round"></path></svg>
+</a>
+<a class="sb sb-lilac" href="#planla">
+<div><b>{{t.sb2}}</b><small>{{t.sb2s}}</small></div>
+<span class="go">{{t.sb2c}} →</span>
+<svg class="si2" viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="20" width="76" height="70" rx="14" fill="#fff" stroke="#1E2A44" stroke-width="4"></rect><rect x="12" y="20" width="76" height="20" rx="10" fill="#9DBBFF" stroke="#1E2A44" stroke-width="4"></rect><path d="M32 12v14M68 12v14" stroke="#1E2A44" stroke-width="4" stroke-linecap="round"></path><circle cx="38" cy="62" r="3.5" fill="#1E2A44"></circle><circle cx="62" cy="62" r="3.5" fill="#1E2A44"></circle><path d="M44 70q6 5 12 0" fill="none" stroke="#1E2A44" stroke-width="3.5" stroke-linecap="round"></path></svg>
+</a>
+</div>
+</div>
+</section>
+
+<section class="sec" style="padding-top: 36px; padding-bottom: 12px">
+<div class="wrap">
+<div class="sec-h"><h2 class="h2">{{t.occH}}</h2></div>
+<div class="occ">
+<sc-for list="{{occ}}" as="o" hint-placeholder-count="8">
+<a class="oc" href="#urunler" onClick="{{o.pick}}">
+<span class="{{o.bg}}">
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#1E2A44" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<sc-if value="{{o.kw}}" hint-placeholder-val="{{ false }}"><circle cx="15" cy="23" r="8.5"></circle><circle cx="25" cy="23" r="8.5" stroke="#C9952F"></circle></sc-if>
+<sc-if value="{{o.ke}}" hint-placeholder-val="{{ false }}"><circle cx="20" cy="26" r="9"></circle><path d="M20 6 26 11 20 16 14 11Z" fill="#BFE3FF"></path></sc-if>
+<sc-if value="{{o.kk}}" hint-placeholder-val="{{ false }}"><rect x="15" y="17" width="10" height="17" rx="2" fill="#E5532F"></rect><path d="M20 5c4 4 3 8 0 9-3-1-4-5 0-9z" fill="#FFC14D"></path><path d="M10 34h20"></path></sc-if>
+<sc-if value="{{o.kb}}" hint-placeholder-val="{{ false }}"><ellipse cx="20" cy="15" rx="9" ry="11" fill="#FF9C86"></ellipse><path d="M20 26q-4 4 0 8t0 4"></path></sc-if>
+<sc-if value="{{o.kc}}" hint-placeholder-val="{{ false }}"><path d="M8 29V13l6 6 6-10 6 10 6-6v16Z" fill="#FFD66B"></path></sc-if>
+<sc-if value="{{o.ks}}" hint-placeholder-val="{{ false }}"><rect x="8" y="10" width="24" height="22" rx="4"></rect><path d="M8 17h24M14 7v6M26 7v6"></path><path d="M20 28c-2-2-5-3-4-5 1-1.5 3-1 4 .5 1-1.5 3-2 4-.5 1 2-2 3-4 5z" fill="#E5532F" stroke="none"></path></sc-if>
+<sc-if value="{{o.kp}}" hint-placeholder-val="{{ false }}"><path d="M7 31 12 14h16l5 17Z" fill="#fff"></path><path d="M15 24h10"></path></sc-if>
+<sc-if value="{{o.kr}}" hint-placeholder-val="{{ false }}"><rect x="12" y="5" width="16" height="30" rx="3" fill="#fff"></rect><path d="M16 13h8M16 19h8M16 25h5"></path></sc-if>
+</svg>
+</span>
+{{o.label}}
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
+<section class="sec" style="padding-top: 36px; padding-bottom: 12px">
+<div class="wrap">
+<div class="sec-h">
+<div><h2 class="h2">{{r.title}}</h2><p class="sub">{{r.sub}}</p></div>
+<div class="rh-r">
+<a class="more" href="#urunler" onClick="{{r.all}}">{{t.seeAll}} ({{r.count}}) →</a>
+<button type="button" class="rarr" aria-label="{{t.prev}}" onClick="{{r.left}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+<button type="button" class="rarr" aria-label="{{t.next}}" onClick="{{r.right}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+</div>
+</div>
+<div class="row" id="{{r.id}}">
+<sc-for list="{{r.items}}" as="p" hint-placeholder-count="5">
+<article class="pc">
+<a class="{{p.artCls}}" href="#hesapla" onClick="{{p.customize}}" aria-label="{{p.aria}}">
+<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<circle cx="222" cy="34" r="16" fill="{{p.sun}}"></circle>
+<path d="M0 168 Q80 146 160 162 T320 156 V200 H0Z" fill="#fff" opacity=".6"></path>
+<sc-if value="{{p.kw}}" hint-placeholder-val="{{ false }}"><g transform="rotate(-6 160 104)"><rect x="112" y="34" width="96" height="134" rx="8" fill="#fff" fill-opacity="{{p.op}}" stroke="#1E2A44" stroke-width="3"></rect><circle cx="149" cy="88" r="14" fill="none" stroke="{{p.accent}}" stroke-width="5"></circle><circle cx="171" cy="88" r="14" fill="none" stroke="{{p.accent}}" stroke-width="5"></circle><rect x="130" y="122" width="60" height="6" rx="3" fill="#1E2A44" opacity=".22"></rect><rect x="140" y="136" width="40" height="6" rx="3" fill="#1E2A44" opacity=".22"></rect></g></sc-if>
+<sc-if value="{{p.ke}}" hint-placeholder-val="{{ false }}"><g transform="rotate(5 160 104)"><rect x="110" y="34" width="100" height="134" rx="8" fill="#fff" fill-opacity="{{p.op}}" stroke="#1E2A44" stroke-width="3"></rect><circle cx="160" cy="100" r="20" fill="none" stroke="{{p.accent}}" stroke-width="6"></circle><path d="M160 58 170 68 160 78 150 68Z" fill="#BFE3FF" stroke="#1E2A44" stroke-width="3"></path><rect x="134" y="136" width="52" height="6" rx="3" fill="#1E2A44" opacity=".22"></rect></g></sc-if>
+<sc-if value="{{p.kk}}" hint-placeholder-val="{{ false }}"><g transform="rotate(-5 160 104)"><rect x="110" y="34" width="100" height="134" rx="8" fill="#B83A2E" stroke="#1E2A44" stroke-width="3"></rect><rect x="120" y="44" width="80" height="114" rx="4" fill="none" stroke="{{p.accent}}" stroke-width="3"></rect><path d="M160 70c10 10 10 20 0 30-10-10-10-20 0-30z" fill="{{p.accent}}"></path><rect x="134" y="120" width="52" height="5" rx="2.5" fill="#F7D9A0"></rect><rect x="142" y="132" width="36" height="5" rx="2.5" fill="#F7D9A0"></rect></g></sc-if>
+<sc-if value="{{p.kb}}" hint-placeholder-val="{{ false }}"><g transform="rotate(4 160 104)"><rect x="112" y="40" width="96" height="124" rx="8" fill="#fff" fill-opacity="{{p.op}}" stroke="#1E2A44" stroke-width="3"></rect><text x="160" y="118" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="58" fill="{{p.accent}}">{{p.main}}</text><rect x="136" y="134" width="48" height="6" rx="3" fill="#1E2A44" opacity=".22"></rect></g><ellipse cx="100" cy="64" rx="14" ry="17" fill="#FF9C86" stroke="#1E2A44" stroke-width="3"></ellipse><path d="M100 81q-5 10 1 18" fill="none" stroke="#1E2A44" stroke-width="2.5"></path></sc-if>
+<sc-if value="{{p.kc}}" hint-placeholder-val="{{ false }}"><g transform="rotate(-4 160 104)"><rect x="112" y="38" width="96" height="130" rx="8" fill="#fff" fill-opacity="{{p.op}}" stroke="#1E2A44" stroke-width="3"></rect><path d="M132 96V68l14 12 14-20 14 20 14-12v28Z" fill="{{p.accent}}" stroke="#1E2A44" stroke-width="3" stroke-linejoin="round"></path><rect x="132" y="116" width="56" height="6" rx="3" fill="#1E2A44" opacity=".22"></rect><rect x="140" y="130" width="40" height="6" rx="3" fill="#1E2A44" opacity=".22"></rect></g><rect x="94" y="56" width="9" height="9" rx="2" fill="#FF9C86" transform="rotate(20 98 60)"></rect><circle cx="226" cy="120" r="5" fill="#8FD6A8"></circle></sc-if>
+<sc-if value="{{p.ks}}" hint-placeholder-val="{{ false }}"><g transform="rotate(-3 160 104)"><rect x="104" y="40" width="112" height="124" rx="10" fill="#fff" fill-opacity="{{p.op}}" stroke="#1E2A44" stroke-width="3"></rect><rect x="104" y="40" width="112" height="26" rx="10" fill="{{p.accent}}" opacity=".9"></rect><g fill="#1E2A44" opacity=".22"><circle cx="126" cy="88" r="5"></circle><circle cx="148" cy="88" r="5"></circle><circle cx="170" cy="88" r="5"></circle><circle cx="192" cy="88" r="5"></circle><circle cx="126" cy="110" r="5"></circle><circle cx="148" cy="110" r="5"></circle><circle cx="192" cy="110" r="5"></circle><circle cx="126" cy="132" r="5"></circle><circle cx="148" cy="132" r="5"></circle><circle cx="170" cy="132" r="5"></circle></g><path d="M170 118c-5-7-15-3-12 4 1 4 12 10 12 10s11-6 12-10c3-7-7-11-12-4z" fill="#E5532F"></path></g></sc-if>
+<sc-if value="{{p.kp}}" hint-placeholder-val="{{ false }}"><path d="M92 160 108 96h104l16 64Z" fill="#fff" fill-opacity="{{p.op}}" stroke="#1E2A44" stroke-width="3" stroke-linejoin="round"></path><path d="M108 96 118 70h84l10 26" fill="#F4EFE6" stroke="#1E2A44" stroke-width="3" stroke-linejoin="round"></path><text x="160" y="140" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="26" fill="{{p.accent}}">{{p.main}}</text></sc-if>
+<sc-if value="{{p.kr}}" hint-placeholder-val="{{ false }}"><g transform="rotate(3 160 104)"><rect x="128" y="24" width="64" height="152" rx="8" fill="#fff" fill-opacity="{{p.op}}" stroke="#1E2A44" stroke-width="3"></rect><text x="160" y="66" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="15" fill="{{p.accent}}">{{p.main}}</text><g fill="#1E2A44" opacity=".22"><rect x="142" y="82" width="36" height="5" rx="2.5"></rect><rect x="146" y="96" width="28" height="5" rx="2.5"></rect><rect x="142" y="112" width="36" height="5" rx="2.5"></rect><rect x="146" y="126" width="28" height="5" rx="2.5"></rect><rect x="142" y="142" width="36" height="5" rx="2.5"></rect></g></g><path d="M160 30 146 18v20Z M160 30 174 18v20Z" fill="{{p.accent}}" stroke="#1E2A44" stroke-width="2.5" stroke-linejoin="round"></path></sc-if>
+</svg>
+<span class="tag">{{p.tag}}</span>
+</a>
+<button type="button" class="{{p.favCls}}" aria-label="{{p.favAria}}" aria-pressed="{{p.isFav}}" onClick="{{p.toggleFav}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{p.favFill}}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></button>
+<div class="pc-b">
+<a class="pc-n" href="#hesapla" onClick="{{p.customize}}">{{p.name}}</a>
+<div class="pc-s">{{p.sub}}</div>
+<div class="pc-f"><span class="pc-p">{{t.from}} <b>{{p.price}}</b></span><button type="button" class="{{p.smpCls}}" onClick="{{p.sample}}">{{p.sampleLabel}}</button></div>
+</div>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+</sc-for>
+</sc-if>
+
+<sc-if value="{{resultsView}}" hint-placeholder-val="{{ false }}">
+<section class="sec" id="urunler" style="padding-top: 28px">
+<div class="wrap">
+<div class="crumb"><button type="button" onClick="{{goHome}}">{{t.home}}</button> › {{resTitle}}</div>
+<div class="res-bar">
+<div><h1 class="h2">{{resTitle}}</h1><p class="sub">{{resCount}}</p></div>
+<div class="sortw"><label for="sort">{{t.sortLbl}}</label>
+<select id="sort" value="{{sort}}" onChange="{{onSort}}"><sc-for list="{{sortOpts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.label}}</option></sc-for></select>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></div>
+</div>
+<div class="fpills" role="group" aria-label="{{t.filterAria}}"><sc-for list="{{pills}}" as="f" hint-placeholder-count="9"><button type="button" class="{{f.cls}}" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}</button></sc-for></div>
+<div class="fpills" role="group" aria-label="{{t.styleAria}}" style="margin-bottom: 22px"><sc-for list="{{spills}}" as="f" hint-placeholder-count="5"><button type="button" class="{{f.cls}}" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}</button></sc-for></div>
+<sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}"><div class="noresults"><b>{{t.noResH}}</b>{{noResText}}<div style="margin-top: 16px"><button type="button" class="btn btn-n" onClick="{{showAll}}">{{t.allModels}}</button></div></div></sc-if>
+<div class="grid">
+<sc-for list="{{products}}" as="p" hint-placeholder-count="10">
+<article class="pc">
+<a class="{{p.artCls}}" href="#hesapla" onClick="{{p.customize}}" aria-label="{{p.aria}}">
+<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<circle cx="222" cy="34" r="16" fill="{{p.sun}}"></circle>
+<path d="M0 168 Q80 146 160 162 T320 156 V200 H0Z" fill="#fff" opacity=".6"></path>
+<sc-if value="{{p.kw}}" hint-placeholder-val="{{ false }}"><g transform="rotate(-6 160 104)"><rect x="112" y="34" width="96" height="134" rx="8" fill="#fff" fill-opacity="{{p.op}}" stroke="#1E2A44" stroke-width="3"></rect><circle cx="149" cy="88" r="14" fill="none" stroke="{{p.accent}}" stroke-width="5"></circle><circle cx="171" cy="88" r="14" fill="none" stroke="{{p.accent}}" stroke-width="5"></circle><rect x="130" y="122" width="60" height="6" rx="3" fill="#1E2A44" opacity=".22"></rect><rect x="140" y="136" width="40" height="6" rx="3" fill="#1E2A44" opacity=".22"></rect></g></sc-if>
+<sc-if value="{{p.ke}}" hint-placeholder-val="{{ false }}"><g transform="rotate(5 160 104)"><rect x="110" y="34" width="100" height="134" rx="8" fill="#fff" fill-opacity="{{p.op}}" stroke="#1E2A44" stroke-width="3"></rect><circle cx="160" cy="100" r="20" fill="none" stroke="{{p.accent}}" stroke-width="6"></circle><path d="M160 58 170 68 160 78 150 68Z" fill="#BFE3FF" stroke="#1E2A44" stroke-width="3"></path><rect x="134" y="136" width="52" height="6" rx="3" fill="#1E2A44" opacity=".22"></rect></g></sc-if>
+<sc-if value="{{p.kk}}" hint-placeholder-val="{{ false }}"><g transform="rotate(-5 160 104)"><rect x="110" y="34" width="100" height="134" rx="8" fill="#B83A2E" stroke="#1E2A44" stroke-width="3"></rect><rect x="120" y="44" width="80" height="114" rx="4" fill="none" stroke="{{p.accent}}" stroke-width="3"></rect><path d="M160 70c10 10 10 20 0 30-10-10-10-20 0-30z" fill="{{p.accent}}"></path><rect x="134" y="120" width="52" height="5" rx="2.5" fill="#F7D9A0"></rect><rect x="142" y="132" width="36" height="5" rx="2.5" fill="#F7D9A0"></rect></g></sc-if>
+<sc-if value="{{p.kb}}" hint-placeholder-val="{{ false }}"><g transform="rotate(4 160 104)"><rect x="112" y="40" width="96" height="124" rx="8" fill="#fff" fill-opacity="{{p.op}}" stroke="#1E2A44" stroke-width="3"></rect><text x="160" y="118" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="58" fill="{{p.accent}}">{{p.main}}</text><rect x="136" y="134" width="48" height="6" rx="3" fill="#1E2A44" opacity=".22"></rect></g><ellipse cx="100" cy="64" rx="14" ry="17" fill="#FF9C86" stroke="#1E2A44" stroke-width="3"></ellipse><path d="M100 81q-5 10 1 18" fill="none" stroke="#1E2A44" stroke-width="2.5"></path></sc-if>
+<sc-if value="{{p.kc}}" hint-placeholder-val="{{ false }}"><g transform="rotate(-4 160 104)"><rect x="112" y="38" width="96" height="130" rx="8" fill="#fff" fill-opacity="{{p.op}}" stroke="#1E2A44" stroke-width="3"></rect><path d="M132 96V68l14 12 14-20 14 20 14-12v28Z" fill="{{p.accent}}" stroke="#1E2A44" stroke-width="3" stroke-linejoin="round"></path><rect x="132" y="116" width="56" height="6" rx="3" fill="#1E2A44" opacity=".22"></rect><rect x="140" y="130" width="40" height="6" rx="3" fill="#1E2A44" opacity=".22"></rect></g><rect x="94" y="56" width="9" height="9" rx="2" fill="#FF9C86" transform="rotate(20 98 60)"></rect><circle cx="226" cy="120" r="5" fill="#8FD6A8"></circle></sc-if>
+<sc-if value="{{p.ks}}" hint-placeholder-val="{{ false }}"><g transform="rotate(-3 160 104)"><rect x="104" y="40" width="112" height="124" rx="10" fill="#fff" fill-opacity="{{p.op}}" stroke="#1E2A44" stroke-width="3"></rect><rect x="104" y="40" width="112" height="26" rx="10" fill="{{p.accent}}" opacity=".9"></rect><g fill="#1E2A44" opacity=".22"><circle cx="126" cy="88" r="5"></circle><circle cx="148" cy="88" r="5"></circle><circle cx="170" cy="88" r="5"></circle><circle cx="192" cy="88" r="5"></circle><circle cx="126" cy="110" r="5"></circle><circle cx="148" cy="110" r="5"></circle><circle cx="192" cy="110" r="5"></circle><circle cx="126" cy="132" r="5"></circle><circle cx="148" cy="132" r="5"></circle><circle cx="170" cy="132" r="5"></circle></g><path d="M170 118c-5-7-15-3-12 4 1 4 12 10 12 10s11-6 12-10c3-7-7-11-12-4z" fill="#E5532F"></path></g></sc-if>
+<sc-if value="{{p.kp}}" hint-placeholder-val="{{ false }}"><path d="M92 160 108 96h104l16 64Z" fill="#fff" fill-opacity="{{p.op}}" stroke="#1E2A44" stroke-width="3" stroke-linejoin="round"></path><path d="M108 96 118 70h84l10 26" fill="#F4EFE6" stroke="#1E2A44" stroke-width="3" stroke-linejoin="round"></path><text x="160" y="140" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="26" fill="{{p.accent}}">{{p.main}}</text></sc-if>
+<sc-if value="{{p.kr}}" hint-placeholder-val="{{ false }}"><g transform="rotate(3 160 104)"><rect x="128" y="24" width="64" height="152" rx="8" fill="#fff" fill-opacity="{{p.op}}" stroke="#1E2A44" stroke-width="3"></rect><text x="160" y="66" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="15" fill="{{p.accent}}">{{p.main}}</text><g fill="#1E2A44" opacity=".22"><rect x="142" y="82" width="36" height="5" rx="2.5"></rect><rect x="146" y="96" width="28" height="5" rx="2.5"></rect><rect x="142" y="112" width="36" height="5" rx="2.5"></rect><rect x="146" y="126" width="28" height="5" rx="2.5"></rect><rect x="142" y="142" width="36" height="5" rx="2.5"></rect></g></g><path d="M160 30 146 18v20Z M160 30 174 18v20Z" fill="{{p.accent}}" stroke="#1E2A44" stroke-width="2.5" stroke-linejoin="round"></path></sc-if>
+</svg>
+<span class="tag">{{p.tag}}</span>
+</a>
+<button type="button" class="{{p.favCls}}" aria-label="{{p.favAria}}" aria-pressed="{{p.isFav}}" onClick="{{p.toggleFav}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{p.favFill}}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></button>
+<div class="pc-b">
+<a class="pc-n" href="#hesapla" onClick="{{p.customize}}">{{p.name}}</a>
+<div class="pc-s">{{p.sub}}</div>
+<div class="pc-f"><span class="pc-p">{{t.from}} <b>{{p.price}}</b></span><button type="button" class="{{p.smpCls}}" onClick="{{p.sample}}">{{p.sampleLabel}}</button></div>
+</div>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+</sc-if>
+
+<section class="sec" id="planla" style="padding-top: 48px">
+<div class="wrap duo">
+<div class="card-l pl">
+<h3>{{t.plH}}</h3>
+<p>{{t.plP}}</p>
+<div class="pl-in">
+<div><label for="pl-date">{{t.plDate}}</label><input id="pl-date" type="date" value="{{date}}" onChange="{{onDate}}"></div>
+<sc-if value="{{hasDays}}" hint-placeholder-val="{{ true }}"><div class="cd"><b>{{daysLeft}}</b><span>{{t.daysLeft}}</span></div></sc-if>
+</div>
+<div class="tl">
+<sc-for list="{{plan}}" as="x" hint-placeholder-count="5">
+<div class="{{x.cls}}"><span class="tli-d" style="background: {{x.color}}"></span><span class="tli-t">{{x.label}}</span><span class="tli-w">{{x.when}}</span></div>
+</sc-for>
+</div>
+<p class="pl-note">{{t.plNote}}</p>
+</div>
+<div class="card-l sm">
+<h3>{{t.smH}}</h3>
+<p>{{t.smP}}</p>
+<div class="sm-pieces">
+<div class="sm-pc"><svg viewBox="0 0 60 60" aria-hidden="true"><rect x="8" y="8" width="44" height="44" rx="5" fill="#fff" stroke="#1E2A44" stroke-width="3"></rect><rect x="8" y="8" width="44" height="12" rx="5" fill="#C9952F"></rect><path d="M30 44c-3-4-9-6-7-10 2-3 6-2 7 1 1-3 5-4 7-1 2 4-4 6-7 10z" fill="#E5532F"></path></svg>{{t.pc1}}</div>
+<div class="sm-pc"><svg viewBox="0 0 50 64" aria-hidden="true"><rect x="5" y="4" width="40" height="56" rx="5" fill="#fff" stroke="#1E2A44" stroke-width="3"></rect><circle cx="20" cy="26" r="6" fill="none" stroke="#C9952F" stroke-width="3"></circle><circle cx="30" cy="26" r="6" fill="none" stroke="#C9952F" stroke-width="3"></circle><rect x="14" y="42" width="22" height="4" rx="2" fill="#1E2A44" opacity=".25"></rect></svg>{{t.pc2}}</div>
+<div class="sm-pc"><svg viewBox="0 0 36 64" aria-hidden="true"><rect x="5" y="3" width="26" height="58" rx="4" fill="#fff" stroke="#1E2A44" stroke-width="3"></rect><path d="M11 16h14M11 26h14M11 36h14M11 46h10" stroke="#1E2A44" stroke-width="3" stroke-linecap="round" opacity=".3"></path></svg>{{t.pc3}}</div>
+<div class="sm-pc"><svg viewBox="0 0 70 50" aria-hidden="true"><path d="M5 46 13 22h44l8 24Z" fill="#fff" stroke="#1E2A44" stroke-width="3" stroke-linejoin="round"></path><path d="M13 22 18 6h34l5 16" fill="#F4EFE6" stroke="#1E2A44" stroke-width="3" stroke-linejoin="round"></path><path d="M25 36h20" stroke="#C9952F" stroke-width="3" stroke-linecap="round"></path></svg>{{t.pc4}}</div>
+</div>
+<div style="margin-top: auto"><a class="btn btn-n" href="#urunler" onClick="{{showSet}}">{{t.smBtn}}</a></div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="hesapla" style="padding-top: 24px">
+<div class="wrap">
+<div class="sec-h"><div><h2 class="h2">{{t.cH}}</h2><p class="sub">{{t.cSub}}</p></div></div>
+<div class="calc-w"><div class="calc">
+<div class="panel">
+<div class="fld"><label class="fl" for="c-model">{{t.lModel}}</label>
+<div class="selw"><select id="c-model" class="sel" value="{{model}}" onChange="{{onModel}}"><sc-for list="{{modelOptions}}" as="m" hint-placeholder-count="20"><option value="{{m.id}}">{{m.label}}</option></sc-for></select>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></div></div>
+<div class="fld">
+<div class="fl-h"><label class="fl" for="c-qty" style="margin: 0">{{t.lQty}}</label><div class="qbig">{{qty}}<small>{{t.pcs}}</small></div></div>
+<div class="rng-w"><input id="c-qty" class="rng" type="range" min="{{minQ}}" max="600" step="10" value="{{qty}}" onChange="{{onQty}}" style="background: {{rangeBg}}"></div>
+<div class="rng-l"><span>{{minQ}}</span><span>200</span><span>400</span><span>600</span></div>
+<div class="qchips"><sc-for list="{{chips}}" as="c" hint-placeholder-count="5"><button type="button" class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div>
+<p class="note">{{minNote}} {{t.bigNote}}</p>
+</div>
+<div class="fld"><span class="fl">{{t.lTiers}}</span><div class="tiers"><sc-for list="{{tiers}}" as="r" hint-placeholder-count="5"><div class="{{r.cls}}">{{r.label}}<b>{{r.price}}</b></div></sc-for></div></div>
+<div class="fld"><span class="fl">{{t.lAddons}}</span>
+<sc-for list="{{addons}}" as="a" hint-placeholder-count="3"><label class="{{a.cls}}"><input type="checkbox" checked="{{a.on}}" disabled="{{a.included}}" onChange="{{a.toggle}}"><span class="ad-t">{{a.label}}</span><span class="ad-p">{{a.priceLabel}}</span></label></sc-for>
+</div>
+</div>
+<aside class="res" aria-live="polite">
+<p class="res-n">{{prodName}}</p>
+<p class="res-s">{{sumSub}}</p>
+<div class="unit"><span>{{t.perPiece}}</span><b>{{unitPrice}}</b></div>
+<div class="ln"><span>{{prodCatLabel}} · {{qty}} × {{unitBasePrice}}</span><span>{{invTotal}}</span></div>
+<div class="ln"><span>{{t.sumAdd}} · {{qty}} × {{addonUnitPrice}}</span><span>{{addTotal}}</span></div>
+<sc-if value="{{promoApplied}}" hint-placeholder-val="{{ false }}"><div class="ln disc"><span>{{t.promoLine}} · {{promoCode}}</span><span>−{{discount}}</span></div></sc-if>
+<div class="ln-t"><span>{{t.sumTotal}}</span><b>{{total}}</b></div>
+<sc-if value="{{hasSave}}" hint-placeholder-val="{{ true }}"><div class="save"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>{{saving}} {{saveTxt}}</div></sc-if>
+<button type="button" class="btn btn-b btn-full" onClick="{{addPkg}}">{{pkgLabel}}</button>
+<button type="button" class="btn btn-o btn-full" onClick="{{sampleCalc}}">{{t.ctaSample}}</button>
+<p class="fine">{{t.sumFine}}</p>
+</aside>
+</div></div>
+</div>
+</section>
+
+<section class="usp" aria-label="{{t.uspAria}}">
+<div class="wrap usp-g">
+<div class="us"><span class="us-i bg-sun"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg></span><div><b>{{t.u1}}</b><span>{{t.u1s}}</span></div></div>
+<div class="us"><span class="us-i bg-peach"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="m9 15 2 2 4-4"></path></svg></span><div><b>{{t.u2}}</b><span>{{t.u2s}}</span></div></div>
+<div class="us"><span class="us-i bg-sky"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path><path d="M15 18H9"></path><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path><circle cx="17" cy="18" r="2"></circle><circle cx="7" cy="18" r="2"></circle></svg></span><div><b>{{t.u3}}</b><span>{{t.u3s}}</span></div></div>
+<div class="us"><span class="us-i bg-mint"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg></span><div><b>{{t.u4}}</b><span>{{t.u4s}}</span></div></div>
+</div>
+</section>
+
+<section class="sec" id="sss">
+<div class="wrap">
+<h2 class="h2" style="margin-bottom: 20px">{{t.faqH}}</h2>
+<div class="faq">
+<sc-for list="{{faqs}}" as="f" hint-placeholder-count="5">
+<div class="{{f.cls}}"><button type="button" aria-expanded="{{f.open}}" onClick="{{f.toggle}}">{{f.q}}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+<sc-if value="{{f.open}}" hint-placeholder-val="{{ false }}"><p>{{f.a}}</p></sc-if></div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section class="sec" style="padding-top: 8px">
+<div class="wrap">
+<h2 class="h2" style="margin-bottom: 20px">{{t.edH}}</h2>
+<div class="ed">
+<div><h3>{{t.ed1h}}</h3><p>{{t.ed1p}}</p><a class="more" href="#urunler" onClick="{{showInvites}}">{{t.nav1}} →</a></div>
+<div><h3>{{t.ed2h}}</h3><p>{{t.ed2p}}</p><a class="more" href="#urunler" onClick="{{showTables}}">{{t.nav2}} →</a></div>
+<div><h3>{{t.ed3h}}</h3><p>{{t.ed3p}}</p><a class="more" href="#urunler" onClick="{{showBday}}">{{t.cat_bday}} →</a></div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="ft">
+<div class="wrap">
+<div class="ft-g">
+<div><a class="logo" href="#top" onClick="{{goHome}}"><span>{{t.brandA}}<b>{{t.brandB}}</b></span></a><p>{{t.ftTag}}</p></div>
+<div class="ft-l"><h4>{{t.nav1}}</h4><sc-for list="{{inviteLinks}}" as="l" hint-placeholder-count="6"><a href="#urunler" onClick="{{l.pick}}">{{l.label}}</a></sc-for></div>
+<div class="ft-l"><h4>{{t.nav2}}</h4><sc-for list="{{tableLinks}}" as="l" hint-placeholder-count="2"><a href="#urunler" onClick="{{l.pick}}">{{l.label}}</a></sc-for><a href="#urunler" onClick="{{showSet}}">{{t.navSet}}</a></div>
+<div class="ft-l"><h4>{{t.help}}</h4><a href="#sss">{{t.faqH}}</a><a href="#planla">{{t.navPlan}}</a><a href="#hesapla">{{t.navCalc}}</a><button type="button" onClick="{{sampleCalc}}">{{t.navSample}}</button></div>
+<div class="ft-l"><h4>{{t.contact}}</h4><a href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a><a href="#top">{{t.email}}</a></div>
+</div>
+<div class="ft-c"><span>© 2026 {{t.brandA}}{{t.brandB}}</span><span>{{t.vat}}</span></div>
+</div>
+</footer>
+
+<a class="wa" href="https://wa.me/" target="_blank" rel="noopener" aria-label="{{t.wa}}">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path><path d="M9 10h.01M12 10h.01M15 10h.01"></path></svg>
+<span class="wa-t">{{t.wa}}</span>
+</a>
+
+<sc-if value="{{promoOpen}}" hint-placeholder-val="{{ true }}">
+<aside class="promo" aria-label="{{t.promoAria}}">
+<div class="promo-top">
+<span class="promo-badge">{{t.promoPct}}</span>
+<div><small>{{t.promoEy}}</small><b>{{t.promoH}}</b></div>
+<button type="button" class="promo-x" aria-label="{{t.close}}" onClick="{{promoClose}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+</div>
+<div class="promo-b">
+<p>{{t.promoP}}</p>
+<div class="code"><span>{{promoCode}}</span><button type="button" onClick="{{promoCopy}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="13" height="13" x="9" y="9" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>{{promoCopyLabel}}</button></div>
+<button type="button" class="btn btn-b" onClick="{{promoApply}}">{{promoApplyLabel}}</button>
+<p class="promo-f">{{t.promoFine}}</p>
+</div>
+</aside>
+</sc-if>
+<sc-if value="{{promoMin}}" hint-placeholder-val="{{ false }}">
+<button type="button" class="promo-pill" onClick="{{promoOpenFn}}"><span class="pb">{{t.promoPct}}</span>{{t.promoPill}}</button>
+</sc-if>
+
+<div class="mbar">
+<div class="mbar-t"><small>{{mbarLine}}</small><b>{{total}}</b></div>
+<button type="button" class="btn btn-o" aria-label="{{cartAria}}" onClick="{{openCart}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg></button>
+<button type="button" class="btn btn-b" onClick="{{sampleCalc}}">{{t.mbarCta}}</button>
+</div>
+
+<sc-if value="{{cartOpen}}" hint-placeholder-val="{{ false }}">
+<div class="drawer-bg" onClick="{{closeCart}}"></div>
+<div class="drawer r" role="dialog" aria-modal="true" aria-label="{{t.cart}}">
+<div class="dr-h"><h3>{{t.cart}}</h3><button type="button" class="xbtn" aria-label="{{t.close}}" onClick="{{closeCart}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+<div class="dr-b">
+<sc-if value="{{cartEmpty}}" hint-placeholder-val="{{ false }}"><div class="empty-c">{{t.cartEmpty}}</div></sc-if>
+<sc-if value="{{hasPkg}}" hint-placeholder-val="{{ false }}"><div class="ci"><span class="ci-i bg-sky">{{qty}}</span><div class="ci-t"><b>{{prodName}} · {{prodCatLabel}}</b><span>{{qty}} {{t.pcs}} · {{unitPrice}} / {{t.pcsOne}}</span></div><span class="ci-p">{{total}}</span><button type="button" class="rm" aria-label="{{t.remove}}" onClick="{{removePkg}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div></sc-if>
+<sc-for list="{{cartSamples}}" as="c" hint-placeholder-count="2"><div class="ci"><span class="{{c.bg}}">1</span><div class="ci-t"><b>{{c.name}}</b><span>{{t.sampleLine}}</span></div><span class="ci-p">{{t.samplePrice}}</span><button type="button" class="rm" aria-label="{{t.remove}}" onClick="{{c.remove}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div></sc-for>
+</div>
+<div class="dr-f"><button type="button" class="btn btn-b btn-full">{{t.checkout}}</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{mnavOpen}}" hint-placeholder-val="{{ false }}">
+<div class="drawer-bg" onClick="{{closeMnav}}"></div>
+<div class="drawer l" role="dialog" aria-modal="true" aria-label="{{t.menu}}">
+<div class="dr-h"><h3>{{t.menu}}</h3><button type="button" class="xbtn" aria-label="{{t.close}}" onClick="{{closeMnav}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+<div class="dr-b mnav">
+<h4>{{t.nav1}}</h4><sc-for list="{{inviteLinksM}}" as="l" hint-placeholder-count="6"><a href="#urunler" onClick="{{l.pick}}">{{l.label}} <span>›</span></a></sc-for>
+<h4>{{t.nav2}}</h4><sc-for list="{{tableLinksM}}" as="l" hint-placeholder-count="2"><a href="#urunler" onClick="{{l.pick}}">{{l.label}} <span>›</span></a></sc-for>
+<h4>{{t.help}}</h4><a href="#planla" onClick="{{closeMnav}}">{{t.navPlan}} <span>›</span></a><a href="#hesapla" onClick="{{closeMnav}}">{{t.navCalc}} <span>›</span></a><a href="#sss" onClick="{{closeMnav}}">{{t.faqH}} <span>›</span></a>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+<div class="toast" role="status"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>{{toast}}</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5800}}'>
+/* ===== İçerik ve fiyat verisi =====
+   Marka: VP_DICT.*.brandA + brandB (yer tutucu)
+   Metinler: VP_DICT.tr / VP_DICT.nl
+   Kategoriler: VP_CATS · Ana sayfa sıraları: VP_ROWS · Fiyat tipleri: VP_TYPES
+   Ürünler: VP_PRODUCTS · Eklentiler: VP_ADDON_PRICE · Planlayıcı adımları: VP_PLAN (gün olarak) */
+var VP_DICT = {
+  tr: {
+    brandA: "[marka", brandB: "]",
+    top1: "Önce numune, sonra karar", top2: "Ücretsiz tasarım desteği", top3: "NL · BE · DE teslimat",
+    menu: "Menü", close: "Kapat", searchPh: "Model, etkinlik ya da stil ara…", clear: "Aramayı temizle",
+    favs: "Favoriler", account: "Giriş", cart: "Sepet", navAria: "Kategoriler",
+    nav1: "Davetiyeler", nav2: "Masa & Program", navSet: "Setler", navPlan: "Planlayıcı", navCalc: "Fiyat Hesapla", navSample: "Numune İste",
+    byOcc: "Etkinliğe göre", byStyle: "Stile göre", popular: "Popüler", help: "Yardım", contact: "İletişim",
+    megaH: "Önce tek bir numune", megaP: "Kağıdı ve baskıyı evinde gör, sonra karar ver.",
+    megaH2: "Tek tasarım, bütün gün", megaP2: "Davetiye, program ve masa kartı aynı tasarımda.",
+    ql1: "Numune iste", slidesAria: "Kampanyalar", prev: "Önceki", next: "Sonraki", slideN: "Slayt",
+    slides: [
+      { ey: "Yeni koleksiyon", h: "Düğün davetiyeni şimdiden seç", p: "Varak yaldızdan şeffaf asetata; her stilde davetiye, önce numunesiyle.", cta: "Düğün davetiyeleri" },
+      { ey: "Önce dokun", h: "Tek bir numuneyle başla", p: "Kağıdı, rengi ve baskıyı evinde gör; sonra gönül rahatlığıyla sipariş ver.", cta: "Numune iste" },
+      { ey: "Kına gecesi", h: "Kırmızı & altın kına davetiyeleri", p: "Kına geceniz için geleneksel renklerde, modern dokunuşlu davetiyeler.", cta: "Kına davetiyeleri" }
+    ],
+    sb1: "Tek tasarım, bütün set", sb1s: "Save the date, davetiye, program, masa kartı", sb1c: "Setlere bak",
+    sb2: "Ne zaman ne sipariş etmeli?", sb2s: "Tarihini gir, planın hazır", sb2c: "Planlayıcıyı aç",
+    occH: "Ne kutluyorsun?",
+    cat_wedding: "Düğün", cat_engage: "Nişan", cat_kina: "Kına", cat_bday: "Doğum Günü", cat_bach: "Bekarlığa Veda", cat_std: "Save the Date", cat_place: "Masa Kartı", cat_program: "Program & Menü",
+    r_wed: "Düğün & Nişan", r_wed_s: "Davetiyeler ve save the date kartları",
+    r_kina: "Kına & Bekarlığa Veda", r_kina_s: "Gelin tarafının en sevdiği geceler için",
+    r_bday: "Doğum Günü", r_bday_s: "İlk yaştan 40. yaşa",
+    r_tbl: "Masa Kartı & Program", r_tbl_s: "Davetiyenle aynı tasarımda",
+    seeAll: "Tümünü gör", from: "Adet başı", sample: "Numune", sampled: "✓ Sepette",
+    favAdd: "Favorilere ekle", favRemove: "Favorilerden çıkar",
+    home: "Ana sayfa", allModels: "Tüm modeller", sets: "Setler", favTitle: "Favorilerin", invites: "Tüm davetiyeler", tables: "Masa kartı & program",
+    searchFor: "Arama", results: "model", sortLbl: "Sırala", sortRec: "Önerilen", sortAsc: "Fiyat: düşükten yükseğe", sortDesc: "Fiyat: yüksekten düşüğe",
+    filterAria: "Etkinliğe göre filtrele", styleAria: "Stile göre filtrele", all: "Tümü", allStyles: "Tüm stiller",
+    st_foil: "Varak Yaldız", st_acetate: "Şeffaf Asetat", st_seal: "Balmumu Mühürlü", st_minimal: "Minimalist",
+    noResH: "Bir şey bulamadık", noRes: "Başka bir kelime ya da stil dene.", noFavs: "Henüz favorin yok. Beğendiğin modelin kalbine dokun.",
+    plH: "Sipariş planlayıcı", plP: "Etkinlik tarihini gir; neyi ne zaman sipariş edip göndereceğini gösterelim.", plDate: "Etkinlik tarihi", daysLeft: "gün kaldı",
+    plSteps: ["Save the date gönder", "Davetiye siparişini ver", "Davetiyeleri gönder", "Masa kartı & program siparişi", "Kesin katılım (LCV) son günü"],
+    plPast: "geçti", plNote: "Süreler genel öneridir; kendi planına göre değiştirebilirsin.",
+    smH: "Tek tasarım, bütün gün", smP: "Bir modeli seç; save the date, davetiye, program ve masa kartı aynı tasarımda gelsin.", smBtn: "Setlere bak",
+    pc1: "Save the Date", pc2: "Davetiye", pc3: "Program", pc4: "Masa kartı",
+    cH: "Fiyatını hemen hesapla", cSub: "Adet arttıkça birim fiyat düşer. Eklentileri seç, toplamı anında gör.",
+    lModel: "Ürün", lQty: "Adet", lTiers: "Kademeli fiyat · adet başı", lAddons: "Eklentiler",
+    ad_env: "Özel zarf", ad_seal: "Balmumu mühür", ad_label: "İsim baskılı etiket", ad_foilname: "Varak isim baskısı", ad_stand: "Kart standı", ad_ribbon: "Kurdele", ad_vellum: "Vellum kapak", included: "Modelde dahil",
+    minNote: "Bu üründe en az {n} adet.", bigNote: "600’den fazlası için WhatsApp’tan özel fiyat al.",
+    perPiece: "Adet başı", pcs: "adet", pcsOne: "adet", sumAdd: "Eklentiler", sumTotal: "Toplam", saveTxt: "tasarruf ({n} adet fiyatına göre)",
+    ctaPkg: "Sepete ekle", ctaPkgDone: "Sepeti güncelle", ctaSample: "Önce numune iste", sumFine: "Numuneni onaylamadan toplu baskıya geçmeyiz.",
+    uspAria: "Avantajlar", u1: "300gr+ premium kağıt", u1s: "Kalın, dokulu kartlar", u2: "Önce numune (proefdruk)", u2s: "Onayın olmadan baskı yok", u3: "NL · BE · DE teslimat", u3s: "Takipli gönderim", u4: "Ücretsiz tasarım desteği", u4s: "WhatsApp’tan hızlı cevap",
+    faqH: "Sık sorulan sorular",
+    faqs: [
+      { q: "Numune (proefdruk) nasıl çalışır?", a: "Seçtiğin modelden tek bir numune sipariş edersin. Kağıdı, rengi ve baskıyı inceleyip onay verdiğinde toplu baskıya geçeriz." },
+      { q: "En az kaç adet sipariş verebilirim?", a: "Davetiyelerde en az 50, masa kartı ve programlarda en az 20 adet. Adet arttıkça birim fiyat düşer." },
+      { q: "Metni ve yerleşimi kim düzenliyor?", a: "İsimleri, tarihi ve mekânı sen yazarsın; tasarım ekibimiz yerleşimi ücretsiz olarak düzenler." },
+      { q: "Hangi ülkelere gönderiyorsunuz?", a: "Hollanda, Belçika ve Almanya’ya gönderiyoruz." },
+      { q: "Teslimat ne kadar sürer?", a: "Numune onayından sonra [X–Y] iş günü içinde kapında." }
+    ],
+    edH: "Her kutlamanın bir kartı var",
+    ed1h: "Davetiyeyle başlayan hikâye", ed1p: "Düğün, nişan ve kına davetiyeleri misafirlerinin eline ilk ulaşan şey. Varak, asetat, mühürlü ya da sade; tarzına uyanı seç, numunesini evinde gör.",
+    ed2h: "Masada da aynı tasarım", ed2p: "Masa kartları, programlar ve menü kartları davetiyenle aynı tasarımda hazırlanır. Böylece salonda her detay bir bütün olur.",
+    ed3h: "Doğum günü ve kızlar gecesi", ed3p: "İlk yaş gününden 30. yaş partisine, bekarlığa veda gecesine kadar; eğlenceli ve renkli davetiyeler de burada.",
+    ftTag: "Düğün, nişan, kına, doğum günü ve tüm kutlamalar için davetiye ve kartlar. Hollanda, Belçika ve Almanya.",
+    email: "E-posta: [adres]", vat: "Fiyatlara KDV dahildir",
+    cartEmpty: "Sepetin boş. Bir numune ya da paket ekleyerek başla.", sampleLine: "Numune · 1 adet", samplePrice: "[fiyat]", remove: "Kaldır", checkout: "Siparişi tamamla",
+    promoAria: "Hoş geldin indirimi", promoPct: "-10%", promoEy: "Hoş geldin indirimi", promoH: "İlk siparişine %10 indirim",
+    promoP: "Davetiye, masa kartı ve programlarda geçerli. Kodu kopyala ya da hesaplayıcıda hemen uygula.",
+    promoCopy: "Kopyala", promoCopied: "Kopyalandı", promoApply: "Kodu uygula", promoApplied: "✓ İndirim uygulandı",
+    promoFine: "Numunelerde geçerli değildir. Tek kullanımlıktır.", promoPill: "Hoş geldin indirimi", promoLine: "İndirim", toastPromo: "İndirim fiyata eklendi",
+    wa: "WhatsApp ile hızlı destek", mbarCta: "Numune", toastSample: "Numune sepete eklendi", toastPkg: "Paket sepete eklendi", toastFav: "Favorilere eklendi"
+  },
+  nl: {
+    brandA: "[merk", brandB: "]",
+    top1: "Eerst een proefdruk, dan beslissen", top2: "Gratis ontwerphulp", top3: "Levering NL · BE · DE",
+    menu: "Menu", close: "Sluiten", searchPh: "Zoek op model, gelegenheid of stijl…", clear: "Zoekopdracht wissen",
+    favs: "Favorieten", account: "Inloggen", cart: "Winkelmand", navAria: "Categorieën",
+    nav1: "Uitnodigingen", nav2: "Tafel & programma", navSet: "Sets", navPlan: "Planner", navCalc: "Prijs berekenen", navSample: "Proefdruk bestellen",
+    byOcc: "Op gelegenheid", byStyle: "Op stijl", popular: "Populair", help: "Hulp", contact: "Contact",
+    megaH: "Eerst één proefdruk", megaP: "Bekijk papier en druk thuis, en beslis daarna.",
+    megaH2: "Eén ontwerp, de hele dag", megaP2: "Uitnodiging, programma en tafelkaartje in hetzelfde ontwerp.",
+    ql1: "Proefdruk bestellen", slidesAria: "Acties", prev: "Vorige", next: "Volgende", slideN: "Dia",
+    slides: [
+      { ey: "Nieuwe collectie", h: "Kies nu al je trouwkaart", p: "Van goudfolie tot transparant acetaat: in elke stijl, altijd eerst met een proefdruk.", cta: "Trouwkaarten" },
+      { ey: "Eerst voelen", h: "Begin met één proefdruk", p: "Bekijk papier, kleur en druk thuis, en bestel daarna met een gerust hart.", cta: "Proefdruk bestellen" },
+      { ey: "Kına-avond", h: "Rood & gouden kına-uitnodigingen", p: "Traditionele kleuren met een moderne touch voor jullie kına-avond.", cta: "Kına-uitnodigingen" }
+    ],
+    sb1: "Eén ontwerp, de hele set", sb1s: "Save the date, uitnodiging, programma, tafelkaartje", sb1c: "Bekijk de sets",
+    sb2: "Wat bestel je wanneer?", sb2s: "Vul je datum in, je planning staat klaar", sb2c: "Open de planner",
+    occH: "Wat ga je vieren?",
+    cat_wedding: "Bruiloft", cat_engage: "Verloving", cat_kina: "Kına-avond", cat_bday: "Verjaardag", cat_bach: "Vrijgezellenfeest", cat_std: "Save the date", cat_place: "Tafelkaartjes", cat_program: "Programma & menu",
+    r_wed: "Bruiloft & verloving", r_wed_s: "Uitnodigingen en save the date-kaarten",
+    r_kina: "Kına-avond & vrijgezellenfeest", r_kina_s: "Voor de mooiste avonden vóór de grote dag",
+    r_bday: "Verjaardag", r_bday_s: "Van eerste verjaardag tot je 40e",
+    r_tbl: "Tafelkaartjes & programma", r_tbl_s: "In hetzelfde ontwerp als je uitnodiging",
+    seeAll: "Bekijk alles", from: "Per stuk", sample: "Proefdruk", sampled: "✓ In mandje",
+    favAdd: "Toevoegen aan favorieten", favRemove: "Verwijderen uit favorieten",
+    home: "Home", allModels: "Alle modellen", sets: "Sets", favTitle: "Je favorieten", invites: "Alle uitnodigingen", tables: "Tafelkaartjes & programma",
+    searchFor: "Zoeken", results: "modellen", sortLbl: "Sorteren", sortRec: "Aanbevolen", sortAsc: "Prijs: laag naar hoog", sortDesc: "Prijs: hoog naar laag",
+    filterAria: "Filter op gelegenheid", styleAria: "Filter op stijl", all: "Alles", allStyles: "Alle stijlen",
+    st_foil: "Goudfolie", st_acetate: "Acetaat", st_seal: "Met lakzegel", st_minimal: "Minimalistisch",
+    noResH: "Niets gevonden", noRes: "Probeer een ander woord of een andere stijl.", noFavs: "Nog geen favorieten. Tik op het hartje bij een model.",
+    plH: "Bestelplanner", plP: "Vul de datum van je feest in; wij laten zien wat je wanneer bestelt en verstuurt.", plDate: "Datum van je feest", daysLeft: "dagen te gaan",
+    plSteps: ["Save the date versturen", "Uitnodigingen bestellen", "Uitnodigingen versturen", "Tafelkaartjes & programma bestellen", "Laatste dag voor RSVP"],
+    plPast: "voorbij", plNote: "De termijnen zijn een algemeen advies; pas ze gerust aan je eigen planning aan.",
+    smH: "Eén ontwerp, de hele dag", smP: "Kies één model; save the date, uitnodiging, programma en tafelkaartje komen in hetzelfde ontwerp.", smBtn: "Bekijk de sets",
+    pc1: "Save the date", pc2: "Uitnodiging", pc3: "Programma", pc4: "Tafelkaartje",
+    cH: "Bereken direct je prijs", cSub: "Hoe meer stuks, hoe lager de prijs per stuk. Kies extra’s en zie meteen het totaal.",
+    lModel: "Product", lQty: "Aantal", lTiers: "Staffelprijs · per stuk", lAddons: "Extra’s",
+    ad_env: "Luxe envelop", ad_seal: "Lakzegel", ad_label: "Naametiket", ad_foilname: "Naam in goudfolie", ad_stand: "Kaartstandaard", ad_ribbon: "Lint", ad_vellum: "Vellum omslag", included: "Inbegrepen",
+    minNote: "Minimaal {n} stuks voor dit product.", bigNote: "Meer dan 600? Vraag via WhatsApp een prijs op maat.",
+    perPiece: "Per stuk", pcs: "stuks", pcsOne: "stuk", sumAdd: "Extra’s", sumTotal: "Totaal", saveTxt: "voordeel t.o.v. {n} stuks",
+    ctaPkg: "In winkelmand", ctaPkgDone: "Winkelmand bijwerken", ctaSample: "Eerst een proefdruk", sumFine: "We drukken pas na jouw akkoord op de proefdruk.",
+    uspAria: "Voordelen", u1: "Premium papier 300gr+", u1s: "Stevig, met structuur", u2: "Eerst een proefdruk", u2s: "Geen druk zonder jouw akkoord", u3: "Levering NL · BE · DE", u3s: "Met track & trace", u4: "Gratis ontwerphulp", u4s: "Snel antwoord via WhatsApp",
+    faqH: "Veelgestelde vragen",
+    faqs: [
+      { q: "Hoe werkt een proefdruk?", a: "Je bestelt één exemplaar van het gekozen model. Na jouw akkoord op papier, kleur en druk starten we met de rest." },
+      { q: "Wat is het minimale aantal?", a: "Minimaal 50 uitnodigingen, en minimaal 20 tafelkaartjes of programma’s. Hoe meer stuks, hoe lager de prijs per stuk." },
+      { q: "Wie doet de tekst en opmaak?", a: "Jij geeft namen, datum en locatie door; ons ontwerpteam zet de opmaak gratis voor je recht." },
+      { q: "Naar welke landen leveren jullie?", a: "We leveren in Nederland, België en Duitsland." },
+      { q: "Hoe lang duurt de levering?", a: "Binnen [X–Y] werkdagen na jouw akkoord op de proefdruk." }
+    ],
+    edH: "Er is altijd iets te vieren",
+    ed1h: "Het verhaal begint bij de uitnodiging", ed1p: "Trouw-, verlovings- en kına-uitnodigingen zijn het eerste wat je gasten in handen krijgen. Goudfolie, acetaat, lakzegel of strak: kies je stijl en bekijk eerst een proefdruk.",
+    ed2h: "Hetzelfde ontwerp op tafel", ed2p: "Tafelkaartjes, programma’s en menukaarten maken we in hetzelfde ontwerp als je uitnodiging. Zo klopt elk detail in de zaal.",
+    ed3h: "Verjaardagen en meidenavonden", ed3p: "Van eerste verjaardag tot je 30e en het vrijgezellenfeest: ook vrolijke, kleurrijke uitnodigingen vind je hier.",
+    ftTag: "Uitnodigingen en kaarten voor bruiloft, verloving, kına-avond, verjaardag en elk feest. Nederland, België en Duitsland.",
+    email: "E-mail: [adres]", vat: "Prijzen inclusief btw",
+    cartEmpty: "Je winkelmand is leeg. Begin met een proefdruk of een pakket.", sampleLine: "Proefdruk · 1 stuk", samplePrice: "[prijs]", remove: "Verwijderen", checkout: "Bestelling afronden",
+    promoAria: "Welkomstkorting", promoPct: "-10%", promoEy: "Welkomstkorting", promoH: "10% korting op je eerste bestelling",
+    promoP: "Geldig op uitnodigingen, tafelkaartjes en programma’s. Kopieer de code of pas hem direct toe in de prijscalculator.",
+    promoCopy: "Kopieer", promoCopied: "Gekopieerd", promoApply: "Code toepassen", promoApplied: "✓ Korting toegepast",
+    promoFine: "Niet geldig op proefdrukken. Eenmalig te gebruiken.", promoPill: "Welkomstkorting", promoLine: "Korting", toastPromo: "Korting verwerkt in je prijs",
+    wa: "Snelle hulp via WhatsApp", mbarCta: "Proefdruk", toastSample: "Proefdruk toegevoegd", toastPkg: "Pakket toegevoegd", toastFav: "Toegevoegd aan favorieten"
+  }
+};
+
+var VP_TYPES = {
+  invite: { tiers: [{ min: 50, base: 1.60 }, { min: 100, base: 1.30 }, { min: 200, base: 1.15 }, { min: 300, base: 1.05 }, { min: 500, base: 0.95 }], addons: ["env", "seal", "label"], chips: [50, 100, 200, 300, 500] },
+  place: { tiers: [{ min: 20, base: 0.90 }, { min: 50, base: 0.70 }, { min: 100, base: 0.55 }, { min: 200, base: 0.45 }, { min: 300, base: 0.40 }], addons: ["foilname", "stand"], chips: [20, 50, 100, 200, 300] },
+  program: { tiers: [{ min: 20, base: 1.40 }, { min: 50, base: 1.10 }, { min: 100, base: 0.90 }, { min: 200, base: 0.80 }, { min: 300, base: 0.72 }], addons: ["ribbon", "vellum"], chips: [20, 50, 100, 200, 300] }
+};
+var VP_ADDON_PRICE = { env: 0.35, seal: 0.45, label: 0.15, foilname: 0.25, stand: 0.40, ribbon: 0.30, vellum: 0.50 };
+
+var VP_CATS = [
+  { id: "wedding", type: "invite", bg: "bg-sand", k: "kw" },
+  { id: "engage", type: "invite", bg: "bg-rose", k: "ke" },
+  { id: "kina", type: "invite", bg: "bg-henna", k: "kk" },
+  { id: "bday", type: "invite", bg: "bg-sun", k: "kb" },
+  { id: "bach", type: "invite", bg: "bg-lilac", k: "kc" },
+  { id: "std", type: "invite", bg: "bg-sky", k: "ks" },
+  { id: "place", type: "place", bg: "bg-mint", k: "kp" },
+  { id: "program", type: "program", bg: "bg-peach", k: "kr" }
+];
+var VP_ROWS = [
+  { id: "g_wed", cats: ["wedding", "engage", "std"], t: "r_wed" },
+  { id: "g_kina", cats: ["kina", "bach"], t: "r_kina" },
+  { id: "g_bday", cats: ["bday"], t: "r_bday" },
+  { id: "g_tbl", cats: ["place", "program"], t: "r_tbl" }
+];
+var VP_ACCENT = { foil: "#C9952F", acetate: "#3E8A5E", seal: "#C8473B", minimal: "#1E2A44" };
+
+function P(id, name, cat, style, add, bg, sun, set, main, tr, nl) { return { id: id, name: name, cat: cat, style: style, add: add, bg: bg, sun: sun, set: set, main: main, tag: { tr: tr, nl: nl } }; }
+var VP_PRODUCTS = [
+  P("ayla", "Ayla", "wedding", "foil", 0.45, "bg-sand", "#FFB38A", true, "", "Zamansız klasik", "Tijdloos klassiek"),
+  P("lune", "Lune", "wedding", "acetate", 0.70, "bg-mint", "#FFD66B", true, "", "Şeffaf & modern", "Transparant & modern"),
+  P("mina", "Mina", "wedding", "seal", 0.60, "bg-rose", "#FFB38A", false, "", "Mühürlü romantik", "Romantisch met zegel"),
+  P("eda", "Eda", "wedding", "minimal", 0.05, "bg-sky", "#FFD66B", false, "", "Sade ve şık", "Strak en chic"),
+  P("defne", "Defne", "engage", "seal", 0.55, "bg-rose", "#FFB38A", false, "", "Mühürlü zarafet", "Elegant met lakzegel"),
+  P("ela", "Ela", "engage", "foil", 0.40, "bg-lilac", "#FFD66B", false, "", "Pırıltılı nişan", "Sprankelende verloving"),
+  P("sera", "Sera", "std", "minimal", 0.00, "bg-sky", "#FFD66B", true, "", "Tarihi kaydet", "Zet de datum vast"),
+  P("ada", "Ada", "std", "foil", 0.30, "bg-sand", "#FFB38A", false, "", "Varaklı save the date", "Save the date in goud"),
+  P("hira", "Hira", "kina", "foil", 0.50, "bg-henna", "#FFD66B", false, "", "Kırmızı & altın", "Rood & goud"),
+  P("nar", "Nar", "kina", "seal", 0.55, "bg-peach", "#FFD66B", false, "", "Mühürlü kına", "Kına met zegel"),
+  P("bella", "Bella", "bach", "foil", 0.40, "bg-peach", "#FFD66B", false, "", "Kızlar gecesi", "Meidenavond"),
+  P("lila", "Lila", "bach", "acetate", 0.55, "bg-lilac", "#FFB38A", false, "", "Taç & konfeti", "Kroon & confetti"),
+  P("nova", "Nova", "bday", "minimal", 0.10, "bg-sun", "#FFB38A", false, "30", "30. yaş partisi", "Voor je 30e"),
+  P("pia", "Pia", "bday", "acetate", 0.60, "bg-lilac", "#FFD66B", false, "1", "İlk yaş günü", "Eerste verjaardag"),
+  P("zen", "Zen", "bday", "foil", 0.35, "bg-mint", "#FFD66B", false, "40", "40. yaş", "Voor je 40e"),
+  P("ayla-mk", "Ayla", "place", "foil", 0.10, "bg-sand", "#FFB38A", true, "Ayşe", "Ayla setiyle uyumlu", "Past bij de Ayla-set"),
+  P("sera-mk", "Sera", "place", "minimal", 0.00, "bg-sky", "#FFD66B", true, "Mehmet", "Her masaya uyar", "Past op elke tafel"),
+  P("lune-mk", "Lune", "place", "acetate", 0.20, "bg-mint", "#FFD66B", true, "Zeynep", "Lune setiyle uyumlu", "Past bij de Lune-set"),
+  P("ayla-pr", "Ayla", "program", "foil", 0.20, "bg-sand", "#FFB38A", true, "PROGRAM", "Ayla setiyle uyumlu", "Past bij de Ayla-set"),
+  P("lune-mn", "Lune", "program", "acetate", 0.35, "bg-mint", "#FFD66B", true, "MENU", "Menü kartı", "Menukaart")
+];
+
+var VP_PLAN = [
+  { d: -182, c: "#FFD66B" }, { d: -70, c: "#FFAF95" }, { d: -56, c: "#9DBBFF" }, { d: -28, c: "#8FD6A8" }, { d: -21, c: "#C9B8F5" }
+];
+
+/* Taal: alleen Nederlands voorlopig. Zet lang op "tr" om Turks terug te zetten. */
+var VP_DEF = { lang: "nl", filter: "home", style: "all", sort: "rec", q: "", menu: "", mnav: false, slide: 0, cart: false, favs: [], samples: [], pkg: false, qty: 100, model: "ayla", addons: { env: true }, date: "2027-06-12", faq: 0, toast: "", promo: "open", promoApplied: false, copied: false };
+/* Welkomstkorting: code en percentage */
+var VP_PROMO = { code: "WELKOM10", pct: 0.10 };
+
+function vpFmt(n) {
+  var p = (Math.round(n * 100) / 100).toFixed(2).split(".");
+  p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return "€" + p[0] + "," + p[1];
+}
+function vpCat(id) { return VP_CATS.filter(function (c) { return c.id === id; })[0] || VP_CATS[0]; }
+function vpIsTable(cat) { return cat === "place" || cat === "program"; }
+function vpFrom(p) { var ty = VP_TYPES[vpCat(p.cat).type]; return { price: ty.tiers[1].base + p.add, min: ty.tiers[1].min }; }
+
+class Component extends DCLogic {
+  componentDidMount() {
+    var self = this;
+    this._iv = setInterval(function () {
+      var st = Object.assign({}, VP_DEF, self.state || {});
+      if (st.filter === "home" && !st.q) self.setState({ slide: (st.slide + 1) % 3 });
+    }, 7000);
+  }
+  componentWillUnmount() { if (this._tt) clearTimeout(this._tt); if (this._iv) clearInterval(this._iv); }
+  flash() {
+    var self = this;
+    if (this._tt) clearTimeout(this._tt);
+    this._tt = setTimeout(function () { self.setState({ toast: "" }); }, 2400);
+  }
+
+  renderVals() {
+    var self = this;
+    var s = Object.assign({}, VP_DEF, this.state || {});
+    var t = VP_DICT[s.lang] || VP_DICT.tr;
+    var L = s.lang;
+    var loc = L === "tr" ? "tr-TR" : "nl-NL";
+    var favs = s.favs || [], samples = s.samples || [];
+    var prod = VP_PRODUCTS.filter(function (p) { return p.id === s.model; })[0] || VP_PRODUCTS[0];
+    var type = VP_TYPES[vpCat(prod.cat).type];
+    var minQ = type.tiers[0].min;
+    var qty = Math.max(s.qty, minQ);
+    var ti = 0;
+    for (var i = 0; i < type.tiers.length; i++) { if (qty >= type.tiers[i].min) ti = i; }
+    var unitBase = type.tiers[ti].base + prod.add;
+
+    function catLabel(id) { return t["cat_" + id]; }
+    function styleLabel(k) { return t["st_" + k]; }
+    function go(f, st) {
+      return function () {
+        self.setState({ filter: f, style: st || "all", q: "", menu: "", mnav: false });
+        setTimeout(function () { var el = document.getElementById(f === "home" ? "top" : "urunler"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+      };
+    }
+    function addSample(id) {
+      self.setState(function (st) { var arr = (st.samples || []).slice(); if (arr.indexOf(id) < 0) arr.push(id); return { samples: arr, toast: t.toastSample, menu: "", mnav: false }; });
+      self.flash();
+    }
+    function matchF(p, f) {
+      if (f === "home" || f === "all") return true;
+      if (f === "set") return p.set;
+      if (f === "favs") return favs.indexOf(p.id) >= 0;
+      if (f === "invites") return !vpIsTable(p.cat);
+      if (f === "tables") return vpIsTable(p.cat);
+      var row = VP_ROWS.filter(function (r) { return r.id === f; })[0];
+      if (row) return row.cats.indexOf(p.cat) >= 0;
+      return p.cat === f;
+    }
+    var q = (s.q || "").trim().toLocaleLowerCase(loc);
+    function matchQ(p) {
+      if (!q) return true;
+      var hay = [p.name, catLabel(p.cat), styleLabel(p.style), p.tag[L] || p.tag.tr].join(" ").toLocaleLowerCase(loc);
+      return q.split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
+    }
+    function card(p) {
+      var c = vpCat(p.cat), fp = vpFrom(p);
+      var isFav = favs.indexOf(p.id) >= 0, sampled = samples.indexOf(p.id) >= 0;
+      var o = {
+        id: p.id, name: p.name, main: p.main, tag: p.tag[L] || p.tag.tr,
+        sub: catLabel(p.cat) + " · " + styleLabel(p.style),
+        aria: p.name + ", " + catLabel(p.cat),
+        price: vpFmt(fp.price), priceN: fp.price,
+        artCls: "pc-art " + p.bg, sun: p.sun, accent: VP_ACCENT[p.style], op: p.style === "acetate" ? 0.55 : 1,
+        isFav: isFav, favCls: isFav ? "fav on" : "fav", favFill: isFav ? "currentColor" : "none", favAria: isFav ? t.favRemove : t.favAdd,
+        toggleFav: function () {
+          self.setState(function (st) { var arr = (st.favs || []).slice(); var ix = arr.indexOf(p.id); if (ix >= 0) arr.splice(ix, 1); else arr.push(p.id); return { favs: arr, toast: ix >= 0 ? (st.toast || "") : t.toastFav }; });
+          if (!isFav) self.flash();
+        },
+        smpCls: sampled ? "smp on" : "smp", sampleLabel: sampled ? t.sampled : t.sample,
+        customize: function () { self.setState({ model: p.id }); },
+        sample: function () { addSample(p.id); },
+        kw: false, ke: false, kk: false, kb: false, kc: false, ks: false, kp: false, kr: false
+      };
+      o[c.k] = true;
+      return o;
+    }
+
+    var homeView = s.filter === "home" && !q;
+    var list = VP_PRODUCTS.filter(function (p) { return matchF(p, s.filter) && matchQ(p) && (s.style === "all" || p.style === s.style); }).map(card);
+    if (s.sort === "asc") list.sort(function (a, b) { return a.priceN - b.priceN; });
+    if (s.sort === "desc") list.sort(function (a, b) { return b.priceN - a.priceN; });
+
+    var fl = s.filter;
+    var resTitle = q ? t.searchFor + ": “" + s.q.trim() + "”" :
+      fl === "all" || fl === "home" ? t.allModels : fl === "set" ? t.sets : fl === "favs" ? t.favTitle : fl === "invites" ? t.invites : fl === "tables" ? t.tables :
+      (VP_ROWS.filter(function (r) { return r.id === fl; })[0] ? t[VP_ROWS.filter(function (r) { return r.id === fl; })[0].t] : catLabel(fl));
+
+    var rows = VP_ROWS.map(function (r) {
+      var items = VP_PRODUCTS.filter(function (p) { return r.cats.indexOf(p.cat) >= 0; }).map(card);
+      function scroll(dir) { return function () { var el = document.getElementById("row-" + r.id); if (el) el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" }); }; }
+      return { id: "row-" + r.id, title: t[r.t], sub: t[r.t + "_s"], items: items, count: items.length, all: go(r.id), left: scroll(-1), right: scroll(1) };
+    });
+
+    var occ = VP_CATS.map(function (c) {
+      var o = { label: catLabel(c.id), bg: "oc-i " + c.bg, pick: go(c.id), kw: false, ke: false, kk: false, kb: false, kc: false, ks: false, kp: false, kr: false };
+      o[c.k] = true; return o;
+    });
+    var invCats = VP_CATS.filter(function (c) { return !vpIsTable(c.id); });
+    var tblCats = VP_CATS.filter(function (c) { return vpIsTable(c.id); });
+    var inviteLinks = invCats.map(function (c) { return { label: catLabel(c.id), pick: go(c.id) }; });
+    var tableLinks = tblCats.map(function (c) { return { label: catLabel(c.id), pick: go(c.id) }; });
+    var styleKeys = ["foil", "acetate", "seal", "minimal"];
+    var styleLinks = styleKeys.map(function (k) { return { label: styleLabel(k), pick: go("all", k) }; });
+    var quick = [{ label: catLabel("kina"), pick: go("kina") }, { label: catLabel("wedding"), pick: go("wedding") }, { label: t.sets, pick: go("set") }, { label: catLabel("place"), pick: go("place") }, { label: catLabel("bday"), pick: go("bday") }, { label: t.allModels, pick: go("all") }];
+
+    var pills = ["all"].concat(VP_CATS.map(function (c) { return c.id; })).map(function (k) {
+      var on = s.filter === k || (k === "all" && (s.filter === "home"));
+      return { label: k === "all" ? t.all : catLabel(k), on: on, cls: on ? "fp on" : "fp", pick: function () { self.setState({ filter: k }); } };
+    });
+    var spills = ["all"].concat(styleKeys).map(function (k) {
+      var on = s.style === k;
+      return { label: k === "all" ? t.allStyles : styleLabel(k), on: on, cls: on ? "sp on" : "sp", pick: function () { self.setState({ style: k, filter: s.filter === "home" ? "all" : s.filter }); } };
+    });
+
+    var sl = t.slides[s.slide];
+    var slideGo = [go("wedding"), function () { addSample(prod.id); }, go("kina")][s.slide];
+    var slideBg = ["slide sl-sky", "slide sl-peach", "slide sl-henna"][s.slide];
+
+    var addonUnit = 0;
+    var addons = type.addons.map(function (id) {
+      var included = id === "seal" && prod.style === "seal";
+      var on = included || !!(s.addons || {})[id];
+      if (on && !included) addonUnit += VP_ADDON_PRICE[id];
+      return { label: t["ad_" + id], priceLabel: included ? t.included : "+" + vpFmt(VP_ADDON_PRICE[id]) + " / " + t.pcsOne, on: on, included: included, cls: on ? "ad on" : "ad",
+        toggle: function () { if (included) return; self.setState(function (st) { var cur = Object.assign({}, st.addons || VP_DEF.addons); cur[id] = !cur[id]; return { addons: cur }; }); } };
+    });
+    var unit = unitBase + addonUnit;
+    var gross = unit * qty;
+    var discount = s.promoApplied ? gross * VP_PROMO.pct : 0;
+    var savings = (type.tiers[0].base - type.tiers[ti].base) * qty;
+    var pct = ((qty - minQ) / (600 - minQ) * 100).toFixed(1) + "%";
+    var chips = type.chips.map(function (n, idx) { var last = idx === type.chips.length - 1; return { label: last ? n + "+" : String(n), on: qty === n, cls: qty === n ? "qc on" : "qc", pick: function () { self.setState({ qty: n }); } }; });
+    var tiers = type.tiers.map(function (r, i) { return { label: r.min + "+", price: vpFmt(r.base + prod.add), cls: i === ti ? "tier on" : "tier" }; });
+
+    var today = new Date(); today.setHours(12, 0, 0, 0);
+    var ev = s.date ? new Date(s.date + "T12:00:00") : null;
+    var validDate = ev && !isNaN(ev.getTime());
+    var plan = VP_PLAN.map(function (x, i) {
+      if (!validDate) return { label: t.plSteps[i], when: "—", cls: "tli", color: x.c };
+      var d = new Date(ev.getTime() + x.d * 86400000);
+      var past = d < today;
+      return { label: t.plSteps[i], when: past ? t.plPast : d.toLocaleDateString(loc, { day: "numeric", month: "long", year: "numeric" }), cls: past ? "tli past" : "tli", color: x.c };
+    });
+    var daysLeft = validDate ? Math.round((ev - today) / 86400000) : 0;
+
+    var faqs = t.faqs.map(function (f, i) { var open = s.faq === i; return { q: f.q, a: f.a, open: open, cls: open ? "fq open" : "fq", toggle: function () { self.setState({ faq: open ? -1 : i }); } }; });
+
+    var cartSamples = samples.map(function (id) {
+      var p = VP_PRODUCTS.filter(function (x) { return x.id === id; })[0];
+      return { name: p.name + " · " + catLabel(p.cat), bg: "ci-i " + p.bg, remove: function () { self.setState(function (st) { return { samples: (st.samples || []).filter(function (x) { return x !== id; }) }; }); } };
+    });
+    var cartCount = samples.length + (s.pkg ? 1 : 0);
+
+    return {
+      t: t, isTr: L === "tr", isNl: L === "nl", langTrCls: L === "tr" ? "on" : "", langNlCls: L === "nl" ? "on" : "",
+      setTr: function () { self.setState({ lang: "tr" }); }, setNl: function () { self.setState({ lang: "nl" }); },
+      q: s.q, hasQ: !!s.q,
+      onSearch: function (e) { self.setState({ q: e.target.value, menu: "" }); },
+      clearSearch: function () { self.setState({ q: "" }); },
+      favCount: favs.length, hasFavs: favs.length > 0, favAria: t.favs + " (" + favs.length + ")",
+      showFavs: go("favs"),
+      cartCount: cartCount, hasCart: cartCount > 0, cartAria: t.cart + " (" + cartCount + ")",
+      cartOpen: s.cart, openCart: function () { self.setState({ cart: true, menu: "" }); }, closeCart: function () { self.setState({ cart: false }); },
+      cartEmpty: cartCount === 0, hasPkg: s.pkg, cartSamples: cartSamples, removePkg: function () { self.setState({ pkg: false }); },
+      mnavOpen: s.mnav, openMnav: function () { self.setState({ mnav: true }); }, closeMnav: function () { self.setState({ mnav: false }); },
+      m1Open: s.menu === "inv", m2Open: s.menu === "tbl",
+      m1Cls: s.menu === "inv" ? "cn on" : "cn", m2Cls: s.menu === "tbl" ? "cn on" : "cn",
+      openM1: function () { self.setState({ menu: "inv" }); }, openM2: function () { self.setState({ menu: "tbl" }); },
+      toggleM1: function () { self.setState({ menu: s.menu === "inv" ? "" : "inv" }); }, toggleM2: function () { self.setState({ menu: s.menu === "tbl" ? "" : "tbl" }); },
+      closeMenu: function () { if (s.menu) self.setState({ menu: "" }); },
+      goHome: go("home"), showAll: go("all"), showSet: go("set"), showInvites: go("invites"), showTables: go("tables"), showBday: go("bday"),
+      inviteLinks: inviteLinks, tableLinks: tableLinks, styleLinks: styleLinks, inviteLinksM: inviteLinks, tableLinksM: tableLinks, quick: quick,
+
+      homeView: homeView, resultsView: !homeView,
+      sl: { ey: sl.ey, h: sl.h, p: sl.p, cta: sl.cta, go: slideGo }, slideCls: slideBg,
+      sl0: s.slide === 0, sl1: s.slide === 1, sl2: s.slide === 2,
+      prevSlide: function () { self.setState({ slide: (s.slide + 2) % 3 }); }, nextSlide: function () { self.setState({ slide: (s.slide + 1) % 3 }); },
+      dots: [0, 1, 2].map(function (i) { return { label: t.slideN + " " + (i + 1), on: s.slide === i, cls: s.slide === i ? "dot on" : "dot", pick: function () { self.setState({ slide: i }); } }; }),
+      occ: occ, rows: rows,
+
+      resTitle: resTitle, resCount: list.length + " " + t.results, products: list, noResults: list.length === 0,
+      noResText: s.filter === "favs" && !q ? t.noFavs : t.noRes,
+      pills: pills, spills: spills, sort: s.sort,
+      sortOpts: [{ v: "rec", label: t.sortRec }, { v: "asc", label: t.sortAsc }, { v: "desc", label: t.sortDesc }],
+      onSort: function (e) { self.setState({ sort: e.target.value }); },
+
+      date: s.date, onDate: function (e) { self.setState({ date: e.target.value }); },
+      plan: plan, hasDays: validDate && daysLeft > 0, daysLeft: daysLeft,
+
+      model: prod.id,
+      modelOptions: VP_PRODUCTS.map(function (p) { return { id: p.id, label: p.name + " — " + catLabel(p.cat) + " · " + styleLabel(p.style) }; }),
+      onModel: function (e) { self.setState({ model: e.target.value }); },
+      qty: qty, minQ: minQ, minNote: t.minNote.replace("{n}", minQ),
+      onQty: function (e) { self.setState({ qty: parseInt(e.target.value, 10) || minQ }); },
+      rangeBg: "linear-gradient(to right, #2F5BD3 " + pct + ", #E3E8F0 " + pct + ")",
+      chips: chips, tiers: tiers, addons: addons,
+      prodName: prod.name, prodCatLabel: catLabel(prod.cat),
+      sumSub: catLabel(prod.cat) + " · " + styleLabel(prod.style) + " · " + qty + " " + t.pcs,
+      unitPrice: vpFmt(unit), unitBasePrice: vpFmt(unitBase), addonUnitPrice: vpFmt(addonUnit),
+      invTotal: vpFmt(unitBase * qty), addTotal: vpFmt(addonUnit * qty), total: vpFmt(gross - discount),
+      promoOpen: s.promo === "open", promoMin: s.promo === "min", promoCode: VP_PROMO.code, promoApplied: s.promoApplied, discount: vpFmt(discount),
+      promoClose: function () { self.setState({ promo: "min" }); },
+      promoOpenFn: function () { self.setState({ promo: "open" }); },
+      promoCopyLabel: s.copied ? t.promoCopied : t.promoCopy,
+      promoCopy: function () {
+        try { if (navigator.clipboard) navigator.clipboard.writeText(VP_PROMO.code); } catch (e) {}
+        self.setState({ copied: true });
+      },
+      promoApplyLabel: s.promoApplied ? t.promoApplied : t.promoApply,
+      promoApply: function () {
+        self.setState({ promoApplied: true, promo: "min", toast: t.toastPromo });
+        self.flash();
+        setTimeout(function () { var el = document.getElementById("hesapla"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+      },
+      hasSave: savings > 0, saving: vpFmt(savings), saveTxt: t.saveTxt.replace("{n}", minQ),
+      pkgLabel: s.pkg ? t.ctaPkgDone : t.ctaPkg,
+      addPkg: function () { self.setState({ pkg: true, toast: t.toastPkg }); self.flash(); },
+      sampleCalc: function () { addSample(prod.id); },
+
+      faqs: faqs,
+      mbarLine: qty + " " + t.pcs + " · " + prod.name + " · " + catLabel(prod.cat),
+      toast: s.toast, hasToast: !!s.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

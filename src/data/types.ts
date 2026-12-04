@@ -1,0 +1,59 @@
+export type CategoryId =
+  | "wedding"
+  | "engage"
+  | "kina"
+  | "bday"
+  | "bach"
+  | "std"
+  | "place"
+  | "program";
+
+export type PriceTypeId = "invite" | "place" | "program";
+
+export type StyleId = "foil" | "acetate" | "seal" | "minimal";
+
+export type AddonId = "env" | "seal" | "label" | "foilname" | "stand" | "ribbon" | "vellum";
+
+export type Pastel = "sand" | "mint" | "rose" | "henna" | "sky" | "sun" | "lilac" | "peach";
+
+export type RowId = "g_wed" | "g_kina" | "g_bday" | "g_tbl";
+
+/** Prijsstaffel: vanaf `min` stuks geldt `base` (in cent) per stuk. */
+export interface Tier {
+  min: number;
+  base: number;
+}
+
+export interface PriceType {
+  tiers: readonly Tier[];
+  addons: readonly AddonId[];
+  /** Snelkeuze-aantallen in de calculator. */
+  chips: readonly number[];
+}
+
+export interface Category {
+  id: CategoryId;
+  type: PriceTypeId;
+  pastel: Pastel;
+}
+
+export interface Row {
+  id: RowId;
+  cats: readonly CategoryId[];
+}
+
+export interface Product {
+  id: string;
+  name: string;
+  cat: CategoryId;
+  style: StyleId;
+  /** Meerprijs van het model bovenop de staffelprijs, in cent per stuk. */
+  add: number;
+  pastel: Pastel;
+  /** Kleur van de "zon" in de illustratie. */
+  sun: string;
+  /** Hoort bij een set (save the date + uitnodiging + programma + tafelkaartje). */
+  set: boolean;
+  /** Tekst in de illustratie (leeftijd, naam, PROGRAM/MENU). */
+  main: string;
+}

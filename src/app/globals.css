@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens, overgenomen uit ontwerp-referentie.dc.html (zie CLAUDE.md §2).
+ * Gebruik: bg-navy, text-price, bg-pastel-sand, rounded-btn, font-display, …
+ */
+@theme {
+  --font-sans: var(--font-nunito), system-ui, sans-serif;
+  --font-display: var(--font-fredoka), sans-serif;
+
+  --color-navy: #1e2a44;
+  --color-navy-deep: #0f1729;
+  --color-blue: #2f5bd3;
+  --color-blue-hover: #2449b5;
+  --color-blue-ink: #2447a8;
+  --color-blue-tint: #eef3ff;
+  --color-orange: #e5532f;
+  --color-orange-ink: #8f2f16;
+  --color-orange-tint: #fff4ee;
+  --color-price: #d23f22;
+  --color-muted: #5b6478;
+  --color-body2: #3d4862;
+  --color-placeholder: #7a8398;
+  --color-line: #e3e8f0;
+  --color-line-soft: #edf1f7;
+  --color-soft: #f1f5fb;
+  --color-soft2: #f4f7fc;
+  --color-soft-hover: #e4ebf6;
+  --color-field: #f7f9fc;
+  --color-green-ink: #1e6b3a;
+  --color-check: #8fe0b0;
+  --color-footer-text: #c9d1e0;
+  --color-whatsapp: #1f7a4d;
+  --color-whatsapp-hover: #196640;
+
+  --color-pastel-sand: #f7ebda;
+  --color-pastel-mint: #ddf3e6;
+  --color-pastel-rose: #fbe1ea;
+  --color-pastel-henna: #f9d8ce;
+  --color-pastel-sky: #dcebff;
+  --color-pastel-sky-hero: #eaf2ff;
+  --color-pastel-sun: #fff0c4;
+  --color-pastel-lilac: #ece6fb;
+  --color-pastel-peach: #ffe3d6;
+  --color-pastel-peach-hero: #ffe6dc;
+  --color-pastel-henna-hero: #fbdcd3;
+
+  /* Lettergroottes zonder eigen regelhoogte: het ontwerp gebruikt overal `normal`. */
+  --text-xs--line-height: normal;
+  --text-sm--line-height: normal;
+  --text-base--line-height: normal;
+  --text-lg--line-height: normal;
+  --text-xl--line-height: normal;
+  --text-2xl--line-height: normal;
+
+  --radius-btn: 16px;
+  --radius-card: 20px;
+  --radius-panel: 26px;
+  --radius-panel-lg: 30px;
+  --radius-hero: 32px;
+  --radius-calc: 36px;
+
+  --shadow-header: 0 1px 0 #edf1f7;
+  --shadow-mega: 0 24px 40px -20px rgba(30, 42, 68, 0.3);
+  --shadow-card-hover: 0 18px 30px -20px rgba(30, 42, 68, 0.5);
+  --shadow-btn-blue: 0 12px 22px -12px rgba(47, 91, 211, 0.9);
+  --shadow-float: 0 6px 16px -8px rgba(30, 42, 68, 0.4);
+  --shadow-drawer: 0 0 40px rgba(0, 0, 0, 0.25);
+  --shadow-promo: 0 24px 50px -18px rgba(30, 42, 68, 0.5);
+  --shadow-promo-pill: 0 14px 28px -12px rgba(229, 83, 47, 0.8);
+  --shadow-wa: 0 16px 30px -12px rgba(0, 0, 0, 0.4);
+  --shadow-toast: 0 16px 30px -14px rgba(0, 0, 0, 0.5);
+  --shadow-mbar: 0 14px 36px -10px rgba(30, 42, 68, 0.45);
+
+  --animate-pop-in: pop-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  --animate-pop-in-fast: pop-in 0.4s ease;
+
+  @keyframes pop-in {
+    from {
+      transform: translateY(24px) scale(0.95);
+      opacity: 0;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Container uit het ontwerp: max 1240px, 24px padding. */
+@utility wrap {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Het ontwerp gebruikt de standaard regelhoogte (normal), niet Tailwinds 1.5. */
+    line-height: normal;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  body {
+    margin: 0;
+    background: #fff;
+    color: var(--color-navy);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Ankerdoelen niet onder de sticky header laten verdwijnen. */
+  [id] {
+    scroll-margin-top: 140px;
+  }
+  @media (max-width: 960px) {
+    [id] {
+      scroll-margin-top: 136px;
+    }
+  }
+  button {
+    cursor: pointer;
+  }
+  input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+  }
+}
+
+@layer components {
+  /* Knoppen (.btn in het ontwerp) */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: var(--radius-btn);
+    border: 0;
+    font: 600 17px/1 var(--font-display);
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      transform 0.15s ease,
+      background 0.15s ease,
+      box-shadow 0.15s ease,
+      border-color 0.15s ease;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-blue {
+    background: var(--color-blue);
+    color: #fff;
+  }
+  .btn-blue:hover {
+    background: var(--color-blue-hover);
+    color: #fff;
+    box-shadow: var(--shadow-btn-blue);
+  }
+  .btn-navy {
+    background: var(--color-navy);
+    color: #fff;
+  }
+  .btn-navy:hover {
+    background: var(--color-navy-deep);
+    color: #fff;
+  }
+  .btn-outline {
+    background: #fff;
+    color: var(--color-navy);
+    border: 2px solid var(--color-line);
+  }
+  .btn-outline:hover {
+    border-color: var(--color-navy);
+  }
+
+  /* Schuifregelaar van de calculator */
+  .range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    margin: 0;
+  }
+  .range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid var(--color-blue);
+    box-shadow: 0 4px 10px -4px rgba(30, 42, 68, 0.5);
+  }
+  .range::-moz-range-thumb {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid var(--color-blue);
+  }
+  .range:focus-visible {
+    outline: 3px solid var(--color-blue);
+    outline-offset: 6px;
+  }
+}

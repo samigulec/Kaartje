@@ -1,0 +1,38 @@
+"use client";
+
+import { ShoppingBag } from "lucide-react";
+import { t } from "@/i18n";
+import { requestCurrentSample } from "@/lib/actions";
+import { formatPrice } from "@/lib/format";
+import { useCalculatorQuote } from "@/lib/hooks";
+import { selectCartCount, useCart } from "@/store/cart";
+import { useUi } from "@/store/ui";
+
+/** Vaste balk onderaan (alleen ≤ 720px): totaalprijs, winkelmand, proefdruk. */
+export function MobileBar() {
+  const { product, quote } = useCalculatorQuote();
+  const cartCount = useCart(selectCartCount);
+  const setCartOpen = useUi((s) => s.setCartOpen);
+
+  return (
+    <div className="hidden max-[720px]:fixed max-[720px]:right-2.5 max-[720px]:bottom-2.5 max-[720px]:left-2.5 max-[720px]:z-[27] max-[720px]:flex max-[720px]:items-center max-[720px]:gap-2.5 max-[720px]:rounded-[22px] max-[720px]:bg-white max-[720px]:py-2.5 max-[720px]:pr-2.5 max-[720px]:pl-4 max-[720px]:shadow-mbar">
+      <div className="min-w-0 flex-1">
+        <small className="block truncate text-xs font-bold text-muted">
+          {quote.qty} {t.pcs} · {product.name} · {t.categories[product.cat]}
+        </small>
+        <b className="font-display text-[21px] font-bold text-price">{formatPrice(quote.total)}</b>
+      </div>
+      <button
+        type="button"
+        aria-label={`${t.cart} (${cartCount})`}
+        onClick={() => setCartOpen(true)}
+        className="btn btn-outline min-h-12 rounded-[14px] px-[18px]"
+      >
+        <ShoppingBag size={18} strokeWidth={2.2} aria-hidden="true" />
+      </button>
+      <button type="button" onClick={requestCurrentSample} className="btn btn-blue min-h-12 rounded-[14px] px-[18px]">
+        {t.mbarCta}
+      </button>
+    </div>
+  );
+}
