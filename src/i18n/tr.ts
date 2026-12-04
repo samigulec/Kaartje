@@ -94,6 +94,7 @@ export const tr: Dictionary = {
   invites: "Tüm davetiyeler",
   tables: "Masa kartı & program",
   searchFor: "Arama",
+  resultOne: "model",
   results: "model",
   sortLbl: "Sırala",
   sortRec: "Önerilen",

@@ -80,7 +80,7 @@ export function SearchBar() {
           // Mobiel: "Zoek" op het toetsenbord sluit het toetsenbord; de resultaten staan er al.
           if (e.key === "Enter") e.currentTarget.blur();
         }}
-        className="min-h-12 w-full rounded-btn border-2 border-line bg-field pr-12 pl-[46px] text-[15px] font-bold text-navy outline-none transition-[border-color,background] duration-150 placeholder:text-placeholder focus:border-blue focus:bg-white"
+        className={`min-h-12 w-full rounded-btn border-2 border-line bg-field pl-[46px] text-[15px] font-bold text-navy outline-none transition-[border-color,background] duration-150 placeholder:text-placeholder focus:border-blue focus:bg-white ${query ? "pr-12" : "pr-4"}`}
       />
       {query && (
         <button

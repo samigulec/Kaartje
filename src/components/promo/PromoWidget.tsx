@@ -1,10 +1,12 @@
 "use client";
 
 import { Copy, X } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { PROMO } from "@/data/promo";
 import { t } from "@/i18n";
 import { applyPromo } from "@/lib/actions";
+import { SECTION } from "@/lib/scroll";
 import { useUi } from "@/store/ui";
 
 /**
@@ -12,6 +14,7 @@ import { useUi } from "@/store/ui";
  * Pas zichtbaar na het inladen van de opgeslagen status, zodat terugkerende bezoekers hem niet even open zien.
  */
 export function PromoWidget() {
+  const router = useRouter();
   const hydrated = useUi((s) => s.hydrated);
   const promo = useUi((s) => s.promo);
   const promoApplied = useUi((s) => s.promoApplied);
@@ -42,6 +45,13 @@ export function PromoWidget() {
       // Klembord niet beschikbaar: de code staat zichtbaar in beeld.
     }
     setCopied(true);
+  };
+
+  const onApply = () => {
+    applyPromo();
+    if (!document.getElementById(SECTION.calculator)) {
+      router.push(`/#${SECTION.calculator}`);
+    }
   };
 
   return (
@@ -79,7 +89,7 @@ export function PromoWidget() {
             {copied ? t.promoCopied : t.promoCopy}
           </button>
         </div>
-        <button type="button" className="btn btn-blue min-h-[46px] w-full text-base" onClick={applyPromo}>
+        <button type="button" className="btn btn-blue min-h-[46px] w-full text-base" onClick={onApply}>
           {promoApplied ? t.promoApplied : t.promoApply}
         </button>
         <p className="mt-2 mb-0 text-center text-[11px] leading-[1.4] font-semibold text-muted">{t.promoFine}</p>

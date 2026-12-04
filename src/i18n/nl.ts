@@ -93,6 +93,7 @@ export const nl = {
   invites: "Alle uitnodigingen",
   tables: "Tafelkaartjes & programma",
   searchFor: "Zoeken",
+  resultOne: "model",
   results: "modellen",
   sortLbl: "Sorteren",
   sortRec: "Aanbevolen",

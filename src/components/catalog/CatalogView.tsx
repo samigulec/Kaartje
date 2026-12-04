@@ -84,7 +84,7 @@ export function CatalogView({
           <div>
             <SectionTitle as="h1">{title}</SectionTitle>
             <SectionSub>
-              {pending ? " " : `${products.length} ${t.results}`}
+              {pending ? "\u00a0" : `${products.length} ${products.length === 1 ? t.resultOne : t.results}`}
             </SectionSub>
           </div>
           <div className="relative">
