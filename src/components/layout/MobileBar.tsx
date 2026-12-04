@@ -26,9 +26,14 @@ export function MobileBar() {
         type="button"
         aria-label={`${t.cart} (${cartCount})`}
         onClick={() => setCartOpen(true)}
-        className="btn btn-outline min-h-12 rounded-[14px] px-[18px]"
+        className="btn btn-outline relative min-h-12 rounded-[14px] px-[18px]"
       >
         <ShoppingBag size={18} strokeWidth={2.2} aria-hidden="true" />
+        {cartCount > 0 && (
+          <span className="absolute -top-1.5 -right-1.5 h-[18px] min-w-[18px] rounded-full bg-orange px-[5px] text-center font-sans text-[11px] leading-[18px] font-extrabold text-white">
+            {cartCount}
+          </span>
+        )}
       </button>
       <button type="button" onClick={requestCurrentSample} className="btn btn-blue min-h-12 rounded-[14px] px-[18px]">
         {t.mbarCta}

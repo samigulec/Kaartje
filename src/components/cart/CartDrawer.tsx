@@ -6,7 +6,9 @@ import { Drawer } from "@/components/ui/Drawer";
 import { PASTEL_BG } from "@/data/categories";
 import { SAMPLE_PRICE } from "@/data/pricing";
 import { getProduct } from "@/data/products";
+import { PROMO } from "@/data/promo";
 import { t } from "@/i18n";
+import { notifyCheckoutSoon } from "@/lib/actions";
 import { formatPrice } from "@/lib/format";
 import { calculateQuote } from "@/lib/price";
 import { useCart } from "@/store/cart";
@@ -51,7 +53,7 @@ export function CartDrawer() {
       title={t.cart}
       footer={
         // TODO (stap 5): naar /winkelmand en checkout.
-        <button type="button" className="btn btn-blue w-full">
+        <button type="button" disabled={empty} onClick={notifyCheckoutSoon} className="btn btn-blue w-full">
           {t.checkout}
         </button>
       }
@@ -64,9 +66,14 @@ export function CartDrawer() {
             <b className="block text-[15px]">
               {pkgView.product.name} · {t.categories[pkgView.product.cat]}
             </b>
-            <span className="text-[13px] font-semibold text-muted">
+            <span className="block text-[13px] font-semibold text-muted">
               {pkgView.quote.qty} {t.pcs} · {formatPrice(pkgView.quote.unit)} / {t.pcsOne}
             </span>
+            {promoApplied && pkgView.quote.discount > 0 && (
+              <span className="mt-0.5 block text-xs font-extrabold text-green-ink">
+                {PROMO.code} (−{formatPrice(pkgView.quote.discount)})
+              </span>
+            )}
           </div>
           <span className="font-display text-[17px] font-bold whitespace-nowrap">{formatPrice(pkgView.quote.total)}</span>
           <RemoveButton onClick={removePackage} />

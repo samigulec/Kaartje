@@ -139,6 +139,7 @@ export function CategoryNav() {
   const setMegaMenu = useUi((s) => s.setMegaMenu);
   const navRef = useRef<HTMLElement>(null);
   const triggers = useRef<Record<MegaMenuId, HTMLButtonElement | null>>({ inv: null, tbl: null });
+  const hoverOpenedAt = useRef<{ id: MegaMenuId; ts: number } | null>(null);
 
   useEffect(() => {
     if (!megaMenu) return;
@@ -171,8 +172,19 @@ export function CategoryNav() {
         type="button"
         aria-expanded={open}
         aria-controls={`mega-${id}`}
-        onMouseEnter={() => setMegaMenu(id)}
-        onClick={() => setMegaMenu(open ? null : id)}
+        onMouseEnter={() => {
+          if (megaMenu !== id) hoverOpenedAt.current = { id, ts: Date.now() };
+          setMegaMenu(id);
+        }}
+        onClick={() => {
+          const recentHover =
+            hoverOpenedAt.current?.id === id && Date.now() - hoverOpenedAt.current.ts < 400;
+          if (open && recentHover) {
+            hoverOpenedAt.current = null;
+            return;
+          }
+          setMegaMenu(open ? null : id);
+        }}
         className={`${navItem} ${open ? "border-blue text-blue" : ""}`}
       >
         {label}
@@ -182,7 +194,14 @@ export function CategoryNav() {
   };
 
   return (
-    <nav ref={navRef} aria-label={t.navAria} className="relative border-t border-line-soft max-[960px]:hidden">
+    <nav
+      ref={navRef}
+      aria-label={t.navAria}
+      onBlur={(e) => {
+        if (megaMenu && !e.currentTarget.contains(e.relatedTarget as Node)) setMegaMenu(null);
+      }}
+      className="relative border-t border-line-soft max-[960px]:hidden"
+    >
       <div className="wrap flex min-h-[52px] items-stretch gap-1">
         {trigger("inv", t.nav1)}
         {trigger("tbl", t.nav2)}

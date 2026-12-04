@@ -79,7 +79,7 @@ function Scene({ kind, accent, opacity, main }: { kind: CategoryId; accent: stri
         <>
           <g transform="rotate(4 160 104)">
             <rect x="112" y="40" width="96" height="124" rx="8" fill="#fff" fillOpacity={opacity} stroke={NAVY} strokeWidth="3" />
-            <text x="160" y="118" textAnchor="middle" fontFamily="Fredoka, sans-serif" fontWeight="700" fontSize="58" fill={accent}>
+            <text x="160" y="118" textAnchor="middle" fontFamily="var(--font-fredoka), sans-serif" fontWeight="700" fontSize="58" fill={accent}>
               {main}
             </text>
             <Lines items={[[136, 134, 48]]} />
@@ -122,7 +122,7 @@ function Scene({ kind, accent, opacity, main }: { kind: CategoryId; accent: stri
         <>
           <path d="M92 160 108 96h104l16 64Z" fill="#fff" fillOpacity={opacity} stroke={NAVY} strokeWidth="3" strokeLinejoin="round" />
           <path d="M108 96 118 70h84l10 26" fill="#F4EFE6" stroke={NAVY} strokeWidth="3" strokeLinejoin="round" />
-          <text x="160" y="140" textAnchor="middle" fontFamily="Fredoka, sans-serif" fontWeight="600" fontSize="26" fill={accent}>
+          <text x="160" y="140" textAnchor="middle" fontFamily="var(--font-fredoka), sans-serif" fontWeight="600" fontSize="26" fill={accent}>
             {main}
           </text>
         </>
@@ -132,7 +132,15 @@ function Scene({ kind, accent, opacity, main }: { kind: CategoryId; accent: stri
         <>
           <g transform="rotate(3 160 104)">
             <rect x="128" y="24" width="64" height="152" rx="8" fill="#fff" fillOpacity={opacity} stroke={NAVY} strokeWidth="3" />
-            <text x="160" y="66" textAnchor="middle" fontFamily="Fredoka, sans-serif" fontWeight="600" fontSize="15" fill={accent}>
+            <text
+              x="160"
+              y="66"
+              textAnchor="middle"
+              fontFamily="var(--font-fredoka), sans-serif"
+              fontWeight="600"
+              fontSize={main.length > 5 ? 11 : 14}
+              fill={accent}
+            >
               {main}
             </text>
             <g fill={NAVY} opacity=".22">

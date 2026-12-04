@@ -3,7 +3,7 @@
 import { Heart, ShoppingBag, User } from "lucide-react";
 import type { ReactNode } from "react";
 import { t } from "@/i18n";
-import { showProducts } from "@/lib/actions";
+import { notifyAccountSoon, showProducts } from "@/lib/actions";
 import { selectCartCount, useCart } from "@/store/cart";
 import { useFavorites } from "@/store/favorites";
 import { useUi } from "@/store/ui";
@@ -50,7 +50,7 @@ export function HeaderActions() {
         <Heart size={22} strokeWidth={2.2} aria-hidden="true" />
       </IconButton>
       {/* TODO: account/inloggen (nog geen functionaliteit) */}
-      <IconButton label={t.account} text={t.account}>
+      <IconButton label={t.account} text={t.account} onClick={notifyAccountSoon}>
         <User size={22} strokeWidth={2.2} aria-hidden="true" />
       </IconButton>
       <IconButton label={`${t.cart} (${cartCount})`} text={t.cart} count={cartCount} onClick={() => setCartOpen(true)}>

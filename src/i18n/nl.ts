@@ -224,6 +224,8 @@ export const nl = {
   toastSample: "Proefdruk toegevoegd",
   toastPkg: "Pakket toegevoegd",
   toastFav: "Toegevoegd aan favorieten",
+  toastCheckoutSoon: "Online afrekenen volgt binnenkort",
+  toastAccountSoon: "Inloggen volgt binnenkort",
   productTags: {
     ayla: "Tijdloos klassiek",
     lune: "Transparant & modern",

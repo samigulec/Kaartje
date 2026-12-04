@@ -15,7 +15,7 @@ const QUICK: { filter: BrowseFilter; label: string }[] = [
 ];
 
 const pill =
-  "flex min-h-10 flex-none items-center gap-1.5 rounded-full border-0 px-4 text-[13px] leading-none font-extrabold whitespace-nowrap no-underline";
+  "flex min-h-11 flex-none items-center gap-1.5 rounded-full border-0 px-4 text-[13px] leading-none font-extrabold whitespace-nowrap no-underline";
 
 export function QuickLinks() {
   return (

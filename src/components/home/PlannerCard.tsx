@@ -53,8 +53,7 @@ export function PlannerCard() {
           </li>
         ))}
       </ol>
-      {/* In het ontwerp wint `.card-l>p` van `.pl-note`: 15px, body2. */}
-      <p className="mt-0 mb-[18px] text-[15px] leading-[1.5] font-semibold text-body2">{t.plNote}</p>
+      <p className="mt-2.5 mb-0 text-xs leading-[1.5] font-semibold text-muted">{t.plNote}</p>
     </div>
   );
 }

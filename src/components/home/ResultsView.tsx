@@ -36,7 +36,7 @@ export function ResultsView() {
     <section id={SECTION.products} className="pt-7 pb-14 max-[640px]:pb-10">
       <div className="wrap">
         <nav aria-label="Breadcrumb" className="mb-1.5 text-sm font-bold text-muted">
-          <button type="button" onClick={goHome} className="min-h-8 border-0 bg-transparent p-0 font-[inherit] text-blue">
+          <button type="button" onClick={goHome} className="min-h-11 border-0 bg-transparent p-0 font-[inherit] text-blue">
             {t.home}
           </button>{" "}
           › <span aria-current="page">{title}</span>
@@ -77,7 +77,7 @@ export function ResultsView() {
                 type="button"
                 aria-pressed={on}
                 onClick={() => setFilter(k)}
-                className={`min-h-[42px] rounded-full border-0 px-4 text-sm leading-none font-extrabold whitespace-nowrap ${
+                className={`min-h-11 rounded-full border-0 px-4 text-sm leading-none font-extrabold whitespace-nowrap ${
                   on ? "bg-navy text-white" : "bg-soft text-navy"
                 }`}
               >
@@ -95,7 +95,7 @@ export function ResultsView() {
                 type="button"
                 aria-pressed={on}
                 onClick={() => setStyle(k)}
-                className={`min-h-[42px] rounded-full border-2 px-3.5 text-sm leading-none font-bold whitespace-nowrap ${
+                className={`min-h-11 rounded-full border-2 px-3.5 text-sm leading-none font-bold whitespace-nowrap ${
                   on ? "border-blue bg-blue-tint text-blue" : "border-line bg-white text-navy"
                 }`}
               >

@@ -29,6 +29,7 @@ describe("search", () => {
   it("matches name, category, style and tag, case-insensitive", () => {
     expect(ids({ query: "AYLA" })).toEqual(["ayla", "ayla-mk", "ayla-pr"]);
     expect(ids({ query: "kına" })).toEqual(["hira", "nar"]);
+    expect(ids({ query: "kina" })).toEqual(["hira", "nar"]);
     expect(ids({ query: "goudfolie" })).toContain("zen");
     expect(ids({ query: "confetti" })).toEqual(["lila"]);
   });

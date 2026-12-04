@@ -219,6 +219,8 @@ export const tr: Dictionary = {
   toastSample: "Numune sepete eklendi",
   toastPkg: "Paket sepete eklendi",
   toastFav: "Favorilere eklendi",
+  toastCheckoutSoon: "Online ödeme yakında açılacak",
+  toastAccountSoon: "Hesap girişi yakında açılacak",
   productTags: {
     ayla: "Zamansız klasik",
     lune: "Şeffaf & modern",

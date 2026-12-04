@@ -30,7 +30,12 @@ export interface BrowseState {
 }
 
 export function normalizeText(s: string): string {
-  return s.trim().toLocaleLowerCase(LOCALE);
+  return s
+    .trim()
+    .toLocaleLowerCase(LOCALE)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/ı/g, "i");
 }
 
 export function matchesFilter(product: Product, filter: BrowseFilter, favorites: readonly string[]): boolean {

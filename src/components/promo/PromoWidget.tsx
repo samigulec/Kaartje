@@ -61,7 +61,7 @@ export function PromoWidget() {
           type="button"
           aria-label={t.close}
           onClick={() => setPromo("min")}
-          className="absolute top-1.5 right-1.5 flex size-10 items-center justify-center rounded-xl border-0 bg-transparent text-navy hover:bg-white/60"
+          className="absolute top-1.5 right-1.5 flex size-11 items-center justify-center rounded-xl border-0 bg-transparent text-navy hover:bg-white/60"
         >
           <X size={18} strokeWidth={2.6} aria-hidden="true" />
         </button>
@@ -73,7 +73,7 @@ export function PromoWidget() {
           <button
             type="button"
             onClick={copy}
-            className="flex min-h-10 items-center gap-1.5 rounded-[10px] border-0 bg-orange-tint px-3 text-[13px] leading-none font-extrabold text-orange-ink"
+            className="flex min-h-11 items-center gap-1.5 rounded-[10px] border-0 bg-orange-tint px-3 text-[13px] leading-none font-extrabold text-orange-ink"
           >
             <Copy size={14} strokeWidth={2.4} aria-hidden="true" />
             {copied ? t.promoCopied : t.promoCopy}
@@ -82,8 +82,7 @@ export function PromoWidget() {
         <button type="button" className="btn btn-blue min-h-[46px] w-full text-base" onClick={applyPromo}>
           {promoApplied ? t.promoApplied : t.promoApply}
         </button>
-        {/* In het ontwerp wint `.promo-b p` van `.promo-f`: 13px, body2, marge onder. */}
-        <p className="mt-0 mb-3 text-center text-[13px] leading-[1.45] font-semibold text-body2">{t.promoFine}</p>
+        <p className="mt-2 mb-0 text-center text-[11px] leading-[1.4] font-semibold text-muted">{t.promoFine}</p>
       </div>
     </aside>
   );

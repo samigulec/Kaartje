@@ -37,7 +37,7 @@ function Column({ title, children }: { title: string; children: React.ReactNode 
 
 export function Footer() {
   return (
-    <footer className="mt-6 bg-navy pt-[52px] pb-7 text-footer-text max-[720px]:pb-[110px]">
+    <footer className="mt-6 bg-navy pt-[52px] pb-7 text-footer-text max-[720px]:pb-[168px]">
       <div className="wrap">
         <div className="grid grid-cols-[minmax(0,1.4fr)_repeat(4,minmax(0,1fr))] gap-7 max-[900px]:grid-cols-2">
           <div className="max-[900px]:col-span-full">

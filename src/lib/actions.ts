@@ -41,9 +41,10 @@ export function toggleFavorite(productId: string) {
   if (added) showToast(t.toastFav);
 }
 
-/** Kies een model in de calculator (later: naar de productpagina). */
+/** Kies een model in de calculator en scroll erheen (later: naar de productpagina). */
 export function customize(productId: string) {
   useCalculator.getState().setProduct(productId);
+  scrollToSection(SECTION.calculator);
 }
 
 export function addPackageToCart() {
@@ -56,4 +57,12 @@ export function applyPromo() {
   useUi.setState({ promoApplied: true, promo: "min" });
   showToast(t.toastPromo);
   scrollToSection(SECTION.calculator);
+}
+
+export function notifyCheckoutSoon() {
+  showToast(t.toastCheckoutSoon);
+}
+
+export function notifyAccountSoon() {
+  showToast(t.toastAccountSoon);
 }

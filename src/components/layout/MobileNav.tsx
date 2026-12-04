@@ -3,7 +3,7 @@
 import { Drawer } from "@/components/ui/Drawer";
 import { INVITE_CATEGORIES, TABLE_CATEGORIES } from "@/data/categories";
 import { t } from "@/i18n";
-import { showProducts } from "@/lib/actions";
+import { requestCurrentSample, showProducts } from "@/lib/actions";
 import { SECTION } from "@/lib/scroll";
 import { useUi } from "@/store/ui";
 
@@ -18,7 +18,17 @@ export function MobileNav() {
   const close = () => setOpen(false);
 
   return (
-    <Drawer open={open} onClose={close} side="left" title={t.menu}>
+    <Drawer
+      open={open}
+      onClose={close}
+      side="left"
+      title={t.menu}
+      footer={
+        <button type="button" onClick={requestCurrentSample} className="btn btn-blue w-full">
+          {t.navSample}
+        </button>
+      }
+    >
       <nav aria-label={t.menu}>
         <h3 className={headCls}>{t.nav1}</h3>
         {INVITE_CATEGORIES.map((c) => (
@@ -48,6 +58,26 @@ export function MobileNav() {
             {t.categories[c.id]} <span aria-hidden="true">›</span>
           </a>
         ))}
+        <a
+          href={`#${SECTION.products}`}
+          onClick={(e) => {
+            e.preventDefault();
+            showProducts("set");
+          }}
+          className={linkCls}
+        >
+          {t.navSet} <span aria-hidden="true">›</span>
+        </a>
+        <a
+          href={`#${SECTION.products}`}
+          onClick={(e) => {
+            e.preventDefault();
+            showProducts("all");
+          }}
+          className={linkCls}
+        >
+          {t.allModels} <span aria-hidden="true">›</span>
+        </a>
         <h3 className={headCls}>{t.help}</h3>
         {[
           [SECTION.planner, t.navPlan],

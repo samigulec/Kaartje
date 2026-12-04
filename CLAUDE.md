@@ -4,7 +4,7 @@ Hollanda pazarı için (önce NL, ileride BE/DE) davetiye ve kutlama kartı sata
 Ürünler: düğün, nişan, kına, doğum günü, bekarlığa veda ve save the date davetiyeleri; ayrıca masa kartı ve program/menü kartları.
 Trafik ağırlıklı olarak Instagram ve TikTok reklamlarından gelecek, yani **önce mobil**.
 
-> Bu dosya Claude Code için proje kılavuzudur. Her oturumda önce bunu oku.
+> Bu dosya Claude Code için proje kılavuzudur. Her oturumda önce bunu ve [NOTES.md](NOTES.md) dosyasını oku.
 
 ---
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { HeroArt } from "@/components/illustrations";
 import { t } from "@/i18n";
 import { requestCurrentSample, showProducts } from "@/lib/actions";
@@ -11,6 +11,7 @@ import { isHomeView } from "@/lib/search";
 import { useBrowse } from "@/store/browse";
 
 const SLIDE_MS = 7000;
+const SWIPE_THRESHOLD = 40;
 const SLIDE_BG = ["bg-pastel-sky-hero", "bg-pastel-peach-hero", "bg-pastel-henna-hero"];
 const COUNT = t.slides.length;
 
@@ -24,6 +25,7 @@ const arrowCls =
 export function HeroCarousel() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
   const reducedMotion = useReducedMotion();
   const onHome = useBrowse((s) => isHomeView(s));
   const autoplay = onHome && !reducedMotion && !paused;
@@ -33,6 +35,9 @@ export function HeroCarousel() {
     const id = setInterval(() => setIndex((i) => (i + 1) % COUNT), SLIDE_MS);
     return () => clearInterval(id);
   }, [autoplay]);
+
+  const prev = () => setIndex((i) => (i + COUNT - 1) % COUNT);
+  const next = () => setIndex((i) => (i + 1) % COUNT);
 
   const slide = t.slides[index];
   const ctaCls = "btn btn-blue";
@@ -47,6 +52,16 @@ export function HeroCarousel() {
       onFocus={() => setPaused(true)}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node)) setPaused(false);
+      }}
+      onTouchStart={(e) => {
+        touchStartX.current = e.changedTouches[0]?.clientX ?? null;
+      }}
+      onTouchEnd={(e) => {
+        if (touchStartX.current === null) return;
+        const dx = (e.changedTouches[0]?.clientX ?? touchStartX.current) - touchStartX.current;
+        touchStartX.current = null;
+        if (dx <= -SWIPE_THRESHOLD) next();
+        else if (dx >= SWIPE_THRESHOLD) prev();
       }}
     >
       <div
@@ -80,13 +95,13 @@ export function HeroCarousel() {
         </div>
       </div>
       <HeroArt index={index} className="h-auto w-[260px] flex-none max-[640px]:w-[150px]" />
-      <button type="button" aria-label={t.prev} onClick={() => setIndex((i) => (i + COUNT - 1) % COUNT)} className={`${arrowCls} left-3.5`}>
+      <button type="button" aria-label={t.prev} onClick={prev} className={`${arrowCls} left-3.5`}>
         <ChevronLeft size={20} strokeWidth={2.6} aria-hidden="true" />
       </button>
-      <button type="button" aria-label={t.next} onClick={() => setIndex((i) => (i + 1) % COUNT)} className={`${arrowCls} right-3.5`}>
+      <button type="button" aria-label={t.next} onClick={next} className={`${arrowCls} right-3.5`}>
         <ChevronRight size={20} strokeWidth={2.6} aria-hidden="true" />
       </button>
-      <div className="absolute bottom-[22px] left-11 z-[2] flex items-center gap-2.5 max-[640px]:left-[22px]">
+      <div className="absolute bottom-[22px] left-11 z-[2] flex items-center gap-1 max-[640px]:left-[22px]">
         {t.slides.map((_, i) => (
           <button
             key={i}
@@ -94,7 +109,7 @@ export function HeroCarousel() {
             aria-label={`${t.slideN} ${i + 1}`}
             aria-pressed={i === index}
             onClick={() => setIndex(i)}
-            className="flex min-h-11 min-w-6 items-center justify-center border-0 bg-transparent p-0"
+            className="flex min-h-11 min-w-9 items-center justify-center border-0 bg-transparent p-0"
           >
             <span
               className={`h-3 rounded-full bg-navy transition-[width,opacity] duration-200 ${
