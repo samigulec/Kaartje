@@ -69,9 +69,18 @@ export function searchHaystack(product: Product, dict: Dictionary = t): string {
   );
 }
 
+/** Zoekwoorden uit een zoekopdracht, zonder vulwoorden ("trouwkaart met lint" → ["trouwkaart", "lint"]). */
+export function queryWords(query: string, dict: Dictionary = t): string[] {
+  const stop = new Set(normalizeText(dict.searchKeywords.stopWords).split(/\s+/));
+  const words = normalizeText(query).split(/\s+/).filter(Boolean);
+  const meaningful = words.filter((w) => !stop.has(w));
+  // Alleen vulwoorden ("met")? Dan gewoon op die woorden zoeken.
+  return meaningful.length > 0 ? meaningful : words;
+}
+
 /** Alle woorden moeten voorkomen (AND). Lege zoekopdracht = alles. */
 export function matchesQuery(product: Product, query: string, dict: Dictionary = t): boolean {
-  const words = normalizeText(query).split(/\s+/).filter(Boolean);
+  const words = queryWords(query, dict);
   if (words.length === 0) return true;
   const hay = searchHaystack(product, dict);
   return words.every((w) => hay.includes(w));

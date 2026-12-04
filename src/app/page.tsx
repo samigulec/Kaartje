@@ -12,6 +12,7 @@ export default function HomePage() {
   return (
     <>
       <main>
+        <h1 className="sr-only">{t.seo.homeH1}</h1>
         <HomeSections />
         <LowerSections />
       </main>

@@ -68,7 +68,8 @@ Fiziksel ürün referansına (el yapımı yırtık kenarlı pamuk kağıt nişan
    - Yukarıdaki 2. bölümdeki fikirlerden hangilerinin (özellikle `geschept papier` stili ve davetiyede `satijnen lint` eklentisi) onaylandığı netleştirilmeli.
 2. ~~**Adım 3 (`PROMPTS.md`)**~~ → tamamlandı, bkz. bölüm 4.
 3. ~~**Adım 4 (`PROMPTS.md`)**~~ → tamamlandı, bkz. bölüm 5 (Claude kontrolüne hazır).
-4. **Adım 5 (`PROMPTS.md`):** `/winkelmand` sayfası ve test modunda Mollie (iDEAL) checkout akışı + `/bedankt`.
+4. **SEO:** bkz. bölüm 8 ve `SEO_PLAN.md` (landing route kararı ve ürün–terim soruları sahipte).
+5. **Adım 5 (`PROMPTS.md`):** `/winkelmand` sayfası ve test modunda Mollie (iDEAL) checkout akışı + `/bedankt`.
 
 ---
 
@@ -176,3 +177,27 @@ Kod kalitesi, mobil, SEO ve erişilebilirlik açısından 9a3896d gözden geçir
 
 Sahibinden gerekenler: Mollie hesabı + test anahtarı (kendisi `.env.local`'a ekler), KvK/BTW, teslimat süresi, numune fiyatı, algemene voorwaarden ve privacyverklaring metinleri, ücretli eklentiler kararı.
 
+---
+
+## 8. SEO araştırması + teknik SEO denetimi (Claude, 4 Aralık 2026)
+
+Ayrıntılar, anahtar kelime haritası ve gerekçeler: **[SEO_PLAN.md](SEO_PLAN.md)**. Hacim/KD rakamı uydurulmadı; rekabet tahmini NL arama sonuçlarındaki rakip yapısına göre, Semrush CSV'si ile doğrulanacak (SEO_PLAN §8'deki liste).
+
+**Bulgular (özet):**
+- En net boşluk: `henna avond uitnodiging` / `kina uitnodigingen` (SERP'te Pinterest/Etsy, ticari NL sayfası yok) ve `turkse / tweetalige trouwkaarten` (büyükler genel "islamitische trouwkaarten" sayfasıyla; davetsy.nl dijital iki dilli rakip).
+- `trouwkaarten` head term'i yüksek rekabet (Blijkaartje, Koningkaart, Kaartje2go, Greetz, Vistaprint, butik stüdyolar).
+- Teknik: ana sayfa H1'i dönen slayt başlığıydı; 10 katalog sayfası neredeyse aynı içerikteydi; SSS'nin kapalı cevapları HTML'de yoktu; ürün title'ları zayıftı.
+
+**Uygulananlar (tasarım değişmedi, sadece yeni intro paneli eklendi):**
+- `nl.ts → seo`: yeni title/description'lar, `Kına- & henna-avond uitnodigingen` ve `Tafelkaartjes & naamkaartjes` H1'leri, her kategoriye intro + 3 özel SSS, ana sayfa için sabit `homeH1`, ürün title'ı `Ayla – Trouwkaart met goudfolie`.
+- `nl.ts → searchKeywords`: acryl, kalkpapier, transparante, naamkaartjes, menukaart, henna-avond, strik/lint, handgeschept, tweetalig… + `stopWords` ("trouwkaart met lint" artık bulunuyor).
+- `CatalogIntro` (ürün ızgarasının altında, mevcut `bg-soft2` panel stili), kategoriye özel SSS (`LowerSections`/`Faq` prop'ları), FAQPage JSON-LD (yer tutucu içeren cevaplar hariç), CollectionPage `@id`/`isPartOf`.
+- `Faq`: tüm cevaplar HTML'de (`hidden`). Ana sayfa: `sr-only` H1, slayt başlığı H2 (aynı görünüm).
+- `tr.ts` aynı yapıya getirildi. Testler eklendi (toplam 51 test).
+
+**Sahibin kararı / doğrulaması gereken:**
+1. Yeni landing route'lar (SEO_PLAN §4): öneri `/turkse-trouwkaarten` şimdi; geschept papier / lakzegel / transparant landing'leri 4+ model olunca (şu an stil başına 1 trouwkaart → thin content riski).
+2. Kağıt gerçekten handgeschept mi, "look" mu? Transparan kart acetaat mı, acryl mi? Bir kartta NL + TR birlikte basılabiliyor mu? (SEO_PLAN §5)
+3. Product JSON-LD için gerçek ürün fotoğrafı (`image`) ve Organization için logo/iletişim.
+
+**Doğrulama:** `npm run lint`, `npm run typecheck`, `npm test` ve `npm run build` (78/78 statik sayfa, ürün OG görselleri dahil) temiz. Not: bu sandbox Google Fonts'a erişemediği için build `NEXT_FONT_GOOGLE_MOCKED_RESPONSES` ile çalıştırıldı; normal ortamda ek ayar gerekmez.

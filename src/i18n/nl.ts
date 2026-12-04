@@ -251,22 +251,26 @@ export const nl = {
   /** Extra zoekwoorden (synoniemen) per categorie en stijl; niet zichtbaar op de site. */
   searchKeywords: {
     categories: {
-      wedding: "trouwkaart trouwkaarten trouwen huwelijk bruiloft",
-      engage: "verlovingskaart verlovingskaarten verloofd nişan nisan",
-      kina: "kına kina henna hennaavond",
-      bday: "verjaardagskaart verjaardagsuitnodiging feestje party",
-      bach: "vrijgezellenavond vrijgezellen bachelorette meidenavond",
-      std: "save-the-date savethedate datum",
-      place: "tafelkaart plaatskaart naamkaart naamkaartje",
-      program: "programma menu menukaart dagprogramma",
+      wedding:
+        "trouwkaart trouwkaarten trouwen huwelijk bruiloft huwelijksuitnodiging trouwuitnodiging uitnodiging tweetalig tweetalige turkse düğün dugun davetiye davetiyesi",
+      engage: "verlovingskaart verlovingskaarten verloofd verlovingsuitnodiging uitnodiging nişan nisan davetiye davetiyesi",
+      kina: "kına kina henna hennaavond henna-avond hennafeest uitnodiging gecesi davetiye davetiyesi",
+      bday: "verjaardagskaart verjaardagsuitnodiging uitnodiging feestje party kinderfeest jaar eerste jubileum",
+      bach: "vrijgezellenavond vrijgezellen bachelorette meidenavond uitnodiging",
+      std: "save-the-date savethedate datum trouwdatum bruiloft",
+      place: "tafelkaart tafelkaartje plaatskaart plaatskaartje naamkaart naamkaartje naamkaartjes bruiloft",
+      program: "programma programmakaart menu menukaart menukaarten dagprogramma bruiloft kalkpapier vellum",
     },
     styles: {
-      foil: "goud gouden folie",
-      acetate: "transparant doorzichtig plexi",
-      seal: "lakzegel zegel wax",
-      cotton: "geschept papier katoen katoenpapier scheprand handgeschept pamuk lint strik",
+      foil: "goud gouden folie foliedruk",
+      acetate: "transparant transparante doorzichtig doorzichtige plexi plexiglas acryl",
+      seal: "lakzegel zegel wax waxzegel zegellak",
+      cotton:
+        "geschept papier katoen katoenpapier scheprand rafelrand handgeschept handgeschepte pamuk lint satijnen strik strikje",
       minimal: "strak simpel sober modern",
     },
+    /** Vulwoorden die bij het zoeken genegeerd worden ("trouwkaart met lint"). */
+    stopWords: "met en voor van de het een op in of &",
   },
   /** Teksten op de productpagina (/[categorie]/[slug]) met live voorvertoning. */
   pdp: {
@@ -295,69 +299,247 @@ export const nl = {
     cartRibbonPrefix: "Lint",
   },
   /** SEO-teksten per pagina (title krijgt automatisch " | [merk]" erachter). */
+  /*
+   * SEO-teksten per pagina (title krijgt automatisch " | [merk]" erachter).
+   * Zoekwoorden-kaart en onderbouwing: SEO_PLAN.md. `intro` en `faqs` staan zichtbaar
+   * onder de productlijst van de categoriepagina (FAQPage JSON-LD gebruikt dezelfde tekst).
+   * Geen beloftes over prijzen, levertijden of aantallen die niet in data/ staan.
+   */
   seo: {
-    homeTitle: "Uitnodigingen en feestkaarten",
+    homeTitle: "Trouwkaarten & uitnodigingen voor elk feest",
+    /** Onzichtbare H1 van de homepage (de koppen in de carrousel wisselen). */
+    homeH1: "Trouwkaarten, kına-uitnodigingen en kaarten voor elk feest",
     homeDescription:
-      "Uitnodigingen en kaarten voor bruiloft, verloving, kına-avond, verjaardag en elk feest. Bestel eerst één proefdruk en bereken direct je prijs.",
+      "Trouwkaarten, verlovings- en kına-uitnodigingen, tafelkaartjes en menukaarten in één ontwerp, ook met Turkse tekst. Eerst één proefdruk, dan beslissen.",
     categories: {
       wedding: {
         h1: "Trouwkaarten",
-        title: "Trouwkaarten bestellen",
+        title: "Trouwkaarten bestellen: geschept papier, lakzegel & lint",
         description:
-          "Trouwkaarten in goudfolie, acetaat, geschept papier, met lakzegel of minimalistisch. Bestel eerst één proefdruk en bereken direct je prijs per stuk.",
+          "Trouwkaarten op handgeschept papier met satijnen lint, met lakzegel, goudfolie of transparant. Tekst in NL, TR of EN. Bestel eerst één proefdruk.",
+        introH: "Trouwkaarten die bij jullie dag passen",
+        intro:
+          "Een trouwkaart is het eerste wat jullie gasten van de bruiloft in handen krijgen. Kies handgeschept papier met scheprand en satijnen lint, een klassieke kaart met lakzegel, goudfolie of transparant acetaat, en bestel tafelkaartjes en menukaarten in hetzelfde ontwerp. Twijfel je over papier of kleur? Bestel eerst één proefdruk en beslis daarna.",
+        faqH: "Vragen over trouwkaarten",
+        faqs: [
+          {
+            q: "Wanneer versturen we de trouwkaarten?",
+            a: "Als richtlijn: de save the date ongeveer een half jaar vooraf, de trouwkaarten bestellen zo’n tien weken en versturen zo’n acht weken voor de bruiloft. Vul in de bestelplanner je datum in voor een planning op maat.",
+          },
+          {
+            q: "Kan de tekst in het Turks of in twee talen?",
+            a: "Ja. In de live voorvertoning kies je een voorbeeldtekst in het Nederlands, Turks of Engels en pas je die zelf aan; Nederlands en Turks op één kaart kan ook. Ons ontwerpteam zet de opmaak daarna gratis voor je recht.",
+          },
+          {
+            q: "Kan ik een satijnen lint of lakzegel toevoegen?",
+            a: "Ja. Bij trouwkaarten kies je als extra een luxe envelop, een lakzegel, een naametiket of een satijnen lint in vijf kleuren. Bij modellen met lakzegel is de zegel al inbegrepen.",
+          },
+        ],
       },
       engage: {
         h1: "Verlovingskaarten",
-        title: "Verlovingskaarten bestellen",
+        title: "Verlovingskaarten & nişan-uitnodigingen bestellen",
         description:
-          "Verlovingskaarten op handgeschept papier, met lakzegel of goudfolie. Bekijk eerst een proefdruk thuis en bereken direct je prijs per stuk.",
+          "Verlovingskaarten op handgeschept papier met satijnen lint, met lakzegel of goudfolie. Tekst in het Nederlands, Turks of Engels. Eerst een proefdruk.",
+        introH: "Verlovingskaarten en nişan-uitnodigingen",
+        intro:
+          "Met een verlovingskaart laat je weten dat jullie verloofd zijn, of nodig je familie en vrienden uit voor het verlovingsfeest of de nişan. Kies handgeschept papier met satijnen lint, een kaart met lakzegel of sprankelende goudfolie, en bestel tafelkaartjes en menukaarten in hetzelfde ontwerp.",
+        faqH: "Vragen over verlovingskaarten",
+        faqs: [
+          {
+            q: "Wat zet je op een verlovingskaart?",
+            a: "Meestal jullie namen, de datum, tijd en locatie van het feest en een korte uitnodigende tekst. In de live voorvertoning staan voorbeeldteksten in het Nederlands, Turks en Engels klaar die je zelf aanpast.",
+          },
+          {
+            q: "Hoeveel verlovingskaarten moet ik minimaal bestellen?",
+            a: "Minimaal 50 stuks. Hoe meer stuks, hoe lager de prijs per stuk; in de prijscalculator zie je direct de staffelprijzen.",
+          },
+          {
+            q: "Kan de verlovingskaart dezelfde stijl krijgen als de tafelkaartjes?",
+            a: "Ja. Kies je een model uit een set, dan bestel je tafelkaartjes en programma- of menukaarten in precies hetzelfde ontwerp.",
+          },
+        ],
       },
       kina: {
-        h1: "Kına-uitnodigingen",
-        title: "Kına-uitnodigingen bestellen",
+        h1: "Kına- & henna-avond uitnodigingen",
+        title: "Kına-uitnodigingen | Henna-avond kaarten bestellen",
         description:
-          "Kına-uitnodigingen in rood en goud: traditionele kleuren met een moderne touch. Eerst een proefdruk, dan beslissen.",
+          "Uitnodigingen voor de kına-avond (henna-avond) in rood en goud, met goudfolie of lakzegel. Tekst in het Turks en/of Nederlands. Eerst een proefdruk.",
+        introH: "Uitnodigingen voor de kına-avond",
+        intro:
+          "De kına-avond, ook wel henna-avond, is voor veel Turkse en Marokkaanse families het feest vlak voor de bruiloft. Onze kına-uitnodigingen hebben de traditionele kleuren rood en goud, met goudfolie of een lakzegel als finishing touch. De tekst kan in het Turks, in het Nederlands of in beide talen.",
+        faqH: "Vragen over kına-uitnodigingen",
+        faqs: [
+          {
+            q: "Wat is een kına-avond?",
+            a: "Een kına-avond of henna-avond is een feest kort voor de bruiloft, waarbij de bruid traditioneel henna op haar handpalm krijgt. Het wordt vaak gevierd in een zaal met familie en vriendinnen.",
+          },
+          {
+            q: "Wanneer verstuur je de kına-uitnodigingen?",
+            a: "Meestal tegelijk met de trouwkaarten, omdat de kına-avond vaak kort voor de bruiloft valt. In de bestelplanner zie je per datum wat je wanneer bestelt en verstuurt.",
+          },
+          {
+            q: "Kan de kına-uitnodiging tweetalig?",
+            a: "Ja. Kies in de voorvertoning de Turkse of Nederlandse voorbeeldtekst en pas hem aan; beide talen op één kaart kan ook. Turkse tekens zoals ı, ğ, ş en İ worden correct gedrukt.",
+          },
+        ],
       },
       bday: {
         h1: "Verjaardagsuitnodigingen",
-        title: "Verjaardagsuitnodigingen bestellen",
+        title: "Verjaardagsuitnodigingen bestellen: 1, 30 of 40 jaar",
         description:
-          "Verjaardagsuitnodigingen van eerste verjaardag tot je 40e. Kies je stijl, bestel eerst een proefdruk en zie direct je prijs.",
+          "Uitnodigingen voor een eerste verjaardag, je 30e of je 40e: strak, transparant of met goudfolie. Bestel eerst een proefdruk en zie direct je prijs.",
+        introH: "Uitnodigingen voor elke verjaardag",
+        intro:
+          "Van de eerste verjaardag van je kleintje tot je 30e of 40e: een gedrukte uitnodiging maakt het feest vooraf al bijzonder. Kies een strak, transparant of feestelijk ontwerp met goudfolie en vul zelf de tekst in.",
+        faqH: "Vragen over verjaardagsuitnodigingen",
+        faqs: [
+          {
+            q: "Hoe ver vooraf verstuur je een verjaardagsuitnodiging?",
+            a: "Voor een groot feest, zoals een 30e of 40e verjaardag, verstuur je de uitnodiging meestal drie tot zes weken van tevoren; voor een kinderfeest is twee tot drie weken gebruikelijk.",
+          },
+          {
+            q: "Welke stijlen zijn er voor verjaardagen?",
+            a: "Minimalistisch, transparant acetaat en goudfolie. Filter bovenaan de pagina op stijl om alleen die modellen te zien.",
+          },
+          {
+            q: "Hoeveel uitnodigingen moet ik minimaal bestellen?",
+            a: "Minimaal 50 stuks. Hoe meer stuks, hoe lager de prijs per stuk.",
+          },
+        ],
       },
       bach: {
         h1: "Vrijgezellenfeest-uitnodigingen",
-        title: "Uitnodigingen voor je vrijgezellenfeest",
+        title: "Uitnodiging vrijgezellenfeest of meidenavond bestellen",
         description:
-          "Vrolijke uitnodigingen voor het vrijgezellenfeest of de meidenavond, met goudfolie of acetaat. Eerst een proefdruk, dan beslissen.",
+          "Vrolijke uitnodigingen voor het vrijgezellenfeest of de meidenavond, met goudfolie of transparant acetaat. Eerst een proefdruk, dan beslissen.",
+        introH: "Uitnodigingen voor het vrijgezellenfeest",
+        intro:
+          "Een vrijgezellenfeest of meidenavond begint met een uitnodiging die de toon zet. Kies vrolijk met goudfolie of modern met transparant acetaat, en zet er het programma, de dresscode of het verzamelpunt bij.",
+        faqH: "Vragen over vrijgezellenfeest-uitnodigingen",
+        faqs: [
+          {
+            q: "Wie verstuurt de uitnodiging voor het vrijgezellenfeest?",
+            a: "Meestal de getuigen of de beste vriendinnen. Vaak is het feest een verrassing voor de bruid; de uitnodiging gaat dan alleen naar de gasten.",
+          },
+          {
+            q: "Wat zet je op de uitnodiging?",
+            a: "Datum, tijd en verzamelpunt, het programma in grote lijnen, een eventuele dresscode en tot wanneer gasten kunnen reageren.",
+          },
+          {
+            q: "Hoeveel uitnodigingen moet ik minimaal bestellen?",
+            a: "Minimaal 50 stuks. Hoe meer stuks, hoe lager de prijs per stuk.",
+          },
+        ],
       },
       std: {
         h1: "Save the date-kaarten",
-        title: "Save the date-kaarten bestellen",
+        title: "Save the date-kaarten bestellen, ook als set",
         description:
-          "Save the date-kaarten om jullie datum vast te zetten, strak of met goudfolie. Ook als set met uitnodiging, programma en tafelkaartje.",
+          "Save the date-kaarten om jullie trouwdatum vast te zetten, strak of met goudfolie. Ook als set met uitnodiging, programma en tafelkaartje.",
+        introH: "Save the date: zet jullie datum vast",
+        intro:
+          "Met een save the date-kaart weten gasten op tijd dat ze jullie trouwdatum moeten vrijhouden, nog voordat alle details bekend zijn. Kies een strak of goudfolie-ontwerp en bestel uitnodiging, programma en tafelkaartjes later in dezelfde stijl.",
+        faqH: "Vragen over save the date-kaarten",
+        faqs: [
+          {
+            q: "Wanneer verstuur je een save the date?",
+            a: "Ongeveer een half jaar voor de bruiloft. Trouwen jullie in het hoogseizoen of in het buitenland, dan mag het ook eerder.",
+          },
+          {
+            q: "Wat zet je op een save the date?",
+            a: "Jullie namen, de datum en de plaats, met een korte zin dat de officiële uitnodiging later volgt.",
+          },
+          {
+            q: "Is een save the date nodig?",
+            a: "Niet verplicht, maar wel handig bij een bruiloft in het hoogseizoen, op een buitenlandse locatie of met gasten die van ver komen.",
+          },
+        ],
       },
       place: {
-        h1: "Tafelkaartjes",
-        title: "Tafelkaartjes bestellen",
+        h1: "Tafelkaartjes & naamkaartjes",
+        title: "Tafelkaartjes & naamkaartjes voor je bruiloft",
         description:
-          "Tafelkaartjes in hetzelfde ontwerp als je uitnodiging, met naam in goudfolie of een kaartstandaard als extra.",
+          "Naamkaartjes en tafelkaartjes voor bruiloft, verloving of kına-avond in hetzelfde ontwerp als je uitnodiging. Extra: naam in goudfolie of kaartstandaard.",
+        introH: "Tafelkaartjes in het ontwerp van je uitnodiging",
+        intro:
+          "Met tafelkaartjes of naamkaartjes ziet iedere gast meteen waar hij zit, op de bruiloft, de verloving of de kına-avond. We drukken ze in hetzelfde ontwerp als je uitnodiging, met als extra de naam in goudfolie of een kaartstandaard.",
+        faqH: "Vragen over tafelkaartjes",
+        faqs: [
+          {
+            q: "Wat is het verschil tussen een tafelkaartje en een naamkaartje?",
+            a: "In Nederland worden beide woorden door elkaar gebruikt voor het kaartje met de naam van de gast bij zijn bord; ook ‘plaatskaartje’ hoor je vaak. Onze tafelkaartjes zijn zulke naamkaartjes.",
+          },
+          {
+            q: "Hoeveel tafelkaartjes moet ik minimaal bestellen?",
+            a: "Minimaal 20 stuks. Hoe meer stuks, hoe lager de prijs per stuk.",
+          },
+          {
+            q: "Passen de tafelkaartjes bij mijn uitnodiging?",
+            a: "Ja. Tafelkaartjes horen bij een set: kies hetzelfde model als je uitnodiging, dan klopt het ontwerp van de brievenbus tot de tafel.",
+          },
+        ],
       },
       program: {
         h1: "Programma- & menukaarten",
-        title: "Programma- en menukaarten bestellen",
+        title: "Menukaart & dagprogramma voor je bruiloft",
         description:
-          "Programma- en menukaarten in hetzelfde ontwerp als je uitnodiging, met satijnen lint of vellum omslag als extra.",
+          "Menukaarten en dagprogramma’s voor je bruiloft in hetzelfde ontwerp als je trouwkaart, met satijnen lint of een omslag van vellum (kalkpapier).",
+        introH: "Programma- en menukaarten voor de bruiloft",
+        intro:
+          "Een dagprogramma laat gasten zien wat er wanneer gebeurt, een menukaart maakt het diner compleet. We maken ze in hetzelfde ontwerp als je trouwkaart, met als extra een satijnen lint of een omslag van vellum (kalkpapier).",
+        faqH: "Vragen over programma- en menukaarten",
+        faqs: [
+          {
+            q: "Wat zet je op een dagprogramma?",
+            a: "De tijden en locaties van ceremonie, receptie, diner en feest, eventueel aangevuld met een dresscode of praktische informatie zoals parkeren.",
+          },
+          {
+            q: "Wat is een vellum omslag?",
+            a: "Vellum is doorschijnend kalkpapier. Het gaat als omslag om de programma- of menukaart en geeft een zacht, transparant effect.",
+          },
+          {
+            q: "Hoeveel programma’s of menukaarten moet ik minimaal bestellen?",
+            a: "Minimaal 20 stuks. Hoe meer stuks, hoe lager de prijs per stuk.",
+          },
+        ],
       },
     },
     sets: {
       title: "Sets: één ontwerp voor de hele dag",
       description:
         "Save the date, uitnodiging, programma en tafelkaartje in hetzelfde ontwerp. Kies één model voor de hele dag.",
+      introH: "Eén ontwerp, van brievenbus tot tafel",
+      intro:
+        "In een set krijgen save the date, uitnodiging, programma of menukaart en tafelkaartjes hetzelfde ontwerp. Zo klopt elk detail van jullie dag, en bestel je alles bij elkaar.",
     },
     all: {
       title: "Alle uitnodigingen en kaarten",
       description:
         "Alle modellen: uitnodigingen voor bruiloft, verloving, kına-avond, verjaardag en vrijgezellenfeest, plus tafelkaartjes en programma’s.",
+      introH: "Alle uitnodigingen en kaarten op een rij",
+      intro:
+        "Hier vind je alle modellen: trouwkaarten, verlovingskaarten, kına-uitnodigingen, save the date-kaarten, verjaardags- en vrijgezellenuitnodigingen, plus tafelkaartjes, programma’s en menukaarten. Filter op gelegenheid of stijl om sneller te kiezen.",
+    },
+    /** Achter de modelnaam in de <title> van een productpagina: "Ayla – Trouwkaart met goudfolie". */
+    productTitle: "{model} – {cat} {style}",
+    /** Enkelvoud per categorie, voor productpagina-titels. */
+    categorySingular: {
+      wedding: "Trouwkaart",
+      engage: "Verlovingskaart",
+      kina: "Kına-uitnodiging",
+      bday: "Verjaardagsuitnodiging",
+      bach: "Vrijgezellenfeest-uitnodiging",
+      std: "Save the date-kaart",
+      place: "Tafelkaartje",
+      program: "Programma- & menukaart",
+    },
+    styleSuffix: {
+      foil: "met goudfolie",
+      acetate: "van transparant acetaat",
+      seal: "met lakzegel",
+      cotton: "op handgeschept papier",
+      minimal: "minimalistisch",
     },
     productDescription:
       "Model {model} ({cat} · {style}): pas direct je tekst aan in de live voorvertoning, bereken je staffelprijs en bestel eerst één proefdruk.",

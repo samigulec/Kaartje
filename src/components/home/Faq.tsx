@@ -4,17 +4,22 @@ import { Plus } from "lucide-react";
 import { useState } from "react";
 import { t } from "@/i18n";
 import { SECTION } from "@/lib/scroll";
+import type { FaqItem } from "@/lib/seo";
 import { SectionTitle } from "./ui";
 
-/** Accordeon; de eerste vraag staat open. */
-export function Faq() {
+/**
+ * Accordeon; de eerste vraag staat open.
+ * Alle antwoorden staan in de HTML (dichte panelen met `hidden`), zodat zoekmachines
+ * en de FAQPage JSON-LD dezelfde, zichtbare tekst hebben.
+ */
+export function Faq({ items = t.faqs, title = t.faqH }: { items?: readonly FaqItem[]; title?: string }) {
   const [open, setOpen] = useState(0);
   return (
     <section id={SECTION.faq} className="py-14 max-[640px]:py-10">
       <div className="wrap">
-        <SectionTitle className="mb-5">{t.faqH}</SectionTitle>
+        <SectionTitle className="mb-5">{title}</SectionTitle>
         <div className="max-w-[860px] space-y-2.5">
-          {t.faqs.map((f, i) => {
+          {items.map((f, i) => {
             const isOpen = open === i;
             return (
               <div key={f.q} className="rounded-[20px] bg-soft2">
@@ -36,11 +41,15 @@ export function Faq() {
                     />
                   </button>
                 </h3>
-                {isOpen && (
-                  <p id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`} className="m-0 px-[22px] pb-5 text-[15px] leading-[1.6] text-body2">
-                    {f.a}
-                  </p>
-                )}
+                <p
+                  id={`faq-a-${i}`}
+                  role="region"
+                  aria-labelledby={`faq-q-${i}`}
+                  hidden={!isOpen}
+                  className="m-0 px-[22px] pb-5 text-[15px] leading-[1.6] text-body2"
+                >
+                  {f.a}
+                </p>
               </div>
             );
           })}

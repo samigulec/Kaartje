@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { CatalogIntro } from "@/components/catalog/CatalogIntro";
 import { CatalogRoute } from "@/components/catalog/CatalogRoute";
 import { LowerSections } from "@/components/home/LowerSections";
 import { JsonLd } from "@/components/JsonLd";
 import { MobileBar } from "@/components/layout/MobileBar";
+import { t } from "@/i18n";
 import { CATALOG_SLUGS, catalogPath, resolveCatalogSlug } from "@/lib/routes";
-import { catalogJsonLd, getCatalogSeo, pageMetadata } from "@/lib/seo";
+import { catalogJsonLd, getCatalogContent, getCatalogSeo, pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ categorie: string }> };
 
@@ -26,11 +28,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CatalogPage({ params }: Props) {
   const page = resolveCatalogSlug((await params).categorie);
   if (!page) notFound();
+  const content = getCatalogContent(page);
+  const faqs = content.faqs ? [...content.faqs, ...t.faqs] : undefined;
   return (
     <>
       <main>
         <CatalogRoute page={page} />
-        <LowerSections />
+        <CatalogIntro content={content} />
+        <LowerSections faqs={faqs} faqTitle={content.faqH} />
       </main>
       <MobileBar />
       <JsonLd data={catalogJsonLd(page)} />

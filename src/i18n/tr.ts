@@ -260,6 +260,7 @@ export const tr: Dictionary = {
       cotton: "pamuk el yapımı yırtık kenar geschept kurdele",
       minimal: "sade minimalist",
     },
+    stopWords: "ve ile için bir",
   },
   pdp: {
     tabFront: "Ön yüz",
@@ -287,60 +288,235 @@ export const tr: Dictionary = {
     cartRibbonPrefix: "Kurdele",
   },
   seo: {
-    homeTitle: "Davetiye ve kutlama kartları",
+    homeTitle: "Her kutlama için davetiye ve kartlar",
+    homeH1: "Düğün, kına ve tüm kutlamalar için davetiye ve kartlar",
     homeDescription:
-      "Düğün, nişan, kına, doğum günü ve tüm kutlamalar için davetiye ve kartlar. Önce tek bir numune sipariş et, fiyatını hemen hesapla.",
+      "Düğün, nişan ve kına davetiyeleri, masa ve menü kartları tek tasarımda; Türkçe metinle de. Önce tek bir numune, sonra karar.",
     categories: {
       wedding: {
         h1: "Düğün davetiyeleri",
-        title: "Düğün davetiyesi sipariş et",
+        title: "Düğün davetiyesi: el yapımı kağıt, mühür ve kurdele",
         description:
-          "Varak yaldız, asetat, el yapımı pamuk kağıt, mühürlü ya da minimalist düğün davetiyeleri. Önce tek bir numune sipariş et, adet başı fiyatını hemen hesapla.",
+          "Saten kurdeleli el yapımı pamuk kağıt, mühürlü, varaklı ya da şeffaf düğün davetiyeleri. Metin NL, TR veya EN. Önce tek bir numune sipariş et.",
+        introH: "Gününüze yakışan düğün davetiyeleri",
+        intro:
+          "Düğün davetiyesi, misafirlerinizin düğününüzle ilgili eline aldığı ilk şeydir. Yırtık kenarlı el yapımı kağıt ve saten kurdele, mühürlü klasik bir kart, varak ya da şeffaf asetat arasından seçin; masa ve menü kartlarını aynı tasarımda sipariş edin. Kağıt ya da renkten emin değilseniz önce tek bir numune isteyin.",
+        faqH: "Düğün davetiyesi hakkında sorular",
+        faqs: [
+          {
+            q: "Davetiyeleri ne zaman göndermeliyiz?",
+            a: "Genel kural: save the date yaklaşık altı ay önce, davetiyeleri düğünden on hafta önce sipariş edip sekiz hafta önce gönderin. Planlayıcıya tarihinizi girerek size özel bir takvim görebilirsiniz.",
+          },
+          {
+            q: "Metin Türkçe ya da iki dilli olabilir mi?",
+            a: "Evet. Canlı önizlemede Hollandaca, Türkçe veya İngilizce örnek metni seçip düzenleyebilirsiniz; Hollandaca ve Türkçe aynı kartta da olabilir. Tasarım ekibimiz yerleşimi ücretsiz düzenler.",
+          },
+          {
+            q: "Saten kurdele ya da mühür ekleyebilir miyim?",
+            a: "Evet. Davetiyelere ekstra olarak özel zarf, mühür, isim etiketi ya da beş renkte saten kurdele ekleyebilirsiniz. Mühürlü modellerde mühür fiyata dahildir.",
+          },
+        ],
       },
       engage: {
         h1: "Nişan davetiyeleri",
         title: "Nişan davetiyesi sipariş et",
         description:
-          "El yapımı pamuk kağıt, mühürlü ya da varaklı nişan davetiyeleri. Önce numuneyi evinde gör, adet başı fiyatını hemen hesapla.",
+          "Saten kurdeleli el yapımı kağıt, mühürlü ya da varaklı nişan davetiyeleri. Metin Hollandaca, Türkçe veya İngilizce. Önce numune.",
+        introH: "Nişan davetiyeleri",
+        intro:
+          "Nişan davetiyesiyle nişanlandığınızı duyurur ya da aileyi ve arkadaşları nişan törenine davet edersiniz. Saten kurdeleli el yapımı kağıt, mühürlü bir kart ya da parıltılı varak seçin; masa ve menü kartlarını aynı tasarımda sipariş edin.",
+        faqH: "Nişan davetiyesi hakkında sorular",
+        faqs: [
+          {
+            q: "Nişan davetiyesine ne yazılır?",
+            a: "Genellikle isimleriniz, tarih, saat ve mekân ile kısa bir davet metni. Canlı önizlemede Hollandaca, Türkçe ve İngilizce örnek metinler hazırdır.",
+          },
+          {
+            q: "En az kaç adet sipariş etmeliyim?",
+            a: "En az 50 adet. Adet arttıkça birim fiyat düşer; fiyat hesaplayıcıda kademeleri hemen görebilirsiniz.",
+          },
+          {
+            q: "Masa kartları aynı tasarımda olabilir mi?",
+            a: "Evet. Bir setten model seçerseniz masa kartlarını ve program/menü kartlarını birebir aynı tasarımda sipariş edebilirsiniz.",
+          },
+        ],
       },
       kina: {
         h1: "Kına davetiyeleri",
         title: "Kına davetiyesi sipariş et",
-        description: "Kırmızı ve altın kına davetiyeleri: modern dokunuşlu geleneksel renkler. Önce numune, sonra karar.",
+        description:
+          "Kırmızı ve altın renkli kına gecesi davetiyeleri, varaklı ya da mühürlü. Metin Türkçe ve/veya Hollandaca. Önce numune, sonra karar.",
+        introH: "Kına gecesi davetiyeleri",
+        intro:
+          "Kına gecesi, birçok Türk ve Faslı aile için düğünden hemen önceki kutlamadır. Kına davetiyelerimiz geleneksel kırmızı ve altın renklerde, varak ya da mühürle tamamlanır. Metin Türkçe, Hollandaca ya da iki dilde olabilir.",
+        faqH: "Kına davetiyesi hakkında sorular",
+        faqs: [
+          {
+            q: "Kına gecesi nedir?",
+            a: "Kına gecesi, düğünden kısa süre önce yapılan ve gelinin avucuna geleneksel olarak kına yakılan kutlamadır. Çoğunlukla bir salonda aile ve arkadaşlarla kutlanır.",
+          },
+          {
+            q: "Kına davetiyeleri ne zaman gönderilir?",
+            a: "Kına gecesi çoğunlukla düğüne yakın olduğu için genellikle düğün davetiyeleriyle birlikte. Planlayıcıda tarihinize göre ne zaman sipariş edip göndereceğinizi görebilirsiniz.",
+          },
+          {
+            q: "Kına davetiyesi iki dilli olabilir mi?",
+            a: "Evet. Önizlemede Türkçe ya da Hollandaca örnek metni seçip düzenleyin; iki dil aynı kartta da olabilir. ı, ğ, ş ve İ gibi Türkçe karakterler doğru basılır.",
+          },
+        ],
       },
       bday: {
         h1: "Doğum günü davetiyeleri",
-        title: "Doğum günü davetiyesi sipariş et",
-        description: "İlk yaştan 40. yaşa doğum günü davetiyeleri. Stilini seç, önce numune iste, fiyatını hemen gör.",
+        title: "Doğum günü davetiyesi: 1, 30 ya da 40 yaş",
+        description:
+          "İlk yaş günü, 30. ya da 40. yaş için sade, şeffaf ya da varaklı davetiyeler. Önce numune iste, fiyatını hemen gör.",
+        introH: "Her yaş günü için davetiye",
+        intro:
+          "Bebeğinizin ilk yaş gününden 30. ya da 40. yaşınıza: basılı bir davetiye kutlamayı daha baştan özel kılar. Sade, şeffaf ya da varaklı bir tasarım seçin ve metni kendiniz yazın.",
+        faqH: "Doğum günü davetiyesi hakkında sorular",
+        faqs: [
+          {
+            q: "Doğum günü davetiyesi ne kadar önce gönderilir?",
+            a: "30. ya da 40. yaş gibi büyük bir parti için genellikle üç ila altı hafta önce; çocuk doğum günleri için iki ila üç hafta önce yaygındır.",
+          },
+          {
+            q: "Doğum günü için hangi stiller var?",
+            a: "Minimalist, şeffaf asetat ve varak. Sayfanın üstünden stile göre filtreleyebilirsiniz.",
+          },
+          {
+            q: "En az kaç adet sipariş etmeliyim?",
+            a: "En az 50 adet. Adet arttıkça birim fiyat düşer.",
+          },
+        ],
       },
       bach: {
         h1: "Bekarlığa veda davetiyeleri",
         title: "Bekarlığa veda davetiyeleri",
-        description: "Bekarlığa veda ve kızlar gecesi için eğlenceli, varaklı ya da asetat davetiyeler. Önce numune, sonra karar.",
+        description:
+          "Bekarlığa veda ve kızlar gecesi için eğlenceli, varaklı ya da şeffaf asetat davetiyeler. Önce numune, sonra karar.",
+        introH: "Bekarlığa veda davetiyeleri",
+        intro:
+          "Bekarlığa veda ya da kızlar gecesi, havayı belirleyen bir davetiyeyle başlar. Varakla neşeli ya da şeffaf asetatla modern bir tasarım seçin; programı, kıyafet kuralını ya da buluşma noktasını ekleyin.",
+        faqH: "Bekarlığa veda davetiyesi hakkında sorular",
+        faqs: [
+          {
+            q: "Bekarlığa veda davetiyesini kim gönderir?",
+            a: "Genellikle nikah şahitleri ya da en yakın arkadaşlar. Parti çoğu zaman gelin için sürprizdir; davetiye o zaman yalnızca misafirlere gider.",
+          },
+          {
+            q: "Davetiyeye ne yazılır?",
+            a: "Tarih, saat ve buluşma noktası, ana hatlarıyla program, varsa kıyafet kuralı ve misafirlerin ne zamana kadar yanıt vereceği.",
+          },
+          {
+            q: "En az kaç adet sipariş etmeliyim?",
+            a: "En az 50 adet. Adet arttıkça birim fiyat düşer.",
+          },
+        ],
       },
       std: {
         h1: "Save the date kartları",
-        title: "Save the date kartı sipariş et",
-        description: "Tarihinizi kaydetmek için sade ya da varaklı save the date kartları. Davetiye, program ve masa kartıyla set olarak da var.",
+        title: "Save the date kartı sipariş et, set olarak da",
+        description:
+          "Düğün tarihinizi kaydetmek için sade ya da varaklı save the date kartları. Davetiye, program ve masa kartıyla set olarak da var.",
+        introH: "Save the date: tarihinizi ayırtın",
+        intro:
+          "Save the date kartıyla misafirleriniz, ayrıntılar belli olmadan önce düğün tarihinizi boş bırakmaları gerektiğini zamanında öğrenir. Sade ya da varaklı bir tasarım seçin; davetiye, program ve masa kartlarını sonra aynı stilde sipariş edin.",
+        faqH: "Save the date hakkında sorular",
+        faqs: [
+          {
+            q: "Save the date ne zaman gönderilir?",
+            a: "Düğünden yaklaşık altı ay önce. Yüksek sezonda ya da yurt dışında evleniyorsanız daha erken de olabilir.",
+          },
+          {
+            q: "Save the date kartına ne yazılır?",
+            a: "İsimleriniz, tarih ve şehir; resmi davetiyenin daha sonra geleceğini belirten kısa bir cümle.",
+          },
+          {
+            q: "Save the date gerekli mi?",
+            a: "Zorunlu değil, ama yüksek sezondaki, yurt dışındaki ya da uzaktan gelecek misafirlerin olduğu düğünlerde çok işe yarar.",
+          },
+        ],
       },
       place: {
-        h1: "Masa kartları",
-        title: "Masa kartı sipariş et",
-        description: "Davetiyenle aynı tasarımda masa kartları; ekstra olarak varak isim baskısı ya da kart standı.",
+        h1: "Masa ve isim kartları",
+        title: "Düğün için masa ve isim kartları",
+        description:
+          "Düğün, nişan ya da kına için davetiyenle aynı tasarımda isim ve masa kartları. Ekstra: varak isim baskısı ya da kart standı.",
+        introH: "Davetiyenizle aynı tasarımda masa kartları",
+        intro:
+          "Masa ya da isim kartlarıyla her misafir düğünde, nişanda ya da kına gecesinde nerede oturacağını hemen görür. Bunları davetiyenizle aynı tasarımda basıyoruz; ekstra olarak varak isim baskısı ya da kart standı.",
+        faqH: "Masa kartları hakkında sorular",
+        faqs: [
+          {
+            q: "Masa kartı ile isim kartı arasındaki fark nedir?",
+            a: "Hollanda’da iki terim de misafirin tabağının yanındaki isimli kart için kullanılır; ‘plaatskaartje’ de sık duyulur. Bizim masa kartlarımız bu tür isim kartlarıdır.",
+          },
+          {
+            q: "En az kaç masa kartı sipariş etmeliyim?",
+            a: "En az 20 adet. Adet arttıkça birim fiyat düşer.",
+          },
+          {
+            q: "Masa kartları davetiyeme uyar mı?",
+            a: "Evet. Masa kartları bir setin parçasıdır: davetiyenizle aynı modeli seçin, tasarım baştan sona uyumlu olsun.",
+          },
+        ],
       },
       program: {
         h1: "Program & menü kartları",
-        title: "Program ve menü kartı sipariş et",
-        description: "Davetiyenle aynı tasarımda program ve menü kartları; ekstra olarak saten kurdele ya da vellum kapak.",
+        title: "Düğün için menü ve program kartı",
+        description:
+          "Düğün davetiyenle aynı tasarımda menü ve program kartları; ekstra olarak saten kurdele ya da vellum (aydınger) kapak.",
+        introH: "Düğün için program ve menü kartları",
+        intro:
+          "Program kartı misafirlere neyin ne zaman olacağını, menü kartı ise yemeği gösterir. İkisini de davetiyenizle aynı tasarımda hazırlıyoruz; ekstra olarak saten kurdele ya da vellum (aydınger) kapak.",
+        faqH: "Program ve menü kartları hakkında sorular",
+        faqs: [
+          {
+            q: "Program kartına ne yazılır?",
+            a: "Nikah, kokteyl, yemek ve partinin saatleri ve yerleri; gerekirse kıyafet kuralı ya da otopark gibi pratik bilgiler.",
+          },
+          {
+            q: "Vellum kapak nedir?",
+            a: "Vellum, yarı saydam aydınger kağıdıdır. Program ya da menü kartının üzerine kapak olarak sarılır ve yumuşak, şeffaf bir görünüm verir.",
+          },
+          {
+            q: "En az kaç adet sipariş etmeliyim?",
+            a: "En az 20 adet. Adet arttıkça birim fiyat düşer.",
+          },
+        ],
       },
     },
     sets: {
       title: "Setler: bütün gün için tek tasarım",
       description: "Save the date, davetiye, program ve masa kartı aynı tasarımda. Bütün gün için tek bir model seç.",
+      introH: "Posta kutusundan masaya tek tasarım",
+      intro:
+        "Bir sette save the date, davetiye, program ya da menü kartı ve masa kartları aynı tasarımı paylaşır. Böylece gününüzün her detayı uyumlu olur ve hepsini birlikte sipariş edersiniz.",
     },
     all: {
       title: "Tüm davetiye ve kartlar",
       description: "Tüm modeller: düğün, nişan, kına, doğum günü ve bekarlığa veda davetiyeleri; masa kartları ve programlar.",
+      introH: "Tüm davetiye ve kartlar bir arada",
+      intro:
+        "Burada tüm modelleri bulursunuz: düğün, nişan ve kına davetiyeleri, save the date kartları, doğum günü ve bekarlığa veda davetiyeleri, ayrıca masa, program ve menü kartları. Daha hızlı seçmek için kutlamaya ya da stile göre filtreleyin.",
+    },
+    productTitle: "{model} – {style} {cat}",
+    categorySingular: {
+      wedding: "düğün davetiyesi",
+      engage: "nişan davetiyesi",
+      kina: "kına davetiyesi",
+      bday: "doğum günü davetiyesi",
+      bach: "bekarlığa veda davetiyesi",
+      std: "save the date kartı",
+      place: "masa kartı",
+      program: "program & menü kartı",
+    },
+    styleSuffix: {
+      foil: "varaklı",
+      acetate: "şeffaf asetat",
+      seal: "mühürlü",
+      cotton: "el yapımı kağıt",
+      minimal: "minimalist",
     },
     productDescription:
       "{model} modeli ({cat} · {style}): metnini canlı önizlemede hemen düzenle, kademeli fiyatını hesapla ve önce tek bir numune iste.",

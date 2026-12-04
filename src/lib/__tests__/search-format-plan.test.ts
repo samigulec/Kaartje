@@ -45,6 +45,18 @@ describe("search", () => {
     expect(ids({ query: "katoenpapier" })).toEqual(["dila", "nora", "nora-mk", "nora-pr"]);
     expect(ids({ query: "naamkaartje" })).toEqual(["ayla-mk", "nora-mk", "sera-mk", "lune-mk"]);
   });
+  it("ignores filler words and finds long-tail NL terms", () => {
+    expect(ids({ query: "trouwkaart met lint" })).toEqual(["dila"]);
+    expect(ids({ query: "trouwkaarten handgeschept papier met strik" })).toEqual(["dila"]);
+    expect(ids({ query: "transparante trouwkaarten" })).toEqual(["lune"]);
+    expect(ids({ query: "naamkaartjes bruiloft" })).toEqual(["ayla-mk", "nora-mk", "sera-mk", "lune-mk"]);
+    expect(ids({ query: "menukaart bruiloft" })).toEqual(["ayla-pr", "nora-pr", "lune-mn"]);
+    expect(ids({ query: "henna avond uitnodiging" })).toEqual(["hira", "nar"]);
+    expect(ids({ query: "tweetalige trouwkaart" })).toEqual(["ayla", "lune", "dila", "mina", "eda"]);
+    expect(ids({ query: "uitnodiging 30 jaar" })).toEqual(["nova"]);
+    // Alleen vulwoorden: dan wordt er gewoon op gezocht.
+    expect(ids({ query: "met" })).toEqual(ids({ query: "met lakzegel" }));
+  });
   it("treats whitespace-only queries as empty", () => {
     expect(matchesQuery(PRODUCTS[0], "   ")).toBe(true);
   });
@@ -88,7 +100,7 @@ describe("title", () => {
     expect(getResultsTitle({ filter: "all", query: " lune " })).toBe("Zoeken: “lune”");
     expect(getResultsTitle({ filter: "all", query: "" })).toBe("Alle modellen");
     expect(getResultsTitle({ filter: "g_wed", query: "" })).toBe("Bruiloft & verloving");
-    expect(getResultsTitle({ filter: "kina", query: "" })).toBe("Kına-uitnodigingen");
+    expect(getResultsTitle({ filter: "kina", query: "" })).toBe("Kına- & henna-avond uitnodigingen");
     expect(getResultsTitle({ filter: "favs", query: "" })).toBe("Je favorieten");
   });
 });

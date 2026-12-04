@@ -69,9 +69,10 @@ export function HeroCarousel() {
         aria-live={autoplay ? "off" : "polite"}
       >
         <span className="mb-4 inline-block rounded-full bg-white px-3.5 py-2 text-[13px] font-extrabold">{slide.ey}</span>
-        <h1 className="m-0 mb-3 font-display text-[46px] leading-[1.05] font-bold text-navy max-[640px]:text-[32px]">
+        {/* h2: de slides wisselen; de vaste H1 van de homepage staat in app/page.tsx. */}
+        <h2 className="m-0 mb-3 font-display text-[46px] leading-[1.05] font-bold text-navy max-[640px]:text-[32px]">
           {slide.h}
-        </h1>
+        </h2>
         <p className="m-0 mb-6 max-w-[420px] text-[17px] leading-[1.55] text-body2 max-[640px]:text-[15px]">{slide.p}</p>
         <div className="flex flex-wrap gap-2.5">
           {index === 1 ? (

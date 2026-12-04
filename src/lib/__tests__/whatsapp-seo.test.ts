@@ -1,7 +1,19 @@
 import { describe, expect, it } from "vitest";
 import { getProduct, PRODUCTS } from "@/data/products";
 import { calculateQuote, getUnitPriceRange } from "../price";
-import { catalogJsonLd, getCatalogProducts, homeJsonLd, productPageJsonLd, schemaPrice, serializeJsonLd } from "../seo";
+import { CATEGORY_IDS } from "@/data/categories";
+import { t } from "@/i18n";
+import { tr } from "@/i18n/tr";
+import {
+  catalogJsonLd,
+  getCatalogContent,
+  getCatalogProducts,
+  getProductSeo,
+  homeJsonLd,
+  productPageJsonLd,
+  schemaPrice,
+  serializeJsonLd,
+} from "../seo";
 import { buildCustomPriceMessage, buildQuoteMessage, whatsappHref } from "../whatsapp";
 
 describe("whatsapp", () => {
@@ -59,5 +71,42 @@ describe("seo", () => {
     expect(out).not.toContain("<");
     expect(JSON.parse(out)).toEqual({ name: "</script><b>" });
     expect(serializeJsonLd(homeJsonLd())).toContain("SearchAction");
+  });
+  it("builds descriptive product titles", () => {
+    expect(getProductSeo(getProduct("ayla")).title).toBe("Ayla – Trouwkaart met goudfolie");
+    expect(getProductSeo(getProduct("nora")).title).toBe("Nora – Verlovingskaart op handgeschept papier");
+    expect(getProductSeo(getProduct("lune-mn")).title).toBe("Lune – Programma- & menukaart van transparant acetaat");
+  });
+  it("adds category FAQs as FAQPage JSON-LD, without placeholders", () => {
+    type Graph = { "@graph": { "@type": string; mainEntity?: unknown[] }[] };
+    const wedding = catalogJsonLd({ kind: "category", cat: "wedding" }) as Graph;
+    const faq = wedding["@graph"].find((n) => n["@type"] === "FAQPage");
+    expect(faq?.mainEntity).toHaveLength(3);
+    const sets = catalogJsonLd({ kind: "sets" }) as Graph;
+    expect(sets["@graph"].some((n) => n["@type"] === "FAQPage")).toBe(false);
+    // De algemene vraag over de levertijd bevat nog "[X–Y]" en blijft dus buiten de JSON-LD.
+    const home = homeJsonLd() as Graph;
+    const homeFaq = home["@graph"].find((n) => n["@type"] === "FAQPage");
+    expect(homeFaq?.mainEntity).toHaveLength(t.faqs.length - 1);
+  });
+  it("has unique intro and FAQ text per category (NL and TR)", () => {
+    for (const dict of [t, tr]) {
+      const intros = new Set<string>();
+      for (const cat of CATEGORY_IDS) {
+        const c = getCatalogContent({ kind: "category", cat }, dict);
+        expect(c.intro.length).toBeGreaterThan(80);
+        expect(c.faqs?.length).toBe(3);
+        expect([c.intro, ...(c.faqs ?? []).flatMap((f) => [f.q, f.a])].join(" ")).not.toMatch(/\[[^\]]*\]/);
+        intros.add(c.intro);
+      }
+      expect(intros.size).toBe(CATEGORY_IDS.length);
+    }
+  });
+  it("keeps meta descriptions within ~160 characters", () => {
+    for (const cat of CATEGORY_IDS) {
+      expect(t.seo.categories[cat].description.length).toBeLessThanOrEqual(160);
+      expect(t.seo.categories[cat].title.length).toBeLessThanOrEqual(60);
+    }
+    expect(t.seo.homeDescription.length).toBeLessThanOrEqual(160);
   });
 });
